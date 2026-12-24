@@ -1,0 +1,17 @@
+{
+  "name": "royal-bloom-hospital-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D walkthrough viewer for Royal Bloom Hospital Studio (Ground-floor OPD).",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --check public/viewer.js",
+    "lint": "node --check server.js && node --check public/viewer.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "three": "^0.174.0"
+  }
+}

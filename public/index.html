@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Royal Bloom Hospital Studio</title>
+    <meta
+      name="description"
+      content="Interactive 3D architectural walkthrough viewer for the Royal Bloom Hospital ground-floor OPD model."
+    />
+    <meta property="og:title" content="Royal Bloom Hospital Studio" />
+    <meta
+      property="og:description"
+      content="Interactive 3D architectural walkthrough viewer for the Royal Bloom Hospital ground-floor OPD model."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/three.module.js",
+          "three/addons/": "/vendor/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="viewport" tabindex="0" aria-label="Royal Bloom Hospital 3D Viewer"></div>
+
+    <header class="title-badge">
+      <span class="title-badge__eyebrow">Ground-Floor OPD Studio</span>
+      <h1 class="title-badge__title">Royal Bloom Hospital</h1>
+    </header>
+
+    <aside id="inspectorPill" class="inspector-pill" hidden>
+      <div class="inspector-pill__body">
+        <span id="inspectorName" class="inspector-pill__name"></span>
+        <span id="inspectorMeta" class="inspector-pill__meta"></span>
+      </div>
+      <button
+        id="inspectorClose"
+        class="inspector-pill__close"
+        type="button"
+        aria-label="Clear selection"
+      >
+        &times;
+      </button>
+    </aside>
+
+    <div id="walkHint" class="walk-hint" hidden>
+      Drag to look &middot; WASD / Arrows to walk &middot; Shift faster &middot; Q/E height
+    </div>
+
+    <div id="dockWrapper" class="dock-wrapper">
+      <button
+        id="dockToggle"
+        class="dock-toggle"
+        type="button"
+        aria-expanded="true"
+        aria-controls="controlDock"
+        title="Toggle controls (H)"
+      >
+        <span id="dockToggleGlyph">&#9662;</span>
+        <span id="dockToggleLabel">Hide Controls</span>
+      </button>
+
+      <nav
+        id="controlDock"
+        class="dock"
+        aria-label="3D walkthrough controls"
+      >
+        <div class="dock-group" role="group" aria-label="Navigation mode">
+          <button
+            id="modeOrbit"
+            class="btn is-active"
+            type="button"
+            data-mode="orbit"
+          >
+            Orbit
+          </button>
+          <button id="modeWalk" class="btn" type="button" data-mode="walk">
+            Walk
+          </button>
+        </div>
+
+        <div class="dock-divider" aria-hidden="true"></div>
+
+        <div class="dock-group" role="group" aria-label="Room viewpoints">
+          <button class="btn is-active" type="button" data-preset="lobby">
+            Lobby
+          </button>
+          <button class="btn" type="button" data-preset="baffles">
+            Ceiling View
+          </button>
+          <button class="btn" type="button" data-preset="reception">
+            Reception
+          </button>
+          <button class="btn" type="button" data-preset="entrance">
+            Entrance
+          </button>
+          <button class="btn" type="button" data-preset="consults">
+            Consults
+          </button>
+          <button class="btn" type="button" data-preset="eastWing">
+            East Wing
+          </button>
+          <button class="btn" type="button" data-preset="westWing">
+            West Wing
+          </button>
+          <button class="btn" type="button" data-preset="floorplan">
+            Floorplan
+          </button>
+        </div>
+
+        <div class="dock-divider" aria-hidden="true"></div>
+
+        <div class="dock-group" role="group" aria-label="Scene display">
+          <button
+            id="ceilingToggle"
+            class="btn btn--outline"
+            type="button"
+            aria-pressed="false"
+            title="Hide or show ceiling layers for cutaway viewing"
+          >
+            Hide Ceiling
+          </button>
+          <select
+            id="lensSelect"
+            class="select-control"
+            aria-label="Full-frame lens focal length"
+            title="Full-frame equivalent focal length"
+          >
+            <option value="24">24mm</option>
+            <option value="28" selected>28mm</option>
+            <option value="35">35mm</option>
+          </select>
+          <select
+            id="lightingSelect"
+            class="select-control"
+            aria-label="Lighting preset"
+          >
+            <option value="studio">Neutral 4000K</option>
+            <option value="warm">Warm Evening</option>
+            <option value="bright">Bright Daylight</option>
+          </select>
+          <label class="ev-control" title="AgX exposure compensation in EV stops">
+            <span class="ev-control__label">EV</span>
+            <input
+              id="exposureRange"
+              class="ev-control__range"
+              type="range"
+              min="-1.5"
+              max="1.5"
+              step="0.05"
+              value="-0.30"
+            />
+            <span id="exposureValue" class="ev-control__val">-0.30</span>
+          </label>
+          <button
+            id="savePngBtn"
+            class="btn btn--outline"
+            type="button"
+            title="Export current camera view as PNG"
+          >
+            Save PNG
+          </button>
+          <button
+            id="resetView"
+            class="btn btn--outline"
+            type="button"
+            title="Reset camera view (R)"
+          >
+            Reset
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <div id="loadingOverlay" class="overlay" role="status" aria-live="polite">
+      <div class="loader-card">
+        <div class="loader-card__eyebrow">Interactive 3D Studio</div>
+        <h2 class="loader-card__title">Royal Bloom Hospital</h2>
+        <p id="loadingStatus" class="loader-card__status">
+          Initializing 3D viewer&hellip;
+        </p>
+        <div class="progress-track">
+          <div id="loadingProgress" class="progress-fill"></div>
+        </div>
+        <button id="retryBtn" class="retry-btn" type="button" hidden>
+          Retry Loading
+        </button>
+      </div>
+    </div>
+
+    <script type="module" src="/viewer.js"></script>
+  </body>
+</html>
