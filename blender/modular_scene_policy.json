@@ -1,0 +1,61 @@
+{
+  "rule_name": "Permanent Modular Asset-Based 3D Scene Architecture Policy",
+  "version": "1.0.0",
+  "default_for_all_future_projects": true,
+  "manifest_path": "models/scene.json",
+  "libraries": {
+    "materials": "models/materials/materials.json",
+    "textures": "models/textures/textures.json"
+  },
+  "construction_directories": {
+    "walls": "models/construction/walls.glb",
+    "floors": "models/construction/floors.glb",
+    "ceilings": "models/construction/ceilings.glb",
+    "pillars": "models/construction/pillars.glb"
+  },
+  "attachment_categories": {
+    "doors": "models/attachments/doors/",
+    "windows": "models/attachments/windows/",
+    "furniture": "models/attachments/furniture/",
+    "medical_equipment": "models/attachments/medical_equipment/",
+    "counters": "models/attachments/counters/",
+    "curtains": "models/attachments/curtains/",
+    "lighting": "models/attachments/lighting/",
+    "signage": "models/attachments/signage/",
+    "wall_panels": "models/attachments/wall_panels/",
+    "skirting": "models/attachments/skirting/",
+    "decorative": "models/attachments/decorative/"
+  },
+  "coordinate_system": {
+    "units": "meters",
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "handedness": "right_handed",
+    "origin": "ground_floor_finished_level_y0"
+  },
+  "editing_rules": {
+    "forbid_monolithic_regeneration_for_single_object_edits": true,
+    "require_persistent_object_ids": true,
+    "require_room_id_association": true,
+    "require_sha256_cache_busting": true,
+    "share_textures_via_relative_uri": true,
+    "reuse_identical_assets_via_manifest_instances": true,
+    "preserve_read_only_client_viewer": true,
+    "require_backup_before_major_migration": true
+  },
+  "performance_guardrails": {
+    "avoid_excessive_file_fragmentation": true,
+    "keep_shared_textures_outside_individual_glbs": true,
+    "preserve_draco_mesh_compression": true,
+    "preserve_webp_textures": true,
+    "rebuild_collisions_incrementally_per_modified_asset": true
+  },
+  "tooling": {
+    "builder": "scripts/build_modular_scene.mjs",
+    "manager": "scripts/scene_manager.mjs"
+  },
+  "linked_policies": [
+    "blender/door_policy.json",
+    "blender/removed_assets_policy.json"
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "1.0.0",
+  "library": "royal_bloom_textures",
+  "sourceHash": "f3063f04d53f500435f5baca1b717c05b60f2f3edd58b1813c857b88ad3c55f5",
+  "textures": [
+    {
+      "id": "tex_00",
+      "name": "oak-diff",
+      "file": "tex_01_oak_diff.webp",
+      "path": "textures/tex_01_oak_diff.webp",
+      "mimeType": "image/webp",
+      "byteLength": 437150,
+      "hash": "b3c62ee1025e",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_01",
+      "name": "oak-normal",
+      "file": "tex_00_oak_normal.webp",
+      "path": "textures/tex_00_oak_normal.webp",
+      "mimeType": "image/webp",
+      "byteLength": 114372,
+      "hash": "34b5f0dd62a2",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_02",
+      "name": "Fine sealed vinyl pebble normal",
+      "file": "tex_02_fine_sealed_vinyl_pebble_normal.webp",
+      "path": "textures/tex_02_fine_sealed_vinyl_pebble_normal.webp",
+      "mimeType": "image/webp",
+      "byteLength": 332152,
+      "hash": "275a20726d41",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_03",
+      "name": "Matte painted plaster micro-normal",
+      "file": "tex_03_matte_painted_plaster_micro_normal.webp",
+      "path": "textures/tex_03_matte_painted_plaster_micro_normal.webp",
+      "mimeType": "image/webp",
+      "byteLength": 202202,
+      "hash": "90688a93a04c",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_04",
+      "name": "Perforated clinical ceiling - fine microperforations",
+      "file": "tex_04_perforated_clinical_ceiling_fine_microperforations.webp",
+      "path": "textures/tex_04_perforated_clinical_ceiling_fine_microperforations.webp",
+      "mimeType": "image/webp",
+      "byteLength": 27858,
+      "hash": "6922a15be04b",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_05",
+      "name": "Warm grey microcement mineral PBR",
+      "file": "tex_05_warm_grey_microcement_mineral_pbr.webp",
+      "path": "textures/tex_05_warm_grey_microcement_mineral_pbr.webp",
+      "mimeType": "image/webp",
+      "byteLength": 20318,
+      "hash": "9e742e5fd1d7",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_06",
+      "name": "Healthcare resilient sheet • fine aggregate 2K",
+      "file": "tex_06_healthcare_resilient_sheet_fine_aggregate_2k.webp",
+      "path": "textures/tex_06_healthcare_resilient_sheet_fine_aggregate_2k.webp",
+      "mimeType": "image/webp",
+      "byteLength": 376052,
+      "hash": "5aa5b462aede",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_07",
+      "name": "marble-diff",
+      "file": "tex_09_marble_diff.webp",
+      "path": "textures/tex_09_marble_diff.webp",
+      "mimeType": "image/webp",
+      "byteLength": 233486,
+      "hash": "c598bf8e574c",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_08",
+      "name": "marble-normal",
+      "file": "tex_07_marble_normal.webp",
+      "path": "textures/tex_07_marble_normal.webp",
+      "mimeType": "image/webp",
+      "byteLength": 18434,
+      "hash": "aa2915611548",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_09",
+      "name": "royal_bloom_floor_ao",
+      "file": "tex_08_royal_bloom_floor_ao.webp",
+      "path": "textures/tex_08_royal_bloom_floor_ao.webp",
+      "mimeType": "image/webp",
+      "byteLength": 249574,
+      "hash": "7b0552761fff",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_10",
+      "name": "plaster-diff",
+      "file": "tex_10_plaster_diff.webp",
+      "path": "textures/tex_10_plaster_diff.webp",
+      "mimeType": "image/webp",
+      "byteLength": 1221836,
+      "hash": "ae618594fac0",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_11",
+      "name": "Stair dark granite mineral grain",
+      "file": "tex_11_stair_dark_granite_mineral_grain.webp",
+      "path": "textures/tex_11_stair_dark_granite_mineral_grain.webp",
+      "mimeType": "image/webp",
+      "byteLength": 251350,
+      "hash": "20422d582cab",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_12",
+      "name": "Exterior geometric square band paver 2K",
+      "file": "tex_12_exterior_geometric_square_band_paver_2k.webp",
+      "path": "textures/tex_12_exterior_geometric_square_band_paver_2k.webp",
+      "mimeType": "image/webp",
+      "byteLength": 135114,
+      "hash": "9c024c6fa016",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_13",
+      "name": "Quiet landscape artwork - original print",
+      "file": "tex_13_quiet_landscape_artwork_original_print.webp",
+      "path": "textures/tex_13_quiet_landscape_artwork_original_print.webp",
+      "mimeType": "image/webp",
+      "byteLength": 5118,
+      "hash": "10f1739749eb",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_14",
+      "name": "potted_plant_02_pot_diff",
+      "file": "tex_15_potted_plant_02_pot_diff.webp",
+      "path": "textures/tex_15_potted_plant_02_pot_diff.webp",
+      "mimeType": "image/webp",
+      "byteLength": 70548,
+      "hash": "fe332010d427",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_15",
+      "name": "potted_plant_02_pot_nor_gl",
+      "file": "tex_14_potted_plant_02_pot_nor_gl.webp",
+      "path": "textures/tex_14_potted_plant_02_pot_nor_gl.webp",
+      "mimeType": "image/webp",
+      "byteLength": 50344,
+      "hash": "df366d97108d",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_16",
+      "name": "potted_plant_02_pot_rough",
+      "file": "tex_16_potted_plant_02_pot_rough.webp",
+      "path": "textures/tex_16_potted_plant_02_pot_rough.webp",
+      "mimeType": "image/webp",
+      "byteLength": 41648,
+      "hash": "37f252c6ca1c",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_17",
+      "name": "potted_plant_02_leaves_diff",
+      "file": "tex_18_potted_plant_02_leaves_diff.webp",
+      "path": "textures/tex_18_potted_plant_02_leaves_diff.webp",
+      "mimeType": "image/webp",
+      "byteLength": 86204,
+      "hash": "0ac12183b1f1",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_18",
+      "name": "potted_plant_02_leaves_nor_gl",
+      "file": "tex_17_potted_plant_02_leaves_nor_gl.webp",
+      "path": "textures/tex_17_potted_plant_02_leaves_nor_gl.webp",
+      "mimeType": "image/webp",
+      "byteLength": 60162,
+      "hash": "07ac343c18a5",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_19",
+      "name": "potted_plant_02_leaves_rough",
+      "file": "tex_19_potted_plant_02_leaves_rough.webp",
+      "path": "textures/tex_19_potted_plant_02_leaves_rough.webp",
+      "mimeType": "image/webp",
+      "byteLength": 28774,
+      "hash": "233174937e84",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_20",
+      "name": "wheelchair_01_diff",
+      "file": "tex_21_wheelchair_01_diff.webp",
+      "path": "textures/tex_21_wheelchair_01_diff.webp",
+      "mimeType": "image/webp",
+      "byteLength": 47348,
+      "hash": "8c5978c46d96",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_21",
+      "name": "wheelchair_01_nor_gl",
+      "file": "tex_20_wheelchair_01_nor_gl.webp",
+      "path": "textures/tex_20_wheelchair_01_nor_gl.webp",
+      "mimeType": "image/webp",
+      "byteLength": 93934,
+      "hash": "89fb731ac1b5",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_22",
+      "name": "wheelchair_01_metal.png-wheelchair_01_rough",
+      "file": "tex_22_wheelchair_01_metal_png_wheelchair_01_rough.webp",
+      "path": "textures/tex_22_wheelchair_01_metal_png_wheelchair_01_rough.webp",
+      "mimeType": "image/webp",
+      "byteLength": 114064,
+      "hash": "e0f7a39e1112",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_23",
+      "name": "potted_plant_04_diff",
+      "file": "tex_24_potted_plant_04_diff.webp",
+      "path": "textures/tex_24_potted_plant_04_diff.webp",
+      "mimeType": "image/webp",
+      "byteLength": 97622,
+      "hash": "f103cce37ab7",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_24",
+      "name": "potted_plant_04_nor_gl",
+      "file": "tex_23_potted_plant_04_nor_gl.webp",
+      "path": "textures/tex_23_potted_plant_04_nor_gl.webp",
+      "mimeType": "image/webp",
+      "byteLength": 175640,
+      "hash": "6b6e3d280588",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_25",
+      "name": "potted_plant_04_rough",
+      "file": "tex_25_potted_plant_04_rough.webp",
+      "path": "textures/tex_25_potted_plant_04_rough.webp",
+      "mimeType": "image/webp",
+      "byteLength": 45006,
+      "hash": "c57d99528148",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 10497,
+        "wrapT": 10497
+      }
+    },
+    {
+      "id": "tex_26",
+      "name": "consultation_sign_01",
+      "file": "tex_26_consultation_sign_01.png",
+      "path": "textures/tex_26_consultation_sign_01.png",
+      "mimeType": "image/png",
+      "byteLength": 16400,
+      "hash": "dac7bd724bae",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    },
+    {
+      "id": "tex_27",
+      "name": "consultation_sign_02",
+      "file": "tex_27_consultation_sign_02.png",
+      "path": "textures/tex_27_consultation_sign_02.png",
+      "mimeType": "image/png",
+      "byteLength": 16785,
+      "hash": "8814849c3cc7",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    },
+    {
+      "id": "tex_28",
+      "name": "consultation_sign_03",
+      "file": "tex_28_consultation_sign_03.png",
+      "path": "textures/tex_28_consultation_sign_03.png",
+      "mimeType": "image/png",
+      "byteLength": 17016,
+      "hash": "6d2c82ed7353",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    },
+    {
+      "id": "tex_29",
+      "name": "consultation_sign_04",
+      "file": "tex_29_consultation_sign_04.png",
+      "path": "textures/tex_29_consultation_sign_04.png",
+      "mimeType": "image/png",
+      "byteLength": 16625,
+      "hash": "021e5293e078",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    },
+    {
+      "id": "tex_30",
+      "name": "consultation_sign_05",
+      "file": "tex_30_consultation_sign_05.png",
+      "path": "textures/tex_30_consultation_sign_05.png",
+      "mimeType": "image/png",
+      "byteLength": 16858,
+      "hash": "f6a4e5bc0ff1",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    },
+    {
+      "id": "tex_31",
+      "name": "consultation_sign_06",
+      "file": "tex_31_consultation_sign_06.png",
+      "path": "textures/tex_31_consultation_sign_06.png",
+      "mimeType": "image/png",
+      "byteLength": 17101,
+      "hash": "ca9c3e7e2789",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    },
+    {
+      "id": "tex_32",
+      "name": "consultation_sign_07",
+      "file": "tex_32_consultation_sign_07.png",
+      "path": "textures/tex_32_consultation_sign_07.png",
+      "mimeType": "image/png",
+      "byteLength": 16508,
+      "hash": "1c6f2c12a3aa",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    },
+    {
+      "id": "tex_33",
+      "name": "consultation_sign_08",
+      "file": "tex_33_consultation_sign_08.png",
+      "path": "textures/tex_33_consultation_sign_08.png",
+      "mimeType": "image/png",
+      "byteLength": 17151,
+      "hash": "2b377b695d9d",
+      "sampler": {
+        "magFilter": 9729,
+        "minFilter": 9987,
+        "wrapS": 33071,
+        "wrapT": 33071
+      }
+    }
+  ]
+}

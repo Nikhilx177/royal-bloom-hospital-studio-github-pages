@@ -1171,10 +1171,6 @@ def apply_cost_and_door_rules(scene: bpy.types.Scene) -> dict:
         "doctor lounge coffee table",
         "doctor lounge table base",
         "doctor lounge shared storage",
-        "clinical storage cabinet",
-        "expanded clinical storage cabinet",
-        "cabinet oak worktop",
-        "expanded cabinet oak worktop",
     )
     hidden_count = 0
     for obj in scene.objects:
@@ -1186,36 +1182,216 @@ def apply_cost_and_door_rules(scene: bpy.types.Scene) -> dict:
             obj.hide_viewport = True
             hidden_count += 1
 
-    # (glTF x, y, z) right jamb position and Z-up yaw degrees (18° inward swing)
-    room_door_rules = {
-        "Doctor door hinge 1": ((3.894, 0.0, -3.55), -18.0),
-        "Doctor door hinge 2": ((2.904, 0.0, -3.55), -18.0),
-        "Expanded door hinge 03": ((7.745, 0.0, -4.51), 72.0),
-        "Expanded door hinge 04": ((7.745, 0.0, -5.1), 72.0),
-        "Expanded door hinge 05": ((12.454, 0.0, -14.305), -108.0),
-        "Expanded door hinge 06": ((12.454, 0.0, -15.295), -108.0),
-        "Expanded door hinge 07": ((-4.721, 0.0, -13.405), 72.0),
-        "Expanded door hinge 08": ((-4.721, 0.0, -14.395), 72.0),
-        "Expanded door hinge Lounge": ((-0.05, 0.0, -4.5), -108.0),
-        "Expanded door hinge Store": ((-4.19, 0.0, -8.213), -18.0),
-    }
+    # Permanently delete obstructing objects (privacy curtains/tracks, clinical storage
+    # cabinets/worktops, and vitals monitor floor stands) from the scene rather than hiding.
+    removed_policy_path = Path(__file__).resolve().parent / "removed_assets_policy.json"
+    banned_prefixes: list[str] = []
+    if removed_policy_path.exists():
+        rem_policy = json.loads(removed_policy_path.read_text(encoding="utf-8"))
+        for grp in rem_policy.get("removed_object_groups", []):
+            banned_prefixes.extend(p.lower().strip() for p in grp.get("name_prefixes", []))
+    else:
+        banned_prefixes = [
+            "privacy curtain track",
+            "expanded privacy curtain track",
+            "stacked privacy curtain",
+            "expanded stacked privacy curtain",
+            "pleated privacy curtain | washable textile",
+            "expanded pleated privacy curtain | washable textile",
+            "clinical storage cabinet",
+            "expanded clinical storage cabinet",
+            "cabinet oak worktop",
+            "expanded cabinet oak worktop",
+            "medical equipment trolley base",
+            "expanded medical equipment trolley base",
+            "vitals monitor support",
+            "expanded vitals monitor support",
+            "vitals monitor housing",
+            "expanded vitals monitor housing",
+            "vitals screen",
+            "expanded vitals screen",
+        ]
+    deleted_count = 0
+    to_delete = [
+        obj for obj in list(scene.objects)
+        if obj.name.lower().split(".")[0].strip() in banned_prefixes
+    ]
+    for obj in to_delete:
+        mesh_data = obj.data if obj.type == "MESH" else None
+        bpy.data.objects.remove(obj, do_unlink=True)
+        if mesh_data is not None and mesh_data.users == 0:
+            bpy.data.meshes.remove(mesh_data)
+        deleted_count += 1
+
+    # Permanent Door Opening Rule: load canonical spec from blender/door_policy.json
+    # so every current and future 3D model automatically places hinges on the RIGHT jamb
+    # (from outside looking in) and swings inward toward the interior right-side wall.
+    def compute_right_hand_inward_door_yaw_deg(inward_dir: Tuple[float, float, float], open_angle_deg: float) -> float:
+        fx, _, fz = inward_dir
+        rx, rz = -fz, fx
+        a = math.radians(open_angle_deg)
+        leaf_x = -rx * math.cos(a) + fx * math.sin(a)
+        leaf_z = -rz * math.cos(a) + fz * math.sin(a)
+        return math.degrees(math.atan2(-leaf_z, leaf_x))
+
+    policy_path = Path(__file__).resolve().parent / "door_policy.json"
+    if policy_path.exists():
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        open_deg = float(policy.get("default_preview_open_angle_deg", 18.0))
+        door_entries = policy.get("room_doors", {})
+    else:
+        open_deg = 18.0
+        door_entries = {
+            "Doctor door hinge 1": {"right_jamb_gltf": [3.894, 0.0, -3.55], "inward_dir_gltf": [0.0, 0.0, 1.0]},
+            "Doctor door hinge 2": {"right_jamb_gltf": [2.904, 0.0, -3.55], "inward_dir_gltf": [0.0, 0.0, 1.0]},
+            "Expanded door hinge 03": {"right_jamb_gltf": [7.745, 0.0, -4.51], "inward_dir_gltf": [1.0, 0.0, 0.0]},
+            "Expanded door hinge 04": {"right_jamb_gltf": [7.745, 0.0, -5.1], "inward_dir_gltf": [1.0, 0.0, 0.0]},
+            "Expanded door hinge 05": {"right_jamb_gltf": [12.454, 0.0, -14.305], "inward_dir_gltf": [-1.0, 0.0, 0.0]},
+            "Expanded door hinge 06": {"right_jamb_gltf": [12.454, 0.0, -15.295], "inward_dir_gltf": [-1.0, 0.0, 0.0]},
+            "Expanded door hinge 07": {"right_jamb_gltf": [-4.721, 0.0, -13.405], "inward_dir_gltf": [1.0, 0.0, 0.0]},
+            "Expanded door hinge 08": {"right_jamb_gltf": [-4.721, 0.0, -14.395], "inward_dir_gltf": [1.0, 0.0, 0.0]},
+            "Expanded door hinge Lounge": {"right_jamb_gltf": [-0.05, 0.0, -4.5], "inward_dir_gltf": [-1.0, 0.0, 0.0]},
+            "Expanded door hinge Store": {"right_jamb_gltf": [-4.19, 0.0, -8.213], "inward_dir_gltf": [0.0, 0.0, 1.0]},
+        }
+
     updated_doors = []
     for obj in scene.objects:
-        rule = room_door_rules.get(obj.name)
-        if rule is None:
+        entry = door_entries.get(obj.name)
+        if entry is None:
             continue
-        pos_gltf, yaw_deg = rule
+        pos_gltf = tuple(entry["right_jamb_gltf"])
+        inward_dir = tuple(entry["inward_dir_gltf"])
+        yaw_deg = compute_right_hand_inward_door_yaw_deg(inward_dir, open_deg)
+        full_90_deg = compute_right_hand_inward_door_yaw_deg(inward_dir, 90.0)
         obj.location = gltf_to_blender(pos_gltf)
         obj.scale = (1.0, 1.0, 1.0)
         obj.rotation_mode = "XYZ"
         obj.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
         if obj.parent is None:
             obj.matrix_parent_inverse.identity()
-        updated_doors.append(obj.name)
+        updated_doors.append({
+            "name": obj.name,
+            "preview_yaw_deg": round(yaw_deg, 2),
+            "full_open_90_yaw_deg": round(full_90_deg, 2),
+            "hinge_side": "right_jamb",
+        })
+
+    created_header_walls = []
+    wall_mat = bpy.data.materials.get("Warm ivory washable plaster")
+    for door_name, entry in door_entries.items():
+        hw = entry.get("header_wall_gltf")
+        if not hw:
+            continue
+        w_name = hw["name"]
+        mn = hw["min"]
+        mx = hw["max"]
+        size_gltf = (mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2])
+        center_gltf = ((mn[0] + mx[0]) * 0.5, (mn[1] + mx[1]) * 0.5, (mn[2] + mx[2]) * 0.5)
+        center_bl = gltf_to_blender(center_gltf)
+        # Convert glTF (X, Y_up, Z) extents to Blender (X, -Z, Y_up) extents
+        dims_bl = (abs(size_gltf[0]), abs(size_gltf[2]), abs(size_gltf[1]))
+
+        existing = bpy.data.objects.get(w_name)
+        if existing is None:
+            bpy.ops.mesh.primitive_cube_add(size=1.0, location=center_bl)
+            existing = bpy.context.active_object
+            existing.name = w_name
+            created_header_walls.append(w_name)
+        existing.location = center_bl
+        existing.dimensions = dims_bl
+        existing.rotation_euler = (0.0, 0.0, 0.0)
+        if wall_mat is not None:
+            existing.data.materials.clear()
+            existing.data.materials.append(wall_mat)
+
+    # Permanent Door Leaf Alignment Rule: extend door leaf stiles/upper panels/solid leaves
+    # to span cleanly from bottom clearance (6 mm) to frame header underside - top clearance (4 mm).
+    align_rule = policy.get("door_leaf_alignment_rule", {}) if policy_path.exists() else {}
+    aligned_leaves = []
+    if align_rule.get("required", True):
+        bot_c = float(align_rule.get("bottom_clearance_m", 0.006))
+        top_c = float(align_rule.get("top_clearance_m", 0.004))
+        for door_name, entry in door_entries.items():
+            hinge = bpy.data.objects.get(door_name)
+            header_bot = entry.get("frame_header_underside_y_m")
+            if hinge is None or header_bot is None:
+                continue
+            target_top = float(header_bot) - top_c
+            for child in hinge.children:
+                if child.type != "MESH" or not child.data:
+                    continue
+                lname = child.name.lower()
+                if lname.startswith("door solid stile") or lname.startswith("expanded solid door leaf"):
+                    new_min_z, new_max_z = bot_c, target_top
+                elif lname.startswith("upper solid panel"):
+                    new_min_z, new_max_z = 1.75, target_top
+                else:
+                    continue
+                zs = [v.co.z for v in child.data.vertices]
+                if not zs:
+                    continue
+                cur_min, cur_max = min(zs), max(zs)
+                cur_h = cur_max - cur_min
+                if cur_h > 1e-4:
+                    child.scale.z = (new_max_z - new_min_z) / cur_h
+                    child.location.z = (new_min_z + new_max_z) * 0.5 - ((cur_min + cur_max) * 0.5) * child.scale.z
+                    aligned_leaves.append({"door": door_name, "part": child.name, "top_m": round(new_max_z, 4)})
+
+    # Permanent Trim & Skirting Termination Rule: trim any node crossing a doorway opening
+    # flush to the adjacent door frame jamb as recorded in blender/door_policy.json.
+    trim_rule = policy.get("trim_and_skirting_termination_rule", {}) if policy_path.exists() else {}
+    trimmed_nodes = []
+    for item in trim_rule.get("trimmed_nodes", []):
+        obj = bpy.data.objects.get(item["name"])
+        if obj is None or obj.type != "MESH":
+            continue
+        mn, mx = item["new_min"], item["new_max"]
+        center_gltf = ((mn[0] + mx[0]) * 0.5, (mn[1] + mx[1]) * 0.5, (mn[2] + mx[2]) * 0.5)
+        size_gltf = (mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2])
+        obj.location = gltf_to_blender(center_gltf)
+        obj.dimensions = (abs(size_gltf[0]), abs(size_gltf[2]), abs(size_gltf[1]))
+        trimmed_nodes.append(item["name"])
+
+    # Permanent Consultation Signage Rule: verify/place consistent wall-mounted room boards
+    # beside every consultation room entrance (left-preferred, right-fallback, never on doors/frames).
+    sign_rule = policy.get("consultation_signage_rule", {}) if policy_path.exists() else {}
+    ensured_signs = []
+    if sign_rule.get("required", False):
+        bw, bh, bd = sign_rule.get("board_size_m", [0.36, 0.16, 0.016])
+        sign_mat = bpy.data.materials.get("RBH_Consultation_Signage_Body")
+        if sign_mat is None:
+            sign_mat = bpy.data.materials.new("RBH_Consultation_Signage_Body")
+            sign_mat.use_nodes = True
+            bsdf = sign_mat.node_tree.nodes.get("Principled BSDF")
+            if bsdf:
+                _set_input(bsdf, "Base Color", (0.04, 0.05, 0.045, 1.0))
+                _set_input(bsdf, "Roughness", 0.42)
+                _set_input(bsdf, "Metallic", 0.18)
+        for b in sign_rule.get("boards", []):
+            s_name = b["name"]
+            existing = bpy.data.objects.get(s_name)
+            if existing is None:
+                c_bl = gltf_to_blender(b["center"])
+                bpy.ops.mesh.primitive_cube_add(size=1.0, location=c_bl)
+                existing = bpy.context.active_object
+                existing.name = s_name
+                nx, _, nz = b["normal"]
+                if abs(nx) > abs(nz):
+                    existing.dimensions = (bd, bw, bh)
+                else:
+                    existing.dimensions = (bw, bd, bh)
+                existing.data.materials.clear()
+                existing.data.materials.append(sign_mat)
+            ensured_signs.append(s_name)
 
     return {
         "hidden_decorative_and_extra_furniture": hidden_count,
+        "deleted_obstructing_objects": deleted_count,
         "normalized_room_doors": updated_doors,
+        "header_walls_created_or_verified": created_header_walls,
+        "aligned_door_leaves": aligned_leaves,
+        "trimmed_doorway_strips": trimmed_nodes,
+        "ensured_signage_boards": ensured_signs,
     }
 
 

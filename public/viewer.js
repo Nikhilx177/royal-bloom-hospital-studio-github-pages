@@ -4,7 +4,8 @@ import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUnifo
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
-const MODEL_URL = '/models/Royal%20Bloom%20Hospital%20-%20Studio.glb';
+const SCENE_MANIFEST_URL = '/models/scene.json';
+const MODELS_BASE_URL = '/models/';
 const DRACO_DECODER_PATH = '/vendor/draco/';
 
 // Reusable math helpers outside the render loop (zero per-frame GC)
@@ -585,6 +586,7 @@ const dockToggleLabel = document.getElementById('dockToggleLabel');
 const modeOrbitBtn = document.getElementById('modeOrbit');
 const modeWalkBtn = document.getElementById('modeWalk');
 const walkHint = document.getElementById('walkHint');
+const dpadButtons = document.querySelectorAll('.dpad__btn');
 const ceilingToggleBtn = document.getElementById('ceilingToggle');
 const lensSelect = document.getElementById('lensSelect');
 const lightingSelect = document.getElementById('lightingSelect');
@@ -985,6 +987,7 @@ let baffleCeilingGroup = null;
 let receptionGroup = null;
 const ceilingMeshes = [];
 const selectableMeshes = [];
+const collidableMeshes = [];
 const modelBounds = new THREE.Box3(
   new THREE.Vector3(-7.5, -0.5, -21),
   new THREE.Vector3(14.5, 6.0, 9.5),
@@ -997,8 +1000,15 @@ const transition = {
   targetLook: new THREE.Vector3(),
 };
 
-// Walk mode state
+// Walk mode & D-pad navigation state
 const walkKeys = new Set();
+const dpadActive = {
+  forward: false,
+  backward: false,
+  left: false,
+  right: false,
+};
+const dpadVelocity = new THREE.Vector3();
 const walkState = {
   dragging: false,
   lastX: 0,
@@ -1008,6 +1018,102 @@ const walkState = {
   pitch: 0,
   velocity: new THREE.Vector3(),
 };
+
+const COLLISION_IGNORE_PATTERN =
+  /\b(floor|paving|apron|ground|road|curb|sidewalk|landscape|ceiling|soffit|bulkhead|roof|t-grid|acoustic tile|baffle|plenum|led|diffuser|smoke detector|canopy|sky|signage|text|logo|letter|pendant|bulb|rod|shade|cove|plinth light|kick)\b/i;
+const _colOrigin = new THREE.Vector3();
+const _colDir = new THREE.Vector3();
+
+function isHierarchyVisible(obj) {
+  let cur = obj;
+  while (cur) {
+    if (!cur.visible) return false;
+    cur = cur.parent;
+  }
+  return true;
+}
+
+function registerCollidableIfSolid(obj) {
+  if (!obj.isMesh || !obj.geometry) return;
+  const label = obj.name || obj.parent?.name || '';
+  if (COLLISION_IGNORE_PATTERN.test(label)) return;
+  _boxTmp.setFromObject(obj);
+  if (_boxTmp.isEmpty()) return;
+  const height = _boxTmp.max.y - _boxTmp.min.y;
+  // Skip flat horizontal floor/ceiling slabs and objects outside human walking band
+  if (height < 0.35 && (_boxTmp.max.y < 0.35 || _boxTmp.min.y > 2.0)) return;
+  if (_boxTmp.max.y < 0.42 || _boxTmp.min.y > 1.75) return;
+  collidableMeshes.push(obj);
+}
+
+function isAxisBlocked(originX, originZ, camY, dirX, dirZ, travel, targets) {
+  const radius = 0.36;
+  const probeFar = travel + radius;
+  const sampleHeights = camY <= 2.35 ? [0.65, 1.45] : [camY];
+  const sideOffsets = [0, -0.2, 0.2];
+  const prevNear = _raycaster.near;
+  const prevFar = _raycaster.far;
+  _raycaster.near = 0.01;
+  _raycaster.far = probeFar;
+  _colDir.set(dirX, 0, dirZ);
+
+  let blocked = false;
+  for (let hi = 0; hi < sampleHeights.length && !blocked; hi++) {
+    const sy = sampleHeights[hi];
+    for (let oi = 0; oi < sideOffsets.length && !blocked; oi++) {
+      const off = sideOffsets[oi];
+      const ox = originX + (dirZ !== 0 ? off : 0);
+      const oz = originZ + (dirX !== 0 ? off : 0);
+      _colOrigin.set(ox, sy, oz);
+      _raycaster.set(_colOrigin, _colDir);
+      const hits = _raycaster.intersectObjects(targets, false);
+      if (hits.length > 0 && hits[0].distance <= probeFar) {
+        blocked = true;
+      }
+    }
+  }
+
+  _raycaster.near = prevNear;
+  _raycaster.far = prevFar;
+  return blocked;
+}
+
+function resolveWalkCollision(origin, delta) {
+  if (collidableMeshes.length === 0) return;
+  if (Math.abs(delta.x) < 1e-5 && Math.abs(delta.z) < 1e-5) return;
+  const activeTargets = collidableMeshes.filter(isHierarchyVisible);
+  if (activeTargets.length === 0) return;
+
+  if (Math.abs(delta.x) >= 1e-5) {
+    const dirX = delta.x > 0 ? 1 : -1;
+    if (isAxisBlocked(origin.x, origin.z, origin.y, dirX, 0, Math.abs(delta.x), activeTargets)) {
+      delta.x = 0;
+    }
+  }
+  const nextX = origin.x + delta.x;
+  if (Math.abs(delta.z) >= 1e-5) {
+    const dirZ = delta.z > 0 ? 1 : -1;
+    if (isAxisBlocked(nextX, origin.z, origin.y, 0, dirZ, Math.abs(delta.z), activeTargets)) {
+      delta.z = 0;
+    }
+  }
+}
+
+function clampHorizontalBounds(pos) {
+  pos.x = THREE.MathUtils.clamp(pos.x, modelBounds.min.x - 3, modelBounds.max.x + 3);
+  pos.z = THREE.MathUtils.clamp(pos.z, modelBounds.min.z - 8, modelBounds.max.z + 3);
+}
+
+function clearDpadState() {
+  dpadActive.forward = false;
+  dpadActive.backward = false;
+  dpadActive.left = false;
+  dpadActive.right = false;
+  dpadVelocity.set(0, 0, 0);
+  for (const btn of dpadButtons) {
+    btn.classList.remove('is-pressed');
+  }
+}
 
 // Render-on-demand scheduler with software WebGL fence pacing
 let frameId = 0;
@@ -1089,18 +1195,61 @@ function stepFrame(now) {
         needsMore = true;
       }
     }
+    // Camera-relative D-pad navigation in Orbit mode (preserves OrbitControls completely)
+    const dpadForward = (dpadActive.forward ? 1 : 0) - (dpadActive.backward ? 1 : 0);
+    const dpadRight = (dpadActive.right ? 1 : 0) - (dpadActive.left ? 1 : 0);
+    if (dpadForward !== 0 || dpadRight !== 0 || dpadVelocity.lengthSq() > 0.0004) {
+      if (dpadForward !== 0 || dpadRight !== 0) {
+        transition.active = false;
+      }
+      camera.getWorldDirection(_vForward);
+      _vForward.y = 0;
+      if (_vForward.lengthSq() < 1e-6) _vForward.set(0, 0, -1);
+      _vForward.normalize();
+      _vRight.crossVectors(_vForward, camera.up).normalize();
+
+      _vA.set(0, 0, 0);
+      _vA.addScaledVector(_vForward, dpadForward);
+      _vA.addScaledVector(_vRight, dpadRight);
+      if (_vA.lengthSq() > 0) _vA.normalize().multiplyScalar(3.1);
+
+      const damp = isSoftwareGl ? 18 : 10;
+      dpadVelocity.x = THREE.MathUtils.damp(dpadVelocity.x, _vA.x, damp, dt);
+      dpadVelocity.z = THREE.MathUtils.damp(dpadVelocity.z, _vA.z, damp, dt);
+
+      _vB.set(dpadVelocity.x * dt, 0, dpadVelocity.z * dt);
+      resolveWalkCollision(camera.position, _vB);
+      if (_vB.x === 0) dpadVelocity.x = 0;
+      if (_vB.z === 0) dpadVelocity.z = 0;
+
+      const prevX = camera.position.x;
+      const prevZ = camera.position.z;
+      camera.position.x += _vB.x;
+      camera.position.z += _vB.z;
+      clampHorizontalBounds(camera.position);
+      controls.target.x += camera.position.x - prevX;
+      controls.target.z += camera.position.z - prevZ;
+      needsMore = true;
+    }
+
     const dampingChanged = controls.update();
     if (controls.enableDamping && dampingChanged) {
       needsMore = true;
     }
   } else {
     // Walk mode
-    const moveForward =
-      (walkKeys.has('KeyW') || walkKeys.has('ArrowUp') ? 1 : 0) -
-      (walkKeys.has('KeyS') || walkKeys.has('ArrowDown') ? 1 : 0);
-    const moveRight =
-      (walkKeys.has('KeyD') || walkKeys.has('ArrowRight') ? 1 : 0) -
-      (walkKeys.has('KeyA') || walkKeys.has('ArrowLeft') ? 1 : 0);
+    const moveForward = THREE.MathUtils.clamp(
+      (walkKeys.has('KeyW') || walkKeys.has('ArrowUp') || dpadActive.forward ? 1 : 0) -
+        (walkKeys.has('KeyS') || walkKeys.has('ArrowDown') || dpadActive.backward ? 1 : 0),
+      -1,
+      1,
+    );
+    const moveRight = THREE.MathUtils.clamp(
+      (walkKeys.has('KeyD') || walkKeys.has('ArrowRight') || dpadActive.right ? 1 : 0) -
+        (walkKeys.has('KeyA') || walkKeys.has('ArrowLeft') || dpadActive.left ? 1 : 0),
+      -1,
+      1,
+    );
     const moveUp =
       (walkKeys.has('KeyE') ? 1 : 0) - (walkKeys.has('KeyQ') ? 1 : 0);
     const speed = walkKeys.has('ShiftLeft') || walkKeys.has('ShiftRight') ? 6.0 : 3.1;
@@ -1134,17 +1283,13 @@ function stepFrame(now) {
       dt,
     );
 
-    camera.position.addScaledVector(walkState.velocity, dt);
-    camera.position.x = THREE.MathUtils.clamp(
-      camera.position.x,
-      modelBounds.min.x - 3,
-      modelBounds.max.x + 3,
-    );
-    camera.position.z = THREE.MathUtils.clamp(
-      camera.position.z,
-      modelBounds.min.z - 8,
-      modelBounds.max.z + 3,
-    );
+    _vB.set(walkState.velocity.x * dt, walkState.velocity.y * dt, walkState.velocity.z * dt);
+    resolveWalkCollision(camera.position, _vB);
+    if (_vB.x === 0) walkState.velocity.x = 0;
+    if (_vB.z === 0) walkState.velocity.z = 0;
+
+    camera.position.add(_vB);
+    clampHorizontalBounds(camera.position);
     camera.position.y = THREE.MathUtils.clamp(camera.position.y, 0.75, 12.0);
 
     _euler.set(walkState.pitch, walkState.yaw, 0, 'YXZ');
@@ -1216,6 +1361,7 @@ function setMode(nextMode) {
   transition.active = false;
   walkKeys.clear();
   walkState.velocity.set(0, 0, 0);
+  clearDpadState();
 
   if (mode === 'walk') {
     _euler.setFromQuaternion(camera.quaternion, 'YXZ');
@@ -1611,25 +1757,51 @@ function buildDoubleHeightBaffleCeiling() {
 const OLD_RECEPTION_PATTERN =
   /^(Reception curved Corian fascia|Reception continuous Corian worktop|Reception recessed timber toe kick|Reception timber fluting base|Accessible desk rear panel|Accessible reception solid surface|Accessible side panel|RECEPTION|Reception succulent|Branding curved timber panel|Branding sealed fluted timber|Reception peach stone backdrop|Computer monitor\.001|Keyboard\.001|Monitor base\.001|Monitor support\.001|Mouse\.001)(\.\d+)?$/i;
 
-// Remove decorative wall panels, cladding, artwork, planters, lounge seating/table, and
-// built-in cabinets outside reception and functional service counters so walls stay simple painted plaster.
+// Remove decorative wall panels, cladding, artwork, planters, and lounge seating/table outside
+// reception and functional service counters so walls stay simple painted plaster.
 const DECORATIVE_REMOVAL_PATTERN =
-  /^(Waiting vertical timber feature|Waiting textured mineral wall field|Sage cleanable wall cladding|Expanded washable wall protection|Consultation wood laminate upper wall|Consultation inset accent panel|Consultation ceiling timber profile|Stone panel fine joint|Framed acoustic art|Matte art backing|Natural floor planter|potted_plant_02_(dirt|leaves|pot)|potted_plant_04_(dirt|ground|plant|pot)|Doctor lounge sofa stage|Doctor lounge coffee table|Doctor lounge table base|Doctor lounge shared storage|Clinical storage cabinet|Expanded Clinical storage cabinet|Cabinet oak worktop|Expanded Cabinet oak worktop)(\.\d+)?$/i;
+  /^(Waiting vertical timber feature|Waiting textured mineral wall field|Sage cleanable wall cladding|Expanded washable wall protection|Consultation wood laminate upper wall|Consultation inset accent panel|Consultation ceiling timber profile|Stone panel fine joint|Framed acoustic art|Matte art backing|Natural floor planter|potted_plant_02_(dirt|leaves|pot)|potted_plant_04_(dirt|ground|plant|pot)|Doctor lounge sofa stage|Doctor lounge coffee table|Doctor lounge table base|Doctor lounge shared storage)(\.\d+)?$/i;
 
-// Consistent room door rule: every room door hinged on the RIGHT jamb (facing inward from
-// the corridor) and swinging 18° inward into its own room. Normalized to scale (1,1,1) to
-// eliminate Blender mirrored-export artifacts; exterior main entrance doors are untouched.
+// Permanent Door Opening Rule (applies to current and all future 3D models):
+// Every room entrance door hinges on the RIGHT jamb when viewed from outside looking in,
+// and swings inward toward the right-hand side so that at 90° open the leaf rests parallel
+// to the interior right-side wall. Normalized to scale (1,1,1) to fix mirrored exports;
+// exterior main entrance doors stay untouched for safety/egress clearance.
+const PERMANENT_DOOR_RULE_OPEN_DEG = 18;
+
+function computeRightHandInwardDoorYawDeg(inwardDir, openAngleDeg = PERMANENT_DOOR_RULE_OPEN_DEG) {
+  const [fx, , fz] = inwardDir;
+  // Viewer right vector (outside looking in, Y-up): R = F x UP = (-fz, 0, fx)
+  const rx = -fz;
+  const rz = fx;
+  const a = THREE.MathUtils.degToRad(openAngleDeg);
+  // Closed door runs from right jamb toward left jamb (-R); inward swing adds +F
+  const leafX = -rx * Math.cos(a) + fx * Math.sin(a);
+  const leafZ = -rz * Math.cos(a) + fz * Math.sin(a);
+  return THREE.MathUtils.radToDeg(Math.atan2(-leafZ, leafX));
+}
+
+function makeDoorRule(pos, inwardDir, openAngleDeg = PERMANENT_DOOR_RULE_OPEN_DEG) {
+  return {
+    pos,
+    inwardDir,
+    closedYawDeg: computeRightHandInwardDoorYawDeg(inwardDir, 0),
+    yawDeg: computeRightHandInwardDoorYawDeg(inwardDir, openAngleDeg),
+    fullOpenYawDeg: computeRightHandInwardDoorYawDeg(inwardDir, 90),
+  };
+}
+
 const ROOM_DOOR_RULES = {
-  'Doctor door hinge 1': { pos: [3.894, 0, -3.55], yawDeg: -18 },
-  'Doctor door hinge 2': { pos: [2.904, 0, -3.55], yawDeg: -18 },
-  'Expanded door hinge 03': { pos: [7.745, 0, -4.51], yawDeg: 72 },
-  'Expanded door hinge 04': { pos: [7.745, 0, -5.1], yawDeg: 72 },
-  'Expanded door hinge 05': { pos: [12.454, 0, -14.305], yawDeg: -108 },
-  'Expanded door hinge 06': { pos: [12.454, 0, -15.295], yawDeg: -108 },
-  'Expanded door hinge 07': { pos: [-4.721, 0, -13.405], yawDeg: 72 },
-  'Expanded door hinge 08': { pos: [-4.721, 0, -14.395], yawDeg: 72 },
-  'Expanded door hinge Lounge': { pos: [-0.05, 0, -4.5], yawDeg: -108 },
-  'Expanded door hinge Store': { pos: [-4.19, 0, -8.213], yawDeg: -18 },
+  'Doctor door hinge 1': makeDoorRule([3.894, 0, -3.55], [0, 0, 1]),
+  'Doctor door hinge 2': makeDoorRule([2.904, 0, -3.55], [0, 0, 1]),
+  'Expanded door hinge 03': makeDoorRule([7.745, 0, -3.6325], [1, 0, 0], 90),
+  'Expanded door hinge 04': makeDoorRule([7.745, 0, -5.1], [1, 0, 0], 0),
+  'Expanded door hinge 05': makeDoorRule([12.454, 0, -14.305], [-1, 0, 0]),
+  'Expanded door hinge 06': makeDoorRule([12.454, 0, -15.295], [-1, 0, 0]),
+  'Expanded door hinge 07': makeDoorRule([-4.721, 0, -13.405], [1, 0, 0]),
+  'Expanded door hinge 08': makeDoorRule([-4.721, 0, -14.395], [1, 0, 0]),
+  'Expanded door hinge Lounge': makeDoorRule([-0.05, 0, -4.5], [-1, 0, 0]),
+  'Expanded door hinge Store': makeDoorRule([-4.19, 0, -8.213], [0, 0, 1]),
 };
 
 // Build sculptural curved warm-ivory & natural oak reception desk matching the user's reference photo
@@ -1968,14 +2140,19 @@ function buildSignatureReception() {
 
   scene.add(group);
   receptionGroup = group;
+  group.updateMatrixWorld(true);
   group.traverse((child) => {
-    if (child.isMesh) selectableMeshes.push(child);
+    if (child.isMesh) {
+      selectableMeshes.push(child);
+      registerCollidableIfSolid(child);
+    }
   });
 }
 
 function classifyModel(root) {
   ceilingMeshes.length = 0;
   selectableMeshes.length = 0;
+  collidableMeshes.length = 0;
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
   root.updateMatrixWorld(true);
@@ -1983,7 +2160,8 @@ function classifyModel(root) {
 
   root.traverse((obj) => {
     // Normalize room door hinge group nodes (must run before isMesh guard)
-    const doorRule = ROOM_DOOR_RULES[obj.name];
+    const doorRule =
+      ROOM_DOOR_RULES[obj.name] || ROOM_DOOR_RULES[obj.name.replace(/_/g, ' ')];
     if (doorRule) {
       obj.position.set(doorRule.pos[0], doorRule.pos[1], doorRule.pos[2]);
       obj.scale.set(1, 1, 1);
@@ -2251,13 +2429,18 @@ function classifyModel(root) {
       materials.some((m) => (m?.name || '').toLowerCase().includes('warm ivory washable plaster'))
     ) {
       // Apply seamless warm ivory (#F4F1EA) + exact 3 ft matte greige tile (#D2C7B7) on interior walls
+      // (Wall-above-door-frame lintels sit above 2.30 m, so they stay pure #F4F1EA matching the upper wall.)
       _boxTmp.setFromObject(obj);
-      if (_boxTmp.min.y <= 0.15 && _boxTmp.max.y >= 0.80) {
+      if (
+        /^Wall[_\s]+above[_\s]+door[_\s]+frame/i.test(obj.name) ||
+        (_boxTmp.min.y <= 0.15 && _boxTmp.max.y >= 0.80)
+      ) {
         obj.material = healthcareWallMat;
       }
     }
 
     selectableMeshes.push(obj);
+    registerCollidableIfSolid(obj);
   });
 
   // Mount the new architectural linear baffle ceiling inside the double-height lobby
@@ -2386,6 +2569,42 @@ window.addEventListener('keyup', (e) => {
   walkKeys.delete(e.code);
 });
 
+// D-pad continuous press-and-hold navigation (desktop mouse + mobile touch)
+for (const btn of dpadButtons) {
+  const dir = btn.dataset.dir;
+  if (!dir || !(dir in dpadActive)) continue;
+
+  const stopPress = (e) => {
+    dpadActive[dir] = false;
+    btn.classList.remove('is-pressed');
+    if (e?.pointerId !== undefined && btn.hasPointerCapture(e.pointerId)) {
+      btn.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    btn.setPointerCapture(e.pointerId);
+    dpadActive[dir] = true;
+    btn.classList.add('is-pressed');
+    transition.active = false;
+    lastFrameTime = performance.now();
+    requestRender();
+  });
+  btn.addEventListener('pointerup', stopPress);
+  btn.addEventListener('pointercancel', stopPress);
+  btn.addEventListener('lostpointercapture', () => {
+    dpadActive[dir] = false;
+    btn.classList.remove('is-pressed');
+  });
+}
+
+window.addEventListener('blur', clearDpadState);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearDpadState();
+});
+
 // Dock collapse / expand
 function toggleDock() {
   const collapsed = dockWrapper.classList.toggle('is-collapsed');
@@ -2437,53 +2656,246 @@ dracoLoader.preload();
 const gltfLoader = new GLTFLoader();
 gltfLoader.setDRACOLoader(dracoLoader);
 
-function loadHospitalModel() {
+const assetGltfCache = new Map();
+const modularObjectMap = new Map();
+let activeManifest = null;
+let activeMaterialLib = new Map();
+
+function buildAssetUrl(relPath, version, hash) {
+  const encoded = relPath
+    .split('/')
+    .map((seg) => encodeURIComponent(seg))
+    .join('/');
+  const params = new URLSearchParams();
+  if (version !== undefined) params.set('v', String(version));
+  if (hash) params.set('h', String(hash));
+  const qs = params.toString();
+  return `${MODELS_BASE_URL}${encoded}${qs ? `?${qs}` : ''}`;
+}
+
+function loadGlbCached(url) {
+  if (assetGltfCache.has(url)) return assetGltfCache.get(url);
+  const promise = new Promise((resolve, reject) => {
+    gltfLoader.load(url, resolve, undefined, reject);
+  });
+  assetGltfCache.set(url, promise);
+  return promise;
+}
+
+function normMatKey(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function applyMaterialOverridesToNode(group, entry) {
+  const overrides = entry.materialOverrides;
+  if (!overrides || Object.keys(overrides).length === 0) return;
+  const ovKeys = Object.keys(overrides);
+  group.traverse((child) => {
+    if (!child.isMesh || !child.material) return;
+    const mats = Array.isArray(child.material) ? child.material : [child.material];
+    let changed = false;
+    const next = mats.map((mat) => {
+      const matNorm = normMatKey(mat.name);
+      const matchKey =
+        ovKeys.find((k) => {
+          if (k === '*') return true;
+          const libMat = activeMaterialLib.get(k);
+          const libNorm = libMat ? normMatKey(libMat.name) : '';
+          const kNorm = normMatKey(k.replace(/^mat_/, ''));
+          return k === mat.name || kNorm === matNorm || (libNorm && libNorm === matNorm);
+        }) || null;
+      if (!matchKey) return mat;
+      const ov = overrides[matchKey];
+      const cloned = mat.clone();
+      cloned.userData = { ...(mat.userData || {}), overriddenBy: entry.id, materialId: matchKey };
+      if (ov.color && cloned.color) cloned.color.set(ov.color);
+      if (ov.roughness !== undefined && 'roughness' in cloned) cloned.roughness = ov.roughness;
+      if (ov.metalness !== undefined && 'metalness' in cloned) cloned.metalness = ov.metalness;
+      if (ov.opacity !== undefined && 'opacity' in cloned) {
+        cloned.opacity = ov.opacity;
+        cloned.transparent = ov.opacity < 1;
+      }
+      if (ov.emissive && cloned.emissive) cloned.emissive.set(ov.emissive);
+      if (ov.emissiveIntensity !== undefined && 'emissiveIntensity' in cloned) {
+        cloned.emissiveIntensity = ov.emissiveIntensity;
+      }
+      cloned.needsUpdate = true;
+      changed = true;
+      return cloned;
+    });
+    if (changed) child.material = Array.isArray(child.material) ? next : next[0];
+  });
+}
+
+function wrapModularEntry(entry, gltfScene) {
+  const wrapper = new THREE.Group();
+  wrapper.name = `MOD_${entry.id}`;
+  wrapper.userData = {
+    objectId: entry.id,
+    assetId: entry.assetId,
+    roomId: entry.roomId,
+    category: entry.category,
+    parentId: entry.parent,
+    attachmentPoint: entry.attachmentPoint,
+    collidable: entry.collidable !== false,
+    version: entry.version,
+    hash: entry.hash,
+    constraints: entry.constraints || {},
+  };
+
+  if (Array.isArray(entry.position)) {
+    wrapper.position.set(entry.position[0], entry.position[1], entry.position[2]);
+  }
+  if (Array.isArray(entry.rotation) && entry.rotation.length === 4) {
+    wrapper.quaternion.set(entry.rotation[0], entry.rotation[1], entry.rotation[2], entry.rotation[3]);
+  }
+  if (Array.isArray(entry.scale)) {
+    wrapper.scale.set(entry.scale[0], entry.scale[1], entry.scale[2]);
+  }
+  wrapper.visible = entry.visible !== false;
+
+  const instanceRoot = gltfScene.clone(true);
+  instanceRoot.traverse((child) => {
+    child.userData = {
+      ...(child.userData || {}),
+      objectId: entry.id,
+      assetId: entry.assetId,
+      roomId: entry.roomId,
+      category: entry.category,
+    };
+  });
+  wrapper.add(instanceRoot);
+  return wrapper;
+}
+
+async function runWithConcurrency(items, limit, worker) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  async function next() {
+    while (cursor < items.length) {
+      const idx = cursor++;
+      results[idx] = await worker(items[idx], idx);
+    }
+  }
+  const runners = [];
+  for (let i = 0; i < Math.min(limit, items.length); i++) runners.push(next());
+  await Promise.all(runners);
+  return results;
+}
+
+async function loadHospitalModel() {
   retryBtn.hidden = true;
   loadingOverlay.classList.remove('is-hidden');
-  loadingStatus.textContent = 'Downloading 3D model…';
+  loadingStatus.textContent = 'Loading scene manifest…';
   loadingProgress.style.width = '5%';
 
-  gltfLoader.load(
-    MODEL_URL,
-    (gltf) => {
-      if (modelRoot) {
-        scene.remove(modelRoot);
-      }
-      modelRoot = gltf.scene;
-      scene.add(modelRoot);
-      classifyModel(modelRoot);
+  try {
+    const manifestResp = await fetch(`${SCENE_MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!manifestResp.ok) throw new Error(`Manifest HTTP ${manifestResp.status}`);
+    const manifest = await manifestResp.json();
+    activeManifest = manifest;
 
-      loadingStatus.textContent = 'Preparing scene…';
-      loadingProgress.style.width = '100%';
-
-      if (!isSoftwareGl) {
-        renderer.compile(scene, camera);
+    // Load reusable material library metadata (read-only)
+    if (manifest.libraries?.materials) {
+      const matResp = await fetch(
+        `${MODELS_BASE_URL}${manifest.libraries.materials}?t=${Date.now()}`,
+        { cache: 'no-store' },
+      );
+      if (matResp.ok) {
+        const matJson = await matResp.json();
+        activeMaterialLib = new Map((matJson.materials || []).map((m) => [m.id, m]));
       }
+    }
 
-      applyPreset('lobby', true);
-      loadingOverlay.classList.add('is-hidden');
-    },
-    (xhr) => {
-      if (xhr.lengthComputable && xhr.total > 0) {
-        const pct = Math.min(95, Math.round((xhr.loaded / xhr.total) * 100));
-        loadingProgress.style.width = `${pct}%`;
-        loadingStatus.textContent =
-          pct < 95
-            ? `Downloading 3D model (${pct}%)…`
-            : 'Decompressing geometry…';
-      } else {
-        loadingStatus.textContent = 'Loading 3D model…';
-        loadingProgress.style.width = '45%';
+    const entries = (manifest.objects || []).filter((o) => o.path);
+    const total = entries.length;
+    let completed = 0;
+
+    if (modelRoot) {
+      scene.remove(modelRoot);
+    }
+    modularObjectMap.clear();
+    const assembledRoot = new THREE.Group();
+    assembledRoot.name = 'Royal_Bloom_Hospital_Modular_Scene';
+
+    // Load unique assets with bounded concurrency (cached across shared instances)
+    const wrappers = await runWithConcurrency(entries, 8, async (entry) => {
+      const url = buildAssetUrl(entry.path, entry.version, entry.hash);
+      const gltf = await loadGlbCached(url);
+      const wrapper = wrapModularEntry(entry, gltf.scene);
+      completed++;
+      const pct = Math.min(94, 10 + Math.round((completed / Math.max(1, total)) * 84));
+      loadingProgress.style.width = `${pct}%`;
+      loadingStatus.textContent = `Loading modular assets (${completed}/${total})…`;
+      return { entry, wrapper };
+    });
+
+    for (const { entry, wrapper } of wrappers) {
+      modularObjectMap.set(entry.id, wrapper);
+      assembledRoot.add(wrapper);
+    }
+
+    modelRoot = assembledRoot;
+    scene.add(modelRoot);
+    classifyModel(modelRoot);
+
+    // Apply explicit per-object material overrides from scene.json AFTER default styling
+    for (const { entry, wrapper } of wrappers) {
+      applyMaterialOverridesToNode(wrapper, entry);
+    }
+
+    loadingStatus.textContent = 'Preparing scene…';
+    loadingProgress.style.width = '100%';
+
+    if (!isSoftwareGl) {
+      renderer.compile(scene, camera);
+    }
+
+    applyPreset('lobby', true);
+    loadingOverlay.classList.add('is-hidden');
+  } catch (err) {
+    console.error('Failed to assemble modular Royal Bloom Hospital scene:', err);
+    loadingStatus.textContent =
+      'Unable to load the modular 3D scene. Check your connection and retry.';
+    loadingProgress.style.width = '0%';
+    retryBtn.hidden = false;
+  }
+}
+
+// Programmatic read-only incremental asset refresh helper (used by automated validation, no UI)
+async function refreshModularAsset(objectId) {
+  if (!modelRoot) return false;
+  const manifestResp = await fetch(`${SCENE_MANIFEST_URL}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!manifestResp.ok) return false;
+  const manifest = await manifestResp.json();
+  activeManifest = manifest;
+  const entry = (manifest.objects || []).find((o) => o.id === objectId);
+  if (!entry) return false;
+
+  const url = buildAssetUrl(entry.path, entry.version, entry.hash);
+  assetGltfCache.delete(url);
+  const gltf = await loadGlbCached(url);
+
+  const prev = modularObjectMap.get(objectId);
+  if (prev) {
+    modelRoot.remove(prev);
+    // Remove only this asset's collision proxies before reclassifying
+    for (let i = collidableMeshes.length - 1; i >= 0; i--) {
+      if (collidableMeshes[i]?.userData?.objectId === objectId) {
+        collidableMeshes.splice(i, 1);
       }
-    },
-    (err) => {
-      console.error('Failed to load Royal Bloom Hospital GLB:', err);
-      loadingStatus.textContent =
-        'Unable to load the 3D model. Check your connection and retry.';
-      loadingProgress.style.width = '0%';
-      retryBtn.hidden = false;
-    },
-  );
+    }
+  }
+  const wrapper = wrapModularEntry(entry, gltf.scene);
+  modularObjectMap.set(objectId, wrapper);
+  modelRoot.add(wrapper);
+  classifyModel(modelRoot);
+  applyMaterialOverridesToNode(wrapper, entry);
+  requestRender();
+  return true;
 }
 
 // Cleanup on page unload

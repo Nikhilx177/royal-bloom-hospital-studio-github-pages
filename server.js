@@ -9,14 +9,26 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
-// Explicit MIME types via setHeaders for compatibility across Express versions
+// Explicit MIME types & cache-busting headers for modular 3D scene assets
 function setAssetHeaders(res, filePath) {
   if (filePath.endsWith('.glb')) {
     res.setHeader('Content-Type', 'model/gltf-binary');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
   } else if (filePath.endsWith('.gltf')) {
     res.setHeader('Content-Type', 'model/gltf+json');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
   } else if (filePath.endsWith('.wasm')) {
     res.setHeader('Content-Type', 'application/wasm');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+  } else if (filePath.endsWith('.webp')) {
+    res.setHeader('Content-Type', 'image/webp');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+  } else if (filePath.endsWith('.png')) {
+    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+  } else if (filePath.endsWith('.json')) {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
   }
 }
 
@@ -46,11 +58,11 @@ app.use(
   ),
 );
 
-// Serve the imported GLB model assets
+// Serve the modular GLB scene, manifest, material & texture libraries
 app.use(
   '/models',
   express.static(path.join(__dirname, 'models'), {
-    maxAge: '1h',
+    etag: true,
     setHeaders: setAssetHeaders,
   }),
 );

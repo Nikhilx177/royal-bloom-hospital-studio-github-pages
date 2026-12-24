@@ -1,0 +1,44 @@
+{
+  "policy_name": "Permanently Removed Obstructing Objects",
+  "version": "1.0.0",
+  "enforcement": "hard_delete_from_scene_and_glb_never_hide_or_reinsert",
+  "apply_to_future_models": true,
+  "removed_object_groups": [
+    {
+      "id": "privacy_curtains_and_tracks",
+      "reason": "Obstructs examination area movement space and furniture layout",
+      "name_prefixes": [
+        "Privacy curtain track",
+        "Expanded Privacy curtain track",
+        "Stacked privacy curtain",
+        "Expanded Stacked privacy curtain",
+        "Pleated privacy curtain | washable textile",
+        "Expanded Pleated privacy curtain | washable textile"
+      ]
+    },
+    {
+      "id": "clinical_storage_cabinets_and_tops",
+      "reason": "Obstructs consultation desk side clearance and movement space",
+      "name_prefixes": [
+        "Clinical storage cabinet",
+        "Expanded Clinical storage cabinet",
+        "Cabinet oak worktop",
+        "Expanded Cabinet oak worktop"
+      ]
+    },
+    {
+      "id": "vitals_monitor_floor_stands",
+      "reason": "Obstructs circulation between examination couch and guest chairs",
+      "name_prefixes": [
+        "Medical equipment trolley base",
+        "Expanded Medical equipment trolley base",
+        "Vitals monitor support",
+        "Expanded Vitals monitor support",
+        "Vitals monitor housing",
+        "Expanded Vitals monitor housing",
+        "Vitals screen",
+        "Expanded Vitals screen"
+      ]
+    }
+  ]
+}

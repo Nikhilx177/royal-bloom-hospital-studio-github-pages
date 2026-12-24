@@ -1,0 +1,4147 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectName": "Royal Bloom Hospital Studio",
+  "units": "meters",
+  "coordinateSystem": "glTF_Y_up_right_handed",
+  "origin": "ground_floor_finished_level_y0",
+  "upAxis": "Y",
+  "forwardAxis": "-Z",
+  "backupSource": "backups/Royal Bloom Hospital - Studio.pre-modular.glb",
+  "backupSourceSha256": "f3063f04d53f500435f5baca1b717c05b60f2f3edd58b1813c857b88ad3c55f5",
+  "generatedAt": "2026-12-24T16:29:13.616Z",
+  "manifestVersion": 13,
+  "policies": {
+    "doorPolicy": "blender/door_policy.json",
+    "removedAssetsPolicy": "blender/removed_assets_policy.json",
+    "modularScenePolicy": "blender/modular_scene_policy.json"
+  },
+  "libraries": {
+    "materials": "materials/materials.json",
+    "textures": "textures/textures.json"
+  },
+  "removedCategories": {
+    "curtains": {
+      "directory": "attachments/curtains",
+      "status": "permanently_removed",
+      "policyRef": "blender/removed_assets_policy.json"
+    }
+  },
+  "stats": {
+    "sourceRootNodes": 2182,
+    "uniqueAssetFiles": 63,
+    "sceneInstances": 63,
+    "reusedSharedAssetInstances": 13,
+    "totalModularGlbBytes": 4550364,
+    "materialCount": 81,
+    "textureCount": 34
+  },
+  "rooms": {
+    "building_structure": {
+      "name": "Building Structure",
+      "type": "structure"
+    },
+    "building_wide": {
+      "name": "Building Wide",
+      "type": "global"
+    },
+    "exterior": {
+      "name": "Exterior Forecourt & Facade",
+      "type": "exterior"
+    },
+    "entrance": {
+      "name": "Main Entrance",
+      "type": "entrance"
+    },
+    "lobby": {
+      "name": "Double-Height Waiting Lobby",
+      "type": "waiting"
+    },
+    "reception": {
+      "name": "Reception Area",
+      "type": "service"
+    },
+    "corridor_central": {
+      "name": "Central OPD Corridor",
+      "type": "corridor"
+    },
+    "corridor_east": {
+      "name": "East Wing Corridor",
+      "type": "corridor"
+    },
+    "corridor_west": {
+      "name": "West Wing Corridor",
+      "type": "corridor"
+    },
+    "room_01": {
+      "name": "Consultation Room 01",
+      "type": "consultation",
+      "doorId": "door_room_01",
+      "signageId": "sign_room_01"
+    },
+    "room_02": {
+      "name": "Consultation Room 02",
+      "type": "consultation",
+      "doorId": "door_room_02",
+      "signageId": "sign_room_02"
+    },
+    "room_03": {
+      "name": "Consultation Room 03",
+      "type": "consultation",
+      "doorId": "door_room_03",
+      "signageId": "sign_room_03"
+    },
+    "room_04": {
+      "name": "Consultation Room 04",
+      "type": "consultation",
+      "doorId": "door_room_04",
+      "signageId": "sign_room_04"
+    },
+    "room_05": {
+      "name": "Consultation Room 05",
+      "type": "consultation",
+      "doorId": "door_room_05",
+      "signageId": "sign_room_05"
+    },
+    "room_06": {
+      "name": "Consultation Room 06",
+      "type": "consultation",
+      "doorId": "door_room_06",
+      "signageId": "sign_room_06"
+    },
+    "room_07": {
+      "name": "Consultation Room 07",
+      "type": "consultation",
+      "doorId": "door_room_07",
+      "signageId": "sign_room_07"
+    },
+    "room_08": {
+      "name": "Consultation Room 08",
+      "type": "consultation",
+      "doorId": "door_room_08",
+      "signageId": "sign_room_08"
+    },
+    "lounge": {
+      "name": "Doctor Lounge",
+      "type": "staff",
+      "doorId": "door_lounge"
+    },
+    "store": {
+      "name": "Medical Store",
+      "type": "storage",
+      "doorId": "door_store"
+    }
+  },
+  "assets": {
+    "asset_waiting_bench_3_seat_a": {
+      "id": "asset_waiting_bench_3_seat_a",
+      "path": "attachments/furniture/waiting_bench_3_seat_a.glb",
+      "version": 1,
+      "hash": "3e5d71f8c587",
+      "byteSize": 12892,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_3_seat_b": {
+      "id": "asset_waiting_bench_3_seat_b",
+      "path": "attachments/furniture/waiting_bench_3_seat_b.glb",
+      "version": 1,
+      "hash": "2128e5484219",
+      "byteSize": 12924,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_3_seat_3": {
+      "id": "asset_waiting_bench_3_seat_3",
+      "path": "attachments/furniture/waiting_bench_3_seat_3.glb",
+      "version": 1,
+      "hash": "b165f36514b3",
+      "byteSize": 12928,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_3_seat_4": {
+      "id": "asset_waiting_bench_3_seat_4",
+      "path": "attachments/furniture/waiting_bench_3_seat_4.glb",
+      "version": 1,
+      "hash": "cddd786a65ac",
+      "byteSize": 12932,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_3_seat_5": {
+      "id": "asset_waiting_bench_3_seat_5",
+      "path": "attachments/furniture/waiting_bench_3_seat_5.glb",
+      "version": 1,
+      "hash": "cf45e940c30b",
+      "byteSize": 12924,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_3_seat_6": {
+      "id": "asset_waiting_bench_3_seat_6",
+      "path": "attachments/furniture/waiting_bench_3_seat_6.glb",
+      "version": 1,
+      "hash": "f689b60c42d4",
+      "byteSize": 12932,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_3_seat_7": {
+      "id": "asset_waiting_bench_3_seat_7",
+      "path": "attachments/furniture/waiting_bench_3_seat_7.glb",
+      "version": 1,
+      "hash": "0ebd00d8bb87",
+      "byteSize": 12916,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_3_seat_8": {
+      "id": "asset_waiting_bench_3_seat_8",
+      "path": "attachments/furniture/waiting_bench_3_seat_8.glb",
+      "version": 1,
+      "hash": "ab9c11bbe561",
+      "byteSize": 12920,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_4_seat": {
+      "id": "asset_waiting_bench_4_seat",
+      "path": "attachments/furniture/waiting_bench_4_seat.glb",
+      "version": 1,
+      "hash": "88ecc90e37ab",
+      "byteSize": 12848,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_4_seat_2": {
+      "id": "asset_waiting_bench_4_seat_2",
+      "path": "attachments/furniture/waiting_bench_4_seat_2.glb",
+      "version": 1,
+      "hash": "9537e5aa8a7c",
+      "byteSize": 12868,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_4_seat_3": {
+      "id": "asset_waiting_bench_4_seat_3",
+      "path": "attachments/furniture/waiting_bench_4_seat_3.glb",
+      "version": 1,
+      "hash": "d253439885cd",
+      "byteSize": 12876,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_4_seat_4": {
+      "id": "asset_waiting_bench_4_seat_4",
+      "path": "attachments/furniture/waiting_bench_4_seat_4.glb",
+      "version": 1,
+      "hash": "22f7451e2452",
+      "byteSize": 12872,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "asset_waiting_bench_4_seat_5": {
+      "id": "asset_waiting_bench_4_seat_5",
+      "path": "attachments/furniture/waiting_bench_4_seat_5.glb",
+      "version": 1,
+      "hash": "bf1352bcf97f",
+      "byteSize": 12904,
+      "triangleCount": 1168,
+      "nodeCount": 12,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "reusable": true,
+      "instanceCount": 1
+    },
+    "construction_ceilings": {
+      "id": "construction_ceilings",
+      "path": "construction/ceilings.glb",
+      "version": 1,
+      "hash": "f48fb67fdf45",
+      "byteSize": 309196,
+      "triangleCount": 11056,
+      "nodeCount": 1170,
+      "rootNodeCount": 1170,
+      "materials": [
+        "mat_hvac_dark_ventilation_slots",
+        "mat_white_powder_coated_t_grid",
+        "mat_vent_diffuser_white_aluminium",
+        "mat_perforated_acoustic_metal_ceiling_panels_600mm",
+        "mat_acoustic_plaster_ceilings",
+        "mat_warm_ivory_washable_plaster",
+        "mat_entrance_canopy_charcoal_soffit",
+        "mat_monumental_portal_grey_stone_cladding"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "construction_floors": {
+      "id": "construction_floors",
+      "path": "construction/floors.glb",
+      "version": 1,
+      "hash": "667ba2c6d571",
+      "byteSize": 42076,
+      "triangleCount": 2414,
+      "nodeCount": 35,
+      "rootNodeCount": 35,
+      "materials": [
+        "mat_seamless_homogeneous_resilient_clinical_floor",
+        "mat_main_marble_floor_cycles_ao_pbr",
+        "mat_entrance_stair_flamed_dark_grey_granite",
+        "mat_exterior_geometric_ivory_and_grey_stone_paving",
+        "mat_entrance_stair_anti_slip_insert_light_grey",
+        "mat_entrance_stair_honed_graphite_stone_riser",
+        "mat_ivory_marble_2k_photographed_pbr",
+        "mat_warm_ivory_washable_plaster",
+        "mat_royal_bloom_forest_green",
+        "mat_exterior_limestone"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "construction_pillars": {
+      "id": "construction_pillars",
+      "path": "construction/pillars.glb",
+      "version": 1,
+      "hash": "e10586dc8332",
+      "byteSize": 14664,
+      "triangleCount": 564,
+      "nodeCount": 13,
+      "rootNodeCount": 13,
+      "materials": [
+        "mat_warm_limestone_wall_panel_7",
+        "mat_monumental_portal_grey_stone_cladding"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "construction_walls": {
+      "id": "construction_walls",
+      "path": "construction/walls.glb",
+      "version": 3,
+      "hash": "afa401a08634",
+      "byteSize": 167524,
+      "triangleCount": 7264,
+      "nodeCount": 74,
+      "rootNodeCount": 74,
+      "materials": [
+        "mat_warm_ivory_washable_plaster",
+        "mat_exterior_red_brown_shadow_reveal",
+        "mat_exterior_red_brown_terracotta_architectural_finish",
+        "mat_natural_oak_veneer_2k_photographed_pbr"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "counter_reception": {
+      "id": "counter_reception",
+      "path": "attachments/counters/counter_reception.glb",
+      "version": 1,
+      "hash": "1ccd2aad33be",
+      "byteSize": 174216,
+      "triangleCount": 23148,
+      "nodeCount": 90,
+      "rootNodeCount": 50,
+      "materials": [
+        "mat_ivory_acrylic_solid_surface",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_dark_monitor_glass",
+        "mat_recessed_warm_white_architectural_profile",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory",
+        "mat_warm_ivory_washable_plaster",
+        "mat_staff_chair_graphite_technical_upholstery",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_arm_caps_and_glides_black_polymer"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "decorative": {
+      "id": "decorative",
+      "path": "attachments/decorative/decorative.glb",
+      "version": 1,
+      "hash": "d5ab67e73158",
+      "byteSize": 615624,
+      "triangleCount": 78735,
+      "nodeCount": 13,
+      "rootNodeCount": 3,
+      "materials": [
+        "mat_potted_plant_02_pot",
+        "mat_potted_plant_02_leaves",
+        "mat_potted_plant_04"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_lounge": {
+      "id": "door_lounge",
+      "path": "attachments/doors/door_lounge.glb",
+      "version": 1,
+      "hash": "dd3e80aef870",
+      "byteSize": 17972,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_main_entrance": {
+      "id": "door_main_entrance",
+      "path": "attachments/doors/door_main_entrance.glb",
+      "version": 1,
+      "hash": "0ef8ee253441",
+      "byteSize": 17184,
+      "triangleCount": 1016,
+      "nodeCount": 17,
+      "rootNodeCount": 5,
+      "materials": [
+        "mat_inner_door_grey_polished_granite_surround",
+        "mat_curtain_wall_slim_charcoal_aluminium",
+        "mat_full_height_neutral_cool_gray_architectural_glass",
+        "mat_champagne_satin_metal"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_01": {
+      "id": "door_room_01",
+      "path": "attachments/doors/door_room_01.glb",
+      "version": 1,
+      "hash": "b3a727e8f84b",
+      "byteSize": 25608,
+      "triangleCount": 1204,
+      "nodeCount": 10,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_frosted_vision_glazing",
+        "mat_champagne_satin_metal"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_02": {
+      "id": "door_room_02",
+      "path": "attachments/doors/door_room_02.glb",
+      "version": 1,
+      "hash": "0d473a46b2f8",
+      "byteSize": 25640,
+      "triangleCount": 1204,
+      "nodeCount": 10,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_frosted_vision_glazing",
+        "mat_champagne_satin_metal"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_03": {
+      "id": "door_room_03",
+      "path": "attachments/doors/door_room_03.glb",
+      "version": 3,
+      "hash": "bf7c2f138867",
+      "byteSize": 17924,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_04": {
+      "id": "door_room_04",
+      "path": "attachments/doors/door_room_04.glb",
+      "version": 3,
+      "hash": "98910db5eaa7",
+      "byteSize": 17920,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_05": {
+      "id": "door_room_05",
+      "path": "attachments/doors/door_room_05.glb",
+      "version": 1,
+      "hash": "ec2a7dbb9633",
+      "byteSize": 17980,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_06": {
+      "id": "door_room_06",
+      "path": "attachments/doors/door_room_06.glb",
+      "version": 1,
+      "hash": "aa55cdafc700",
+      "byteSize": 17984,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_07": {
+      "id": "door_room_07",
+      "path": "attachments/doors/door_room_07.glb",
+      "version": 1,
+      "hash": "2da3412d7936",
+      "byteSize": 17984,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_room_08": {
+      "id": "door_room_08",
+      "path": "attachments/doors/door_room_08.glb",
+      "version": 1,
+      "hash": "d9b077145211",
+      "byteSize": 17984,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "door_store": {
+      "id": "door_store",
+      "path": "attachments/doors/door_store.glb",
+      "version": 1,
+      "hash": "850f2a6d616f",
+      "byteSize": 17944,
+      "triangleCount": 940,
+      "nodeCount": 7,
+      "rootNodeCount": 4,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_lounge": {
+      "id": "furniture_lounge",
+      "path": "attachments/furniture/furniture_lounge.glb",
+      "version": 1,
+      "hash": "085badbce08e",
+      "byteSize": 20360,
+      "triangleCount": 1316,
+      "nodeCount": 13,
+      "rootNodeCount": 13,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_doctor_lounge_cleanable_matte_upholstery",
+        "mat_graphite_powder_coating"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_01": {
+      "id": "furniture_room_01",
+      "path": "attachments/furniture/furniture_room_01.glb",
+      "version": 1,
+      "hash": "8e7f00b237dc",
+      "byteSize": 208792,
+      "triangleCount": 33472,
+      "nodeCount": 87,
+      "rootNodeCount": 33,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_02": {
+      "id": "furniture_room_02",
+      "path": "attachments/furniture/furniture_room_02.glb",
+      "version": 1,
+      "hash": "7ed2f496b3ee",
+      "byteSize": 216444,
+      "triangleCount": 33900,
+      "nodeCount": 87,
+      "rootNodeCount": 33,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_03": {
+      "id": "furniture_room_03",
+      "path": "attachments/furniture/furniture_room_03.glb",
+      "version": 1,
+      "hash": "8ae003a1cec5",
+      "byteSize": 170972,
+      "triangleCount": 31520,
+      "nodeCount": 69,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_04": {
+      "id": "furniture_room_04",
+      "path": "attachments/furniture/furniture_room_04.glb",
+      "version": 1,
+      "hash": "23d40f225c86",
+      "byteSize": 169296,
+      "triangleCount": 31332,
+      "nodeCount": 69,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_05": {
+      "id": "furniture_room_05",
+      "path": "attachments/furniture/furniture_room_05.glb",
+      "version": 1,
+      "hash": "4129e96a123e",
+      "byteSize": 169312,
+      "triangleCount": 31332,
+      "nodeCount": 69,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_06": {
+      "id": "furniture_room_06",
+      "path": "attachments/furniture/furniture_room_06.glb",
+      "version": 1,
+      "hash": "7fb7f2e8a708",
+      "byteSize": 169308,
+      "triangleCount": 31332,
+      "nodeCount": 69,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_07": {
+      "id": "furniture_room_07",
+      "path": "attachments/furniture/furniture_room_07.glb",
+      "version": 1,
+      "hash": "0bff938b0a87",
+      "byteSize": 169324,
+      "triangleCount": 31332,
+      "nodeCount": 69,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_room_08": {
+      "id": "furniture_room_08",
+      "path": "attachments/furniture/furniture_room_08.glb",
+      "version": 1,
+      "hash": "32bd6f0f2194",
+      "byteSize": 169320,
+      "triangleCount": 31332,
+      "nodeCount": 69,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "furniture_store": {
+      "id": "furniture_store",
+      "path": "attachments/furniture/furniture_store.glb",
+      "version": 1,
+      "hash": "c0e689536053",
+      "byteSize": 27112,
+      "triangleCount": 1504,
+      "nodeCount": 47,
+      "rootNodeCount": 47,
+      "materials": [
+        "mat_ivory_acrylic_solid_surface",
+        "mat_graphite_powder_coating",
+        "mat_natural_oak_veneer_2k_photographed_pbr"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "lighting_fixtures": {
+      "id": "lighting_fixtures",
+      "path": "attachments/lighting/lighting_fixtures.glb",
+      "version": 1,
+      "hash": "6415dfc363a1",
+      "byteSize": 44872,
+      "triangleCount": 3760,
+      "nodeCount": 107,
+      "rootNodeCount": 107,
+      "materials": [
+        "mat_portal_dark_graphite_trim",
+        "mat_canopy_recessed_led_lens",
+        "mat_recessed_led_aluminium_frame",
+        "mat_600_mm_recessed_clinical_led_panel",
+        "mat_recessed_warm_white_architectural_profile"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_01": {
+      "id": "medical_room_01",
+      "path": "attachments/medical_equipment/medical_room_01.glb",
+      "version": 1,
+      "hash": "8c8ab19666e8",
+      "byteSize": 36532,
+      "triangleCount": 2932,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_brushed_steel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_02": {
+      "id": "medical_room_02",
+      "path": "attachments/medical_equipment/medical_room_02.glb",
+      "version": 1,
+      "hash": "e06d5593ee38",
+      "byteSize": 36588,
+      "triangleCount": 2932,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_brushed_steel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_03": {
+      "id": "medical_room_03",
+      "path": "attachments/medical_equipment/medical_room_03.glb",
+      "version": 1,
+      "hash": "bd2ac7c32154",
+      "byteSize": 36180,
+      "triangleCount": 2820,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_04": {
+      "id": "medical_room_04",
+      "path": "attachments/medical_equipment/medical_room_04.glb",
+      "version": 1,
+      "hash": "70ea2c46080d",
+      "byteSize": 36256,
+      "triangleCount": 2820,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_05": {
+      "id": "medical_room_05",
+      "path": "attachments/medical_equipment/medical_room_05.glb",
+      "version": 1,
+      "hash": "777d79eee095",
+      "byteSize": 36268,
+      "triangleCount": 2820,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_06": {
+      "id": "medical_room_06",
+      "path": "attachments/medical_equipment/medical_room_06.glb",
+      "version": 1,
+      "hash": "24ad16affeda",
+      "byteSize": 36268,
+      "triangleCount": 2820,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_07": {
+      "id": "medical_room_07",
+      "path": "attachments/medical_equipment/medical_room_07.glb",
+      "version": 1,
+      "hash": "fc8ec1fc126f",
+      "byteSize": 36272,
+      "triangleCount": 2820,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "medical_room_08": {
+      "id": "medical_room_08",
+      "path": "attachments/medical_equipment/medical_room_08.glb",
+      "version": 1,
+      "hash": "b49a8235f5ea",
+      "byteSize": 36272,
+      "triangleCount": 2820,
+      "nodeCount": 15,
+      "rootNodeCount": 15,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_01": {
+      "id": "sign_room_01",
+      "path": "attachments/signage/sign_room_01.glb",
+      "version": 1,
+      "hash": "64887c5e4fc1",
+      "byteSize": 4500,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_01"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_02": {
+      "id": "sign_room_02",
+      "path": "attachments/signage/sign_room_02.glb",
+      "version": 1,
+      "hash": "d67387cf11d5",
+      "byteSize": 4500,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_02"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_03": {
+      "id": "sign_room_03",
+      "path": "attachments/signage/sign_room_03.glb",
+      "version": 1,
+      "hash": "0c7fe32abd57",
+      "byteSize": 4516,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_03"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_04": {
+      "id": "sign_room_04",
+      "path": "attachments/signage/sign_room_04.glb",
+      "version": 1,
+      "hash": "59496189bdc6",
+      "byteSize": 4516,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_04"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_05": {
+      "id": "sign_room_05",
+      "path": "attachments/signage/sign_room_05.glb",
+      "version": 1,
+      "hash": "66ab7ce028e2",
+      "byteSize": 4516,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_05"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_06": {
+      "id": "sign_room_06",
+      "path": "attachments/signage/sign_room_06.glb",
+      "version": 1,
+      "hash": "a7d336d8944c",
+      "byteSize": 4516,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_06"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_07": {
+      "id": "sign_room_07",
+      "path": "attachments/signage/sign_room_07.glb",
+      "version": 1,
+      "hash": "9ee4410f475d",
+      "byteSize": 4520,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_07"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_room_08": {
+      "id": "sign_room_08",
+      "path": "attachments/signage/sign_room_08.glb",
+      "version": 1,
+      "hash": "45cf4996922b",
+      "byteSize": 4520,
+      "triangleCount": 24,
+      "nodeCount": 3,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_08"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "sign_wayfinding": {
+      "id": "sign_wayfinding",
+      "path": "attachments/signage/sign_wayfinding.glb",
+      "version": 1,
+      "hash": "813cdb25c43f",
+      "byteSize": 330896,
+      "triangleCount": 162924,
+      "nodeCount": 48,
+      "rootNodeCount": 48,
+      "materials": [
+        "mat_clinical_white_enamel",
+        "mat_solid_surface_ivory",
+        "mat_recessed_sign_inner_blue_grey",
+        "mat_portal_recessed_slate_grey_signage_panel",
+        "mat_expanded_room_signage_text",
+        "mat_royal_bloom_forest_green",
+        "mat_royal_bloom_logo_burgundy_red",
+        "mat_raised_hospital_lettering_satin_off_white",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_portal_dark_graphite_trim"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "skirting": {
+      "id": "skirting",
+      "path": "attachments/skirting/skirting.glb",
+      "version": 1,
+      "hash": "40391868cd89",
+      "byteSize": 68608,
+      "triangleCount": 7344,
+      "nodeCount": 48,
+      "rootNodeCount": 48,
+      "materials": [
+        "mat_coved_skirting_coordinating_taupe",
+        "mat_healthcare_wall_protection_muted_sage_hpl"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "waiting_seats_beam": {
+      "id": "waiting_seats_beam",
+      "path": "attachments/furniture/waiting_seats_beam.glb",
+      "version": 1,
+      "hash": "5507737516de",
+      "byteSize": 107024,
+      "triangleCount": 30492,
+      "nodeCount": 352,
+      "rootNodeCount": 44,
+      "materials": [
+        "mat_polished_stainless_steel_tube",
+        "mat_brushed_perforated_stainless_steel",
+        "mat_black_powder_coated_beam"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "wall_panels": {
+      "id": "wall_panels",
+      "path": "attachments/wall_panels/wall_panels.glb",
+      "version": 1,
+      "hash": "47d269f10d6b",
+      "byteSize": 184696,
+      "triangleCount": 10318,
+      "nodeCount": 145,
+      "rootNodeCount": 145,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_earth_toned_mineral_wall_cladding",
+        "mat_sage_wall_protection",
+        "mat_flush_art_frame_oak_finish",
+        "mat_sealed_matte_landscape_artwork",
+        "mat_exterior_red_brown_shadow_reveal",
+        "mat_warm_peach_travertine_inspired_cladding",
+        "mat_deep_cocoa_wall_panel"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "wheelchair": {
+      "id": "wheelchair",
+      "path": "attachments/medical_equipment/wheelchair.glb",
+      "version": 1,
+      "hash": "08536074078b",
+      "byteSize": 256032,
+      "triangleCount": 40252,
+      "nodeCount": 2,
+      "rootNodeCount": 1,
+      "materials": [
+        "mat_lambert1"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    },
+    "windows_curtain_wall": {
+      "id": "windows_curtain_wall",
+      "path": "attachments/windows/windows_curtain_wall.glb",
+      "version": 1,
+      "hash": "e3c14d190739",
+      "byteSize": 38048,
+      "triangleCount": 4212,
+      "nodeCount": 42,
+      "rootNodeCount": 42,
+      "materials": [
+        "mat_handrail_brushed_stainless_steel",
+        "mat_curtain_wall_slim_charcoal_aluminium",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating",
+        "mat_full_height_neutral_cool_gray_architectural_glass"
+      ],
+      "reusable": false,
+      "instanceCount": 1
+    }
+  },
+  "objects": [
+    {
+      "id": "construction_ceilings",
+      "name": "Roof, Ceilings, T-Grids, Acoustic Tiles & Bulkheads",
+      "category": "construction",
+      "subCategory": "ceilings",
+      "roomId": "building_structure",
+      "assetId": "construction_ceilings",
+      "path": "construction/ceilings.glb",
+      "version": 1,
+      "hash": "f48fb67fdf45",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "slab_soffit",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_hvac_dark_ventilation_slots",
+        "mat_white_powder_coated_t_grid",
+        "mat_vent_diffuser_white_aluminium",
+        "mat_perforated_acoustic_metal_ceiling_panels_600mm",
+        "mat_acoustic_plaster_ceilings",
+        "mat_warm_ivory_washable_plaster",
+        "mat_entrance_canopy_charcoal_soffit",
+        "mat_monumental_portal_grey_stone_cladding"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_pillars"
+      ]
+    },
+    {
+      "id": "construction_floors",
+      "name": "Ground-Floor Slabs, Tiled Floors & Exterior Apron",
+      "category": "construction",
+      "subCategory": "floors",
+      "roomId": "building_structure",
+      "assetId": "construction_floors",
+      "path": "construction/floors.glb",
+      "version": 1,
+      "hash": "667ba2c6d571",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "scene_root",
+      "attachmentPoint": "datum_y_0",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_seamless_homogeneous_resilient_clinical_floor",
+        "mat_main_marble_floor_cycles_ao_pbr",
+        "mat_entrance_stair_flamed_dark_grey_granite",
+        "mat_exterior_geometric_ivory_and_grey_stone_paving",
+        "mat_entrance_stair_anti_slip_insert_light_grey",
+        "mat_entrance_stair_honed_graphite_stone_riser",
+        "mat_ivory_marble_2k_photographed_pbr",
+        "mat_warm_ivory_washable_plaster",
+        "mat_royal_bloom_forest_green",
+        "mat_exterior_limestone"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": []
+    },
+    {
+      "id": "construction_pillars",
+      "name": "Structural Columns & Monumental Portal Pillars",
+      "category": "construction",
+      "subCategory": "pillars",
+      "roomId": "building_structure",
+      "assetId": "construction_pillars",
+      "path": "construction/pillars.glb",
+      "version": 1,
+      "hash": "e10586dc8332",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "scene_root",
+      "attachmentPoint": "foundation_origin",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_warm_limestone_wall_panel_7",
+        "mat_monumental_portal_grey_stone_cladding"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "construction_walls",
+      "name": "Permanent Walls, Partitions, Facades & Header Lintels",
+      "category": "construction",
+      "subCategory": "walls",
+      "roomId": "building_structure",
+      "assetId": "construction_walls",
+      "path": "construction/walls.glb",
+      "version": 3,
+      "hash": "afa401a08634",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "scene_root",
+      "attachmentPoint": "foundation_origin",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_warm_ivory_washable_plaster",
+        "mat_exterior_red_brown_shadow_reveal",
+        "mat_exterior_red_brown_terracotta_architectural_finish",
+        "mat_natural_oak_veneer_2k_photographed_pbr"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_lounge",
+      "name": "Door Lounge",
+      "category": "doors",
+      "roomId": "lounge",
+      "assetId": "door_lounge",
+      "path": "attachments/doors/door_lounge.glb",
+      "version": 1,
+      "hash": "dd3e80aef870",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_main_entrance",
+      "name": "Main Entrance Double Doors & Granite Frame",
+      "category": "doors",
+      "roomId": "entrance",
+      "assetId": "door_main_entrance",
+      "path": "attachments/doors/door_main_entrance.glb",
+      "version": 1,
+      "hash": "0ef8ee253441",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "entrance_threshold",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_inner_door_grey_polished_granite_surround",
+        "mat_curtain_wall_slim_charcoal_aluminium",
+        "mat_full_height_neutral_cool_gray_architectural_glass",
+        "mat_champagne_satin_metal"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "lifeSafetyEgressException": true
+      },
+      "dependencies": [
+        "construction_walls",
+        "construction_floors",
+        "construction_pillars"
+      ]
+    },
+    {
+      "id": "door_room_01",
+      "name": "Doctor door hinge 1",
+      "category": "doors",
+      "roomId": "room_01",
+      "assetId": "door_room_01",
+      "path": "attachments/doors/door_room_01.glb",
+      "version": 1,
+      "hash": "b3a727e8f84b",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_frosted_vision_glazing",
+        "mat_champagne_satin_metal"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "hingeSide": "right_jamb_from_outside_looking_in",
+        "swingDirection": "inward_right",
+        "topClearanceM": 0.004,
+        "bottomClearanceM": 0.006
+      },
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_room_02",
+      "name": "Doctor door hinge 2",
+      "category": "doors",
+      "roomId": "room_02",
+      "assetId": "door_room_02",
+      "path": "attachments/doors/door_room_02.glb",
+      "version": 1,
+      "hash": "0d473a46b2f8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_frosted_vision_glazing",
+        "mat_champagne_satin_metal"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "hingeSide": "right_jamb_from_outside_looking_in",
+        "swingDirection": "inward_right",
+        "topClearanceM": 0.004,
+        "bottomClearanceM": 0.006
+      },
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_room_03",
+      "name": "Door Room 03",
+      "category": "doors",
+      "roomId": "room_03",
+      "assetId": "door_room_03",
+      "path": "attachments/doors/door_room_03.glb",
+      "version": 3,
+      "hash": "bf7c2f138867",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_room_04",
+      "name": "Door Room 04",
+      "category": "doors",
+      "roomId": "room_04",
+      "assetId": "door_room_04",
+      "path": "attachments/doors/door_room_04.glb",
+      "version": 3,
+      "hash": "98910db5eaa7",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_room_05",
+      "name": "Door Room 05",
+      "category": "doors",
+      "roomId": "room_05",
+      "assetId": "door_room_05",
+      "path": "attachments/doors/door_room_05.glb",
+      "version": 1,
+      "hash": "ec2a7dbb9633",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_room_06",
+      "name": "Door Room 06",
+      "category": "doors",
+      "roomId": "room_06",
+      "assetId": "door_room_06",
+      "path": "attachments/doors/door_room_06.glb",
+      "version": 1,
+      "hash": "aa55cdafc700",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_room_07",
+      "name": "Door Room 07",
+      "category": "doors",
+      "roomId": "room_07",
+      "assetId": "door_room_07",
+      "path": "attachments/doors/door_room_07.glb",
+      "version": 1,
+      "hash": "2da3412d7936",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_room_08",
+      "name": "Door Room 08",
+      "category": "doors",
+      "roomId": "room_08",
+      "assetId": "door_room_08",
+      "path": "attachments/doors/door_room_08.glb",
+      "version": 1,
+      "hash": "d9b077145211",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "door_store",
+      "name": "Door Store",
+      "category": "doors",
+      "roomId": "store",
+      "assetId": "door_store",
+      "path": "attachments/doors/door_store.glb",
+      "version": 1,
+      "hash": "850f2a6d616f",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "jamb_right_hinge",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "windows_curtain_wall",
+      "name": "Front Curtain Wall, Glazing & Mullions",
+      "category": "windows",
+      "roomId": "entrance",
+      "assetId": "windows_curtain_wall",
+      "path": "attachments/windows/windows_curtain_wall.glb",
+      "version": 1,
+      "hash": "e3c14d190739",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "facade_opening",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_handrail_brushed_stainless_steel",
+        "mat_curtain_wall_slim_charcoal_aluminium",
+        "mat_clear_glazing",
+        "mat_graphite_powder_coating",
+        "mat_full_height_neutral_cool_gray_architectural_glass"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls",
+        "construction_pillars"
+      ]
+    },
+    {
+      "id": "counter_reception",
+      "name": "Main Reception Counter & Accessible Desk",
+      "category": "counters",
+      "roomId": "reception",
+      "assetId": "counter_reception",
+      "path": "attachments/counters/counter_reception.glb",
+      "version": 1,
+      "hash": "1ccd2aad33be",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_ivory_acrylic_solid_surface",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_dark_monitor_glass",
+        "mat_recessed_warm_white_architectural_profile",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory",
+        "mat_warm_ivory_washable_plaster",
+        "mat_staff_chair_graphite_technical_upholstery",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_arm_caps_and_glides_black_polymer"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_01",
+      "name": "Linked stainless steel waiting bench 3 seats",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_a",
+      "path": "attachments/furniture/waiting_bench_3_seat_a.glb",
+      "version": 1,
+      "hash": "3e5d71f8c587",
+      "position": [
+        7.33,
+        0,
+        -11.61
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_02",
+      "name": "Linked stainless steel waiting bench 3 seats.001",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_b",
+      "path": "attachments/furniture/waiting_bench_3_seat_b.glb",
+      "version": 1,
+      "hash": "2128e5484219",
+      "position": [
+        7.33,
+        0,
+        -13.284
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_03",
+      "name": "Linked stainless steel waiting bench 3 seats.002",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_3",
+      "path": "attachments/furniture/waiting_bench_3_seat_3.glb",
+      "version": 1,
+      "hash": "b165f36514b3",
+      "position": [
+        6.31,
+        0,
+        -11.61
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_04",
+      "name": "Linked stainless steel waiting bench 3 seats.003",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_4",
+      "path": "attachments/furniture/waiting_bench_3_seat_4.glb",
+      "version": 1,
+      "hash": "cddd786a65ac",
+      "position": [
+        6.31,
+        0,
+        -13.284
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_05",
+      "name": "Linked stainless steel waiting bench 3 seats.004",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_5",
+      "path": "attachments/furniture/waiting_bench_3_seat_5.glb",
+      "version": 1,
+      "hash": "cf45e940c30b",
+      "position": [
+        1.39,
+        0,
+        -11.61
+      ],
+      "rotation": [
+        -0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_06",
+      "name": "Linked stainless steel waiting bench 3 seats.005",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_6",
+      "path": "attachments/furniture/waiting_bench_3_seat_6.glb",
+      "version": 1,
+      "hash": "f689b60c42d4",
+      "position": [
+        1.39,
+        0,
+        -13.284
+      ],
+      "rotation": [
+        -0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_07",
+      "name": "Linked stainless steel waiting bench 3 seats.006",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_7",
+      "path": "attachments/furniture/waiting_bench_3_seat_7.glb",
+      "version": 1,
+      "hash": "0ebd00d8bb87",
+      "position": [
+        0.37,
+        0,
+        -11.61
+      ],
+      "rotation": [
+        -0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_3_seat_08",
+      "name": "Linked stainless steel waiting bench 3 seats.007",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_3_seat_8",
+      "path": "attachments/furniture/waiting_bench_3_seat_8.glb",
+      "version": 1,
+      "hash": "ab9c11bbe561",
+      "position": [
+        0.37,
+        0,
+        -13.284
+      ],
+      "rotation": [
+        -0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_4_seat_01",
+      "name": "Linked stainless steel waiting bench 4 seats",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_4_seat",
+      "path": "attachments/furniture/waiting_bench_4_seat.glb",
+      "version": 1,
+      "hash": "88ecc90e37ab",
+      "position": [
+        7.33,
+        0,
+        -14.958
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_4_seat_02",
+      "name": "Linked stainless steel waiting bench 4 seats.001",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_4_seat_2",
+      "path": "attachments/furniture/waiting_bench_4_seat_2.glb",
+      "version": 1,
+      "hash": "9537e5aa8a7c",
+      "position": [
+        6.31,
+        0,
+        -14.958
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_4_seat_03",
+      "name": "Linked stainless steel waiting bench 4 seats.002",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_4_seat_3",
+      "path": "attachments/furniture/waiting_bench_4_seat_3.glb",
+      "version": 1,
+      "hash": "d253439885cd",
+      "position": [
+        1.39,
+        0,
+        -14.958
+      ],
+      "rotation": [
+        -0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_4_seat_04",
+      "name": "Linked stainless steel waiting bench 4 seats.003",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "asset_waiting_bench_4_seat_4",
+      "path": "attachments/furniture/waiting_bench_4_seat_4.glb",
+      "version": 1,
+      "hash": "22f7451e2452",
+      "position": [
+        0.37,
+        0,
+        -14.958
+      ],
+      "rotation": [
+        -0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "bench_4_seat_05",
+      "name": "Linked stainless steel waiting bench 4 seats.004",
+      "category": "furniture",
+      "roomId": "corridor_central",
+      "assetId": "asset_waiting_bench_4_seat_5",
+      "path": "attachments/furniture/waiting_bench_4_seat_5.glb",
+      "version": 1,
+      "hash": "bf1352bcf97f",
+      "position": [
+        7.34,
+        0,
+        -6.37
+      ],
+      "rotation": [
+        0.707107,
+        0,
+        0.707107,
+        0
+      ],
+      "scale": [
+        -1,
+        -1,
+        -1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_black_powder_coated_beam",
+        "mat_non_marking_rubber_floor_feet",
+        "mat_polished_stainless_steel_tube"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_lounge",
+      "name": "Doctor Lounge Furniture",
+      "category": "furniture",
+      "roomId": "lounge",
+      "assetId": "furniture_lounge",
+      "path": "attachments/furniture/furniture_lounge.glb",
+      "version": 1,
+      "hash": "085badbce08e",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_doctor_lounge_cleanable_matte_upholstery",
+        "mat_graphite_powder_coating"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_01",
+      "name": "Consultation Furniture (ROOM 01)",
+      "category": "furniture",
+      "roomId": "room_01",
+      "assetId": "furniture_room_01",
+      "path": "attachments/furniture/furniture_room_01.glb",
+      "version": 1,
+      "hash": "8e7f00b237dc",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_02",
+      "name": "Consultation Furniture (ROOM 02)",
+      "category": "furniture",
+      "roomId": "room_02",
+      "assetId": "furniture_room_02",
+      "path": "attachments/furniture/furniture_room_02.glb",
+      "version": 1,
+      "hash": "7ed2f496b3ee",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_03",
+      "name": "Consultation Furniture (ROOM 03)",
+      "category": "furniture",
+      "roomId": "room_03",
+      "assetId": "furniture_room_03",
+      "path": "attachments/furniture/furniture_room_03.glb",
+      "version": 1,
+      "hash": "8ae003a1cec5",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_04",
+      "name": "Consultation Furniture (ROOM 04)",
+      "category": "furniture",
+      "roomId": "room_04",
+      "assetId": "furniture_room_04",
+      "path": "attachments/furniture/furniture_room_04.glb",
+      "version": 1,
+      "hash": "23d40f225c86",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_05",
+      "name": "Consultation Furniture (ROOM 05)",
+      "category": "furniture",
+      "roomId": "room_05",
+      "assetId": "furniture_room_05",
+      "path": "attachments/furniture/furniture_room_05.glb",
+      "version": 1,
+      "hash": "4129e96a123e",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_06",
+      "name": "Consultation Furniture (ROOM 06)",
+      "category": "furniture",
+      "roomId": "room_06",
+      "assetId": "furniture_room_06",
+      "path": "attachments/furniture/furniture_room_06.glb",
+      "version": 1,
+      "hash": "7fb7f2e8a708",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_07",
+      "name": "Consultation Furniture (ROOM 07)",
+      "category": "furniture",
+      "roomId": "room_07",
+      "assetId": "furniture_room_07",
+      "path": "attachments/furniture/furniture_room_07.glb",
+      "version": 1,
+      "hash": "0bff938b0a87",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_room_08",
+      "name": "Consultation Furniture (ROOM 08)",
+      "category": "furniture",
+      "roomId": "room_08",
+      "assetId": "furniture_room_08",
+      "path": "attachments/furniture/furniture_room_08.glb",
+      "version": 1,
+      "hash": "32bd6f0f2194",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_dark_monitor_glass",
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_healthcare_seating_brushed_stainless_steel",
+        "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+        "mat_healthcare_seating_graphite_powder_coated_steel",
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_arm_caps_and_glides_black_polymer",
+        "mat_solid_surface_ivory",
+        "mat_clinical_white_enamel",
+        "mat_champagne_satin_metal",
+        "mat_rubber_details",
+        "mat_graphite_powder_coating",
+        "mat_brushed_steel",
+        "mat_staff_chair_graphite_technical_upholstery"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "furniture_store",
+      "name": "Medical Store Shelving, Counter & Cartons",
+      "category": "furniture",
+      "roomId": "store",
+      "assetId": "furniture_store",
+      "path": "attachments/furniture/furniture_store.glb",
+      "version": 1,
+      "hash": "c0e689536053",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_ivory_acrylic_solid_surface",
+        "mat_graphite_powder_coating",
+        "mat_natural_oak_veneer_2k_photographed_pbr"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "waiting_seats_beam",
+      "name": "Patient Waiting Beam Seats (44 Shells)",
+      "category": "furniture",
+      "roomId": "lobby",
+      "assetId": "waiting_seats_beam",
+      "path": "attachments/furniture/waiting_seats_beam.glb",
+      "version": 1,
+      "hash": "5507737516de",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "bench_beam_mounted",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_polished_stainless_steel_tube",
+        "mat_brushed_perforated_stainless_steel",
+        "mat_black_powder_coated_beam"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "medical_room_01",
+      "name": "Medical Equipment (ROOM 01)",
+      "category": "medical_equipment",
+      "roomId": "room_01",
+      "assetId": "medical_room_01",
+      "path": "attachments/medical_equipment/medical_room_01.glb",
+      "version": 1,
+      "hash": "8c8ab19666e8",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_brushed_steel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "medical_room_02",
+      "name": "Medical Equipment (ROOM 02)",
+      "category": "medical_equipment",
+      "roomId": "room_02",
+      "assetId": "medical_room_02",
+      "path": "attachments/medical_equipment/medical_room_02.glb",
+      "version": 1,
+      "hash": "e06d5593ee38",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_brushed_steel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "medical_room_03",
+      "name": "Medical Equipment (ROOM 03)",
+      "category": "medical_equipment",
+      "roomId": "room_03",
+      "assetId": "medical_room_03",
+      "path": "attachments/medical_equipment/medical_room_03.glb",
+      "version": 1,
+      "hash": "bd2ac7c32154",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "medical_room_04",
+      "name": "Medical Equipment (ROOM 04)",
+      "category": "medical_equipment",
+      "roomId": "room_04",
+      "assetId": "medical_room_04",
+      "path": "attachments/medical_equipment/medical_room_04.glb",
+      "version": 1,
+      "hash": "70ea2c46080d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "medical_room_05",
+      "name": "Medical Equipment (ROOM 05)",
+      "category": "medical_equipment",
+      "roomId": "room_05",
+      "assetId": "medical_room_05",
+      "path": "attachments/medical_equipment/medical_room_05.glb",
+      "version": 1,
+      "hash": "777d79eee095",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "medical_room_06",
+      "name": "Medical Equipment (ROOM 06)",
+      "category": "medical_equipment",
+      "roomId": "room_06",
+      "assetId": "medical_room_06",
+      "path": "attachments/medical_equipment/medical_room_06.glb",
+      "version": 1,
+      "hash": "24ad16affeda",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "medical_room_07",
+      "name": "Medical Equipment (ROOM 07)",
+      "category": "medical_equipment",
+      "roomId": "room_07",
+      "assetId": "medical_room_07",
+      "path": "attachments/medical_equipment/medical_room_07.glb",
+      "version": 1,
+      "hash": "fc8ec1fc126f",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "medical_room_08",
+      "name": "Medical Equipment (ROOM 08)",
+      "category": "medical_equipment",
+      "roomId": "room_08",
+      "assetId": "medical_room_08",
+      "path": "attachments/medical_equipment/medical_room_08.glb",
+      "version": 1,
+      "hash": "b49a8235f5ea",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_wall_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+        "mat_graphite_powder_coating",
+        "mat_warm_limestone_wall_panel",
+        "mat_clinical_white_enamel",
+        "mat_clinical_sealed_white_enamel",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_brushed_steel",
+        "mat_solid_surface_ivory"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors",
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "wheelchair",
+      "name": "Patient Mobility Wheelchair",
+      "category": "medical_equipment",
+      "roomId": "lobby",
+      "assetId": "wheelchair",
+      "path": "attachments/medical_equipment/wheelchair.glb",
+      "version": 1,
+      "hash": "08536074078b",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_flush",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_lambert1"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "lighting_fixtures",
+      "name": "Recessed LED Panels, Diffusers & Architectural Profiles",
+      "category": "lighting",
+      "roomId": "building_wide",
+      "assetId": "lighting_fixtures",
+      "path": "attachments/lighting/lighting_fixtures.glb",
+      "version": 1,
+      "hash": "6415dfc363a1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_ceilings",
+      "attachmentPoint": "ceiling_grid_recessed",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_portal_dark_graphite_trim",
+        "mat_canopy_recessed_led_lens",
+        "mat_recessed_led_aluminium_frame",
+        "mat_600_mm_recessed_clinical_led_panel",
+        "mat_recessed_warm_white_architectural_profile"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_ceilings"
+      ]
+    },
+    {
+      "id": "sign_room_01",
+      "name": "Consultation Signage Board - Room 01",
+      "category": "signage",
+      "roomId": "room_01",
+      "assetId": "sign_room_01",
+      "path": "attachments/signage/sign_room_01.glb",
+      "version": 1,
+      "hash": "64887c5e4fc1",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_left_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_01"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "left",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_01"
+      ]
+    },
+    {
+      "id": "sign_room_02",
+      "name": "Consultation Signage Board - Room 02",
+      "category": "signage",
+      "roomId": "room_02",
+      "assetId": "sign_room_02",
+      "path": "attachments/signage/sign_room_02.glb",
+      "version": 1,
+      "hash": "d67387cf11d5",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_right_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_02"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "right",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_02"
+      ]
+    },
+    {
+      "id": "sign_room_03",
+      "name": "Consultation Signage Board - Room 03",
+      "category": "signage",
+      "roomId": "room_03",
+      "assetId": "sign_room_03",
+      "path": "attachments/signage/sign_room_03.glb",
+      "version": 1,
+      "hash": "0c7fe32abd57",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_right_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_03"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "right",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_03"
+      ]
+    },
+    {
+      "id": "sign_room_04",
+      "name": "Consultation Signage Board - Room 04",
+      "category": "signage",
+      "roomId": "room_04",
+      "assetId": "sign_room_04",
+      "path": "attachments/signage/sign_room_04.glb",
+      "version": 1,
+      "hash": "59496189bdc6",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_left_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_04"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "left",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_04"
+      ]
+    },
+    {
+      "id": "sign_room_05",
+      "name": "Consultation Signage Board - Room 05",
+      "category": "signage",
+      "roomId": "room_05",
+      "assetId": "sign_room_05",
+      "path": "attachments/signage/sign_room_05.glb",
+      "version": 1,
+      "hash": "66ab7ce028e2",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_left_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_05"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "left",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_05"
+      ]
+    },
+    {
+      "id": "sign_room_06",
+      "name": "Consultation Signage Board - Room 06",
+      "category": "signage",
+      "roomId": "room_06",
+      "assetId": "sign_room_06",
+      "path": "attachments/signage/sign_room_06.glb",
+      "version": 1,
+      "hash": "a7d336d8944c",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_right_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_06"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "right",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_06"
+      ]
+    },
+    {
+      "id": "sign_room_07",
+      "name": "Consultation Signage Board - Room 07",
+      "category": "signage",
+      "roomId": "room_07",
+      "assetId": "sign_room_07",
+      "path": "attachments/signage/sign_room_07.glb",
+      "version": 1,
+      "hash": "9ee4410f475d",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_right_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_07"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "right",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_07"
+      ]
+    },
+    {
+      "id": "sign_room_08",
+      "name": "Consultation Signage Board - Room 08",
+      "category": "signage",
+      "roomId": "room_08",
+      "assetId": "sign_room_08",
+      "path": "attachments/signage/sign_room_08.glb",
+      "version": 1,
+      "hash": "45cf4996922b",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "corridor_left_wall_1500mm",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_consultation_signage_anodized_bronze_frame",
+        "mat_consultation_signage_face_room_08"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "boardSizeM": [
+          0.36,
+          0.16,
+          0.016
+        ],
+        "mountCenterYM": 1.5,
+        "sideFromCorridor": "left",
+        "doctorName": "Dr. [Consultant Name]"
+      },
+      "dependencies": [
+        "construction_walls",
+        "door_room_08"
+      ]
+    },
+    {
+      "id": "sign_wayfinding",
+      "name": "Hospital Branding & Wayfinding Signage",
+      "category": "signage",
+      "roomId": "lobby",
+      "assetId": "sign_wayfinding",
+      "path": "attachments/signage/sign_wayfinding.glb",
+      "version": 1,
+      "hash": "813cdb25c43f",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "wall_mounted",
+      "visible": true,
+      "collidable": false,
+      "materials": [
+        "mat_clinical_white_enamel",
+        "mat_solid_surface_ivory",
+        "mat_recessed_sign_inner_blue_grey",
+        "mat_portal_recessed_slate_grey_signage_panel",
+        "mat_expanded_room_signage_text",
+        "mat_royal_bloom_forest_green",
+        "mat_royal_bloom_logo_burgundy_red",
+        "mat_raised_hospital_lettering_satin_off_white",
+        "mat_ivory_acrylic_solid_surface",
+        "mat_portal_dark_graphite_trim"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "wall_panels",
+      "name": "Wall Panels, Feature Cladding & Acoustic Artwork",
+      "category": "wall_panels",
+      "roomId": "building_wide",
+      "assetId": "wall_panels",
+      "path": "attachments/wall_panels/wall_panels.glb",
+      "version": 1,
+      "hash": "47d269f10d6b",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "wall_surface_cladding",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_natural_oak_veneer_2k_photographed_pbr",
+        "mat_earth_toned_mineral_wall_cladding",
+        "mat_sage_wall_protection",
+        "mat_flush_art_frame_oak_finish",
+        "mat_sealed_matte_landscape_artwork",
+        "mat_exterior_red_brown_shadow_reveal",
+        "mat_warm_peach_travertine_inspired_cladding",
+        "mat_deep_cocoa_wall_panel"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_walls"
+      ]
+    },
+    {
+      "id": "skirting",
+      "name": "Coved Skirting & Brass Dado Reveals",
+      "category": "skirting",
+      "roomId": "building_wide",
+      "assetId": "skirting",
+      "path": "attachments/skirting/skirting.glb",
+      "version": 1,
+      "hash": "40391868cd89",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_walls",
+      "attachmentPoint": "wall_floor_junction",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_coved_skirting_coordinating_taupe",
+        "mat_healthcare_wall_protection_muted_sage_hpl"
+      ],
+      "materialOverrides": {},
+      "constraints": {
+        "terminateAtDoorFrameBoundaries": true
+      },
+      "dependencies": [
+        "construction_walls",
+        "construction_floors"
+      ]
+    },
+    {
+      "id": "decorative",
+      "name": "Planters & Decorative Accents",
+      "category": "decorative",
+      "roomId": "lobby",
+      "assetId": "decorative",
+      "path": "attachments/decorative/decorative.glb",
+      "version": 1,
+      "hash": "d5ab67e73158",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "parent": "construction_floors",
+      "attachmentPoint": "floor_or_counter_top",
+      "visible": true,
+      "collidable": true,
+      "materials": [
+        "mat_potted_plant_02_pot",
+        "mat_potted_plant_02_leaves",
+        "mat_potted_plant_04"
+      ],
+      "materialOverrides": {},
+      "constraints": {},
+      "dependencies": [
+        "construction_floors"
+      ]
+    }
+  ]
+}

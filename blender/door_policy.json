@@ -1,0 +1,210 @@
+{
+  "rule_name": "Permanent Door Opening, Alignment, Signage & Trim-Clearance Rules",
+  "version": "3.0.0",
+  "apply_to_future_models": true,
+  "hinge_side": "right_jamb_from_outside_looking_in",
+  "swing_direction": "inward_toward_right_side_interior_wall",
+  "fully_opened_leaf_alignment": "parallel_to_interior_right_side_wall",
+  "default_preview_open_angle_deg": 18.0,
+  "fully_open_angle_deg": 90.0,
+  "forbid_outward_or_left_hinge_by_default": true,
+  "door_leaf_alignment_rule": {
+    "required": true,
+    "bottom_clearance_m": 0.006,
+    "top_clearance_m": 0.004,
+    "match_frame_header_underside": true,
+    "preserve_handle_and_vision_panel_heights": true
+  },
+  "wall_above_door_frame_rule": {
+    "required": true,
+    "span_from": "top_of_door_frame_header",
+    "span_to": "underside_of_rcc_slab_flush_with_adjoining_wall_top",
+    "match_adjoining_wall_thickness": true,
+    "match_adjoining_wall_alignment": true,
+    "match_adjoining_wall_material": "Warm ivory washable plaster",
+    "no_gaps_above_door_frames": true,
+    "header_seat_overlap_m": 0.002,
+    "rcc_slab_underside_y_m": 3.19,
+    "adjoining_wall_top_y_m": 3.2
+  },
+  "trim_and_skirting_termination_rule": {
+    "required": true,
+    "terminate_at_door_frame_boundaries": true,
+    "no_horizontal_strips_across_door_openings": true,
+    "trimmed_nodes": [
+      {
+        "name": "Fine brass dado reveal.007",
+        "reason": "Crossed Door 04 opening (z=-6.00 to -5.10) at y=1.245 m; terminated flush at Door 04 south jamb z=-6.00 m",
+        "new_min": [7.676, 1.233, -8.1],
+        "new_max": [7.814, 1.257, -6.0]
+      }
+    ]
+  },
+  "consultation_signage_rule": {
+    "required": true,
+    "board_size_m": [0.36, 0.16, 0.016],
+    "mount_center_y_m": 1.5,
+    "preferred_side_from_corridor": "left",
+    "fallback_side_if_blocked": "right",
+    "forbid_on_door_leaves_frames_or_adjacent_openings": true,
+    "placeholder_doctor_name": "Dr. [Consultant Name]",
+    "boards": [
+      { "room": "01", "name": "Consultation Signage Board - Room 01", "side": "left", "center": [5.18, 1.5, -3.603], "normal": [0, 0, -1], "doctor_name": "Dr. [Consultant Name]" },
+      { "room": "02", "name": "Consultation Signage Board - Room 02", "side": "right", "center": [2.52, 1.5, -3.603], "normal": [0, 0, -1], "doctor_name": "Dr. [Consultant Name]" },
+      { "room": "03", "name": "Consultation Signage Board - Room 03", "side": "right", "center": [7.637, 1.5, -4.7], "normal": [-1, 0, 0], "doctor_name": "Dr. [Consultant Name]" },
+      { "room": "04", "name": "Consultation Signage Board - Room 04", "side": "left", "center": [7.692, 1.5, -6.36], "normal": [-1, 0, 0], "doctor_name": "Dr. [Consultant Name]" },
+      { "room": "05", "name": "Consultation Signage Board - Room 05", "side": "left", "center": [12.507, 1.5, -13.04], "normal": [1, 0, 0], "doctor_name": "Dr. [Consultant Name]" },
+      { "room": "06", "name": "Consultation Signage Board - Room 06", "side": "right", "center": [12.507, 1.5, -15.66], "normal": [1, 0, 0], "doctor_name": "Dr. [Consultant Name]" },
+      { "room": "07", "name": "Consultation Signage Board - Room 07", "side": "right", "center": [-4.774, 1.5, -13.04], "normal": [-1, 0, 0], "doctor_name": "Dr. [Consultant Name]" },
+      { "room": "08", "name": "Consultation Signage Board - Room 08", "side": "left", "center": [-4.774, 1.5, -15.66], "normal": [-1, 0, 0], "doctor_name": "Dr. [Consultant Name]" }
+    ]
+  },
+  "exceptions": [
+    "Explicitly specified otherwise in architectural drawing",
+    "Required for life safety or egress clearance (e.g., exterior main entrance double doors)"
+  ],
+  "room_doors": {
+    "Doctor door hinge 1": {
+      "label": "Doctor 1",
+      "right_jamb_gltf": [3.894, 0.0, -3.55],
+      "left_jamb_gltf": [4.794, 0.0, -3.55],
+      "inward_dir_gltf": [0.0, 0.0, 1.0],
+      "frame_header_underside_y_m": 2.29,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Doctor 1",
+        "min": [3.895, 2.388, -3.595],
+        "max": [4.794, 3.2, -3.505],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Doctor door hinge 2": {
+      "label": "Doctor 2",
+      "right_jamb_gltf": [2.904, 0.0, -3.55],
+      "left_jamb_gltf": [3.804, 0.0, -3.55],
+      "inward_dir_gltf": [0.0, 0.0, 1.0],
+      "frame_header_underside_y_m": 2.29,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Doctor 2",
+        "min": [2.904, 2.388, -3.595],
+        "max": [3.805, 3.2, -3.505],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge 03": {
+      "label": "Door 03",
+      "right_jamb_gltf": [7.745, 0.0, -3.6325],
+      "left_jamb_gltf": [7.745, 0.0, -4.4525],
+      "inward_dir_gltf": [1.0, 0.0, 0.0],
+      "preview_open_angle_deg": 90.0,
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Door 03",
+        "min": [7.7, 2.303, -4.485],
+        "max": [7.79, 3.2, -3.55],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge 04": {
+      "label": "Door 04",
+      "right_jamb_gltf": [7.745, 0.0, -5.1],
+      "left_jamb_gltf": [7.745, 0.0, -6.0],
+      "inward_dir_gltf": [1.0, 0.0, 0.0],
+      "preview_open_angle_deg": 0.0,
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Door 04",
+        "min": [7.7, 2.303, -6.0],
+        "max": [7.79, 3.2, -5.1],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge 05": {
+      "label": "Door 05",
+      "right_jamb_gltf": [12.454, 0.0, -14.305],
+      "left_jamb_gltf": [12.454, 0.0, -13.405],
+      "inward_dir_gltf": [-1.0, 0.0, 0.0],
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Door 05",
+        "min": [12.409, 2.303, -14.305],
+        "max": [12.499, 3.2, -13.405],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge 06": {
+      "label": "Door 06",
+      "right_jamb_gltf": [12.454, 0.0, -15.295],
+      "left_jamb_gltf": [12.454, 0.0, -14.395],
+      "inward_dir_gltf": [-1.0, 0.0, 0.0],
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Door 06",
+        "min": [12.409, 2.303, -15.295],
+        "max": [12.499, 3.2, -14.395],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge 07": {
+      "label": "Door 07",
+      "right_jamb_gltf": [-4.721, 0.0, -13.405],
+      "left_jamb_gltf": [-4.721, 0.0, -14.305],
+      "inward_dir_gltf": [1.0, 0.0, 0.0],
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Door 07",
+        "min": [-4.766, 2.303, -14.305],
+        "max": [-4.676, 3.2, -13.405],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge 08": {
+      "label": "Door 08",
+      "right_jamb_gltf": [-4.721, 0.0, -14.395],
+      "left_jamb_gltf": [-4.721, 0.0, -15.295],
+      "inward_dir_gltf": [1.0, 0.0, 0.0],
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Door 08",
+        "min": [-4.766, 2.303, -15.295],
+        "max": [-4.676, 3.2, -14.395],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge Lounge": {
+      "label": "Lounge",
+      "right_jamb_gltf": [-0.05, 0.0, -4.5],
+      "left_jamb_gltf": [-0.05, 0.0, -3.6],
+      "inward_dir_gltf": [-1.0, 0.0, 0.0],
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Lounge",
+        "min": [-0.095, 2.303, -4.5],
+        "max": [-0.005, 3.2, -3.6],
+        "thickness_m": 0.09,
+        "material_name": "Warm ivory washable plaster"
+      }
+    },
+    "Expanded door hinge Store": {
+      "label": "Store",
+      "right_jamb_gltf": [-4.19, 0.0, -8.213],
+      "left_jamb_gltf": [-3.29, 0.0, -8.213],
+      "inward_dir_gltf": [0.0, 0.0, 1.0],
+      "frame_header_underside_y_m": 2.195,
+      "header_wall_gltf": {
+        "name": "Wall above door frame - Store",
+        "min": [-4.19, 2.303, -8.328],
+        "max": [-3.29, 3.2, -8.098],
+        "thickness_m": 0.23,
+        "material_name": "Warm ivory washable plaster"
+      }
+    }
+  }
+}

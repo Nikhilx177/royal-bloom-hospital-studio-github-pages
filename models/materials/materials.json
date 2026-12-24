@@ -1,0 +1,2323 @@
+{
+  "schemaVersion": "1.0.0",
+  "library": "royal_bloom_materials",
+  "sourceHash": "f3063f04d53f500435f5baca1b717c05b60f2f3edd58b1813c857b88ad3c55f5",
+  "materials": [
+    {
+      "id": "mat_ivory_acrylic_solid_surface",
+      "name": "Ivory acrylic solid surface",
+      "baseColorFactor": [
+        0.8631572127342224,
+        0.838798999786377,
+        0.7835378050804138,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.30000001192092896,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_natural_oak_veneer_2k_photographed_pbr",
+      "name": "Natural oak veneer • 2K photographed PBR",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.4399999976158142,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_00",
+        "metallicRoughness": null,
+        "normal": "tex_01",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.10000000149011612,
+          "clearcoatRoughnessFactor": 0
+        },
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_cleanable_healthcare_vinyl_muted_eucalyptus",
+      "name": "Cleanable healthcare vinyl | muted eucalyptus",
+      "baseColorFactor": [
+        0.40724021196365356,
+        0.31854677200317383,
+        0.24228112399578094,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.4699999988079071,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": "tex_02",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_graphite_powder_coating",
+      "name": "Graphite powder coating",
+      "baseColorFactor": [
+        0.06301001459360123,
+        0.0802198201417923,
+        0.07227185368537903,
+        1
+      ],
+      "metallicFactor": 0.2800000011920929,
+      "roughnessFactor": 0.3499999940395355,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_clinical_white_enamel",
+      "name": "Clinical white enamel",
+      "baseColorFactor": [
+        0.9559733271598816,
+        0.9386857151985168,
+        0.8713670969009399,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.36000001430511475,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_warm_limestone_wall_panel",
+      "name": "Warm limestone wall panel",
+      "baseColorFactor": [
+        0.5711248517036438,
+        0.4677838087081909,
+        0.3613067865371704,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5799999833106995,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": "tex_03",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_warm_white_seamless_solid_surface",
+      "name": "Warm-white seamless solid surface",
+      "baseColorFactor": [
+        0.7835378050804138,
+        0.7529422044754028,
+        0.68668532371521,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.3100000023841858,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_warm_limestone_wall_panel_7",
+      "name": "Warm limestone wall panel",
+      "baseColorFactor": [
+        0.5711248517036438,
+        0.4677838087081909,
+        0.3613067865371704,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5799999833106995,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": "tex_03",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_portal_dark_graphite_trim",
+      "name": "Portal dark graphite trim",
+      "baseColorFactor": [
+        0.01850022003054619,
+        0.02518685907125473,
+        0.03071344457566738,
+        1
+      ],
+      "metallicFactor": 0.7200000286102295,
+      "roughnessFactor": 0.33000001311302185,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_canopy_recessed_led_lens",
+      "name": "Canopy recessed LED lens",
+      "baseColorFactor": [
+        0.9301108717918396,
+        0.8468732237815857,
+        0.7454041838645935,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.30000001192092896,
+      "emissiveFactor": [
+        1,
+        0.8713670969009399,
+        0.6938717365264893
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 2
+        }
+      }
+    },
+    {
+      "id": "mat_hvac_dark_ventilation_slots",
+      "name": "HVAC dark ventilation slots",
+      "baseColorFactor": [
+        0.16826939582824707,
+        0.2015562504529953,
+        0.20507873594760895,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.7200000286102295,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_white_powder_coated_t_grid",
+      "name": "White powder coated T-grid",
+      "baseColorFactor": [
+        0.5271151065826416,
+        0.5583403706550598,
+        0.5583403706550598,
+        1
+      ],
+      "metallicFactor": 0.11999999731779099,
+      "roughnessFactor": 0.5199999809265137,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_vent_diffuser_white_aluminium",
+      "name": "Vent diffuser white aluminium",
+      "baseColorFactor": [
+        0.6583748459815979,
+        0.7011018991470337,
+        0.7083757519721985,
+        1
+      ],
+      "metallicFactor": 0.11999999731779099,
+      "roughnessFactor": 0.5400000214576721,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_recessed_led_aluminium_frame",
+      "name": "Recessed LED aluminium frame",
+      "baseColorFactor": [
+        0.5647115111351013,
+        0.5972017645835876,
+        0.5972017645835876,
+        1
+      ],
+      "metallicFactor": 0.3199999928474426,
+      "roughnessFactor": 0.3400000035762787,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_perforated_acoustic_metal_ceiling_panels_600mm",
+      "name": "Perforated acoustic metal ceiling panels 600mm",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.7099999785423279,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_04",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_600_mm_recessed_clinical_led_panel",
+      "name": "600 mm recessed clinical LED panel",
+      "baseColorFactor": [
+        0.9301108717918396,
+        0.9646862745285034,
+        0.9734452962875366,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.25,
+      "emissiveFactor": [
+        0.8879231214523315,
+        0.9559733271598816,
+        1
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 3
+        }
+      }
+    },
+    {
+      "id": "mat_warm_ivory_washable_plaster",
+      "name": "Warm ivory washable plaster",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.6499999761581421,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_05",
+        "metallicRoughness": null,
+        "normal": "tex_03",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_clinical_sealed_white_enamel",
+      "name": "Clinical sealed white enamel",
+      "baseColorFactor": [
+        0.8549926280975342,
+        0.8468732237815857,
+        0.8069522380828857,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.4000000059604645,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_seamless_homogeneous_resilient_clinical_floor",
+      "name": "Seamless homogeneous resilient clinical floor",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.47999998927116394,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_06",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_solid_surface_ivory",
+      "name": "Solid surface ivory",
+      "baseColorFactor": [
+        0.8962693810462952,
+        0.8549926280975342,
+        0.7991027235984802,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.25999999046325684,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.1599999964237213,
+          "clearcoatRoughnessFactor": 0
+        },
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_dark_monitor_glass",
+      "name": "Dark monitor glass",
+      "baseColorFactor": [
+        0.009721217676997185,
+        0.019382361322641373,
+        0.017641954123973846,
+        1
+      ],
+      "metallicFactor": 0.11999999731779099,
+      "roughnessFactor": 0.15000000596046448,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_acoustic_plaster_ceilings",
+      "name": "Acoustic plaster ceilings",
+      "baseColorFactor": [
+        0.68668532371521,
+        0.6444796919822693,
+        0.577580451965332,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.75,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": "tex_03",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_earth_toned_mineral_wall_cladding",
+      "name": "Earth-toned mineral wall cladding",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5799999833106995,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_05",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_healthcare_seating_brushed_stainless_steel",
+      "name": "Healthcare seating | brushed stainless steel",
+      "baseColorFactor": [
+        0.3277781009674072,
+        0.3967552185058594,
+        0.4125426113605499,
+        1
+      ],
+      "metallicFactor": 0.8199999928474426,
+      "roughnessFactor": 0.25999999046325684,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_cleanable_healthcare_vinyl_deep_eucalyptus",
+      "name": "Cleanable healthcare vinyl | deep eucalyptus",
+      "baseColorFactor": [
+        0.18116424977779388,
+        0.1384316086769104,
+        0.10224173218011856,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5199999809265137,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": "tex_02",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_healthcare_seating_graphite_powder_coated_steel",
+      "name": "Healthcare seating | graphite powder coated steel",
+      "baseColorFactor": [
+        0.04373503103852272,
+        0.061246052384376526,
+        0.05951123684644699,
+        1
+      ],
+      "metallicFactor": 0.6200000047683716,
+      "roughnessFactor": 0.30000001192092896,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_arm_caps_and_glides_black_polymer",
+      "name": "Arm caps and glides | black polymer",
+      "baseColorFactor": [
+        0.017641954123973846,
+        0.026241222396492958,
+        0.026241222396492958,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.4699999988079071,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_handrail_brushed_stainless_steel",
+      "name": "Handrail brushed stainless steel",
+      "baseColorFactor": [
+        0.38642942905426025,
+        0.43415364623069763,
+        0.423267662525177,
+        1
+      ],
+      "metallicFactor": 0.75,
+      "roughnessFactor": 0.28999999165534973,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_main_marble_floor_cycles_ao_pbr",
+      "name": "Main marble floor • Cycles AO + PBR",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.23999999463558197,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_07",
+        "metallicRoughness": null,
+        "normal": "tex_08",
+        "occlusion": "tex_09",
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.1599999964237213,
+          "clearcoatRoughnessFactor": 0.2199999988079071
+        },
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_coved_skirting_coordinating_taupe",
+      "name": "Coved skirting | coordinating taupe",
+      "baseColorFactor": [
+        0.2746773064136505,
+        0.23074005544185638,
+        0.19806931912899017,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5799999833106995,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_curtain_wall_slim_charcoal_aluminium",
+      "name": "Curtain wall slim charcoal aluminium",
+      "baseColorFactor": [
+        0.020288562402129173,
+        0.027320891618728638,
+        0.03189603239297867,
+        1
+      ],
+      "metallicFactor": 0.7200000286102295,
+      "roughnessFactor": 0.3199999928474426,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_frosted_vision_glazing",
+      "name": "Frosted vision glazing",
+      "baseColorFactor": [
+        0.715693473815918,
+        0.7991027235984802,
+        0.7454041838645935,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.27000001072883606,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        },
+        "KHR_materials_transmission": {
+          "transmissionFactor": 0.800000011920929
+        }
+      }
+    },
+    {
+      "id": "mat_champagne_satin_metal",
+      "name": "Champagne satin metal",
+      "baseColorFactor": [
+        0.3915724754333496,
+        0.28314873576164246,
+        0.177888423204422,
+        1
+      ],
+      "metallicFactor": 0.7400000095367432,
+      "roughnessFactor": 0.33000001311302185,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_doctor_lounge_cleanable_matte_upholstery",
+      "name": "Doctor lounge cleanable matte upholstery",
+      "baseColorFactor": [
+        0.35640013217926025,
+        0.26635560393333435,
+        0.18782077729701996,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.47999998927116394,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_entrance_canopy_charcoal_soffit",
+      "name": "Entrance canopy charcoal soffit",
+      "baseColorFactor": [
+        0.017641954123973846,
+        0.02518685907125473,
+        0.026241222396492958,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.6299999952316284,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_monumental_portal_grey_stone_cladding",
+      "name": "Monumental portal grey stone cladding",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5400000214576721,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_10",
+        "metallicRoughness": null,
+        "normal": "tex_10",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_entrance_stair_flamed_dark_grey_granite",
+      "name": "Entrance stair flamed dark grey granite",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.4699999988079071,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_11",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_exterior_geometric_ivory_and_grey_stone_paving",
+      "name": "Exterior geometric ivory and grey stone paving",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5699999928474426,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_12",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_entrance_stair_anti_slip_insert_light_grey",
+      "name": "Entrance stair anti slip insert light grey",
+      "baseColorFactor": [
+        0.32314321398735046,
+        0.34191441535949707,
+        0.35153260827064514,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.6499999761581421,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_exterior_red_brown_shadow_reveal",
+      "name": "Exterior red-brown shadow reveal",
+      "baseColorFactor": [
+        0.16202937066555023,
+        0.03433980792760849,
+        0.019382361322641373,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.6200000047683716,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_exterior_red_brown_terracotta_architectural_finish",
+      "name": "Exterior red-brown terracotta architectural finish",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5699999928474426,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_10",
+        "metallicRoughness": null,
+        "normal": "tex_10",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_recessed_sign_inner_blue_grey",
+      "name": "Recessed sign inner blue grey",
+      "baseColorFactor": [
+        0.13013647496700287,
+        0.17144110798835754,
+        0.19806931912899017,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5099999904632568,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_portal_recessed_slate_grey_signage_panel",
+      "name": "Portal recessed slate grey signage panel",
+      "baseColorFactor": [
+        0.040915198624134064,
+        0.06847816705703735,
+        0.08865558356046677,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.4300000071525574,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_entrance_stair_honed_graphite_stone_riser",
+      "name": "Entrance stair honed graphite stone riser",
+      "baseColorFactor": [
+        0.05612849071621895,
+        0.07421357184648514,
+        0.0802198201417923,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.4099999964237213,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_brushed_steel",
+      "name": "Brushed steel",
+      "baseColorFactor": [
+        0.5520114302635193,
+        0.6172065734863281,
+        0.6239603757858276,
+        1
+      ],
+      "metallicFactor": 0.8199999928474426,
+      "roughnessFactor": 0.27000001072883606,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_clear_glazing",
+      "name": "Clear glazing",
+      "baseColorFactor": [
+        0.7835378050804138,
+        0.8962693810462952,
+        0.8631572127342224,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.07000000029802322,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        },
+        "KHR_materials_transmission": {
+          "transmissionFactor": 1
+        }
+      }
+    },
+    {
+      "id": "mat_ivory_marble_2k_photographed_pbr",
+      "name": "Ivory marble • 2K photographed PBR",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.23999999463558197,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_07",
+        "metallicRoughness": null,
+        "normal": "tex_08",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.1599999964237213,
+          "clearcoatRoughnessFactor": 0.2199999988079071
+        },
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_rubber_details",
+      "name": "Rubber details",
+      "baseColorFactor": [
+        0.01599629409611225,
+        0.02518685907125473,
+        0.023153366521000862,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.75,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_washable_privacy_textile",
+      "name": "Washable privacy textile",
+      "baseColorFactor": [
+        0.637596845626831,
+        0.5711248517036438,
+        0.47353148460388184,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.800000011920929,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_sheen": {
+          "sheenColorFactor": [
+            1,
+            1,
+            1
+          ],
+          "sheenRoughnessFactor": 0.75
+        },
+        "KHR_materials_specular": {
+          "specularFactor": 0.20000000298023224
+        }
+      }
+    },
+    {
+      "id": "mat_expanded_room_signage_text",
+      "name": "Expanded room signage text",
+      "baseColorFactor": [
+        0.9473065137863159,
+        0.9473065137863159,
+        0.9130986332893372,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.44999998807907104,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_royal_bloom_forest_green",
+      "name": "Royal Bloom forest green",
+      "baseColorFactor": [
+        0.08650045841932297,
+        0.06480326503515244,
+        0.052860647439956665,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_staff_chair_graphite_technical_upholstery",
+      "name": "Staff chair | graphite technical upholstery",
+      "baseColorFactor": [
+        0.03310476616024971,
+        0.04373503103852272,
+        0.04373503103852272,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5799999833106995,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": "tex_02",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_sage_wall_protection",
+      "name": "Sage wall protection",
+      "baseColorFactor": [
+        0.48514994978904724,
+        0.41788506507873535,
+        0.35153260827064514,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5799999833106995,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": "tex_03",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_royal_bloom_logo_burgundy_red",
+      "name": "Royal Bloom logo burgundy red",
+      "baseColorFactor": [
+        0.3049873113632202,
+        0.02518685907125473,
+        0.03433980792760849,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.41999998688697815,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_raised_hospital_lettering_satin_off_white",
+      "name": "Raised hospital lettering satin off-white",
+      "baseColorFactor": [
+        0.7605245113372803,
+        0.7835378050804138,
+        0.7912979125976562,
+        1
+      ],
+      "metallicFactor": 0.14000000059604645,
+      "roughnessFactor": 0.3499999940395355,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_healthcare_wall_protection_muted_sage_hpl",
+      "name": "Healthcare wall protection | muted sage HPL",
+      "baseColorFactor": [
+        0.5088813304901123,
+        0.43965718150138855,
+        0.366252601146698,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_recessed_warm_white_architectural_profile",
+      "name": "Recessed warm-white architectural profile",
+      "baseColorFactor": [
+        0.9473065137863159,
+        0.7991027235984802,
+        0.6172065734863281,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.2800000011920929,
+      "emissiveFactor": [
+        1,
+        0.8148465752601624,
+        0.5972017645835876
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 2.5
+        }
+      }
+    },
+    {
+      "id": "mat_flush_art_frame_oak_finish",
+      "name": "Flush art frame oak finish",
+      "baseColorFactor": [
+        0.4019777774810791,
+        0.23839756846427917,
+        0.13013647496700287,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5099999904632568,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_full_height_neutral_cool_gray_architectural_glass",
+      "name": "Full-height neutral cool gray architectural glass",
+      "baseColorFactor": [
+        0.43965718150138855,
+        0.5520114302635193,
+        0.5906188488006592,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.0949999988079071,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_ior": {
+          "ior": 1.4500000476837158
+        },
+        "KHR_materials_transmission": {
+          "transmissionFactor": 0.9399999976158142
+        }
+      }
+    },
+    {
+      "id": "mat_exterior_limestone",
+      "name": "Exterior limestone",
+      "baseColorFactor": [
+        0.5271151065826416,
+        0.5520114302635193,
+        0.4910208582878113,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.7400000095367432,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.699999988079071
+        }
+      }
+    },
+    {
+      "id": "mat_inner_door_grey_polished_granite_surround",
+      "name": "Inner door grey polished granite surround",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.3199999928474426,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_10",
+        "metallicRoughness": null,
+        "normal": "tex_10",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_black_powder_coated_beam",
+      "name": "Black powder coated beam",
+      "baseColorFactor": [
+        0.02955683507025242,
+        0.03310476616024971,
+        0.03560131415724754,
+        1
+      ],
+      "metallicFactor": 0.5,
+      "roughnessFactor": 0.38999998569488525,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_non_marking_rubber_floor_feet",
+      "name": "Non-marking rubber floor feet",
+      "baseColorFactor": [
+        0.021219009533524513,
+        0.024157632142305374,
+        0.02518685907125473,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.7599999904632568,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_polished_stainless_steel_tube",
+      "name": "Polished stainless steel tube",
+      "baseColorFactor": [
+        0.6104955673217773,
+        0.6514056324958801,
+        0.6514056324958801,
+        1
+      ],
+      "metallicFactor": 0.9800000190734863,
+      "roughnessFactor": 0.1899999976158142,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_sealed_matte_landscape_artwork",
+      "name": "Sealed matte landscape artwork",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.6700000166893005,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_13",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_potted_plant_02_pot",
+      "name": "potted_plant_02_pot",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_14",
+        "metallicRoughness": "tex_16",
+        "normal": "tex_15",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_potted_plant_02_leaves",
+      "name": "potted_plant_02_leaves",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "MASK",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_17",
+        "metallicRoughness": "tex_19",
+        "normal": "tex_18",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_lambert1",
+      "name": "lambert1",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 1,
+      "roughnessFactor": 1,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_20",
+        "metallicRoughness": "tex_22",
+        "normal": "tex_21",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_warm_peach_travertine_inspired_cladding",
+      "name": "Warm peach travertine inspired cladding",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.47999998927116394,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_05",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_potted_plant_04",
+      "name": "potted_plant_04",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": "tex_23",
+        "metallicRoughness": "tex_25",
+        "normal": "tex_24",
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_brushed_perforated_stainless_steel",
+      "name": "Brushed perforated stainless steel",
+      "baseColorFactor": [
+        0.4793201684951782,
+        0.5271151065826416,
+        0.5271151065826416,
+        1
+      ],
+      "metallicFactor": 0.9200000166893005,
+      "roughnessFactor": 0.28999999165534973,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_deep_cocoa_wall_panel",
+      "name": "Deep cocoa wall panel",
+      "baseColorFactor": [
+        0.14126329123973846,
+        0.09305896610021591,
+        0.06847816705703735,
+        1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 0.5299999713897705,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": true,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_anodized_bronze_frame",
+      "name": "Consultation signage anodized bronze frame",
+      "baseColorFactor": [
+        0.46,
+        0.37,
+        0.25,
+        1
+      ],
+      "metallicFactor": 0.68,
+      "roughnessFactor": 0.34,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": null,
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_01",
+      "name": "Consultation signage face Room 01",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_26",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_02",
+      "name": "Consultation signage face Room 02",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_27",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_03",
+      "name": "Consultation signage face Room 03",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_28",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_04",
+      "name": "Consultation signage face Room 04",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_29",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_05",
+      "name": "Consultation signage face Room 05",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_30",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_06",
+      "name": "Consultation signage face Room 06",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_31",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_07",
+      "name": "Consultation signage face Room 07",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_32",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    },
+    {
+      "id": "mat_consultation_signage_face_room_08",
+      "name": "Consultation signage face Room 08",
+      "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.48,
+      "emissiveFactor": [
+        0,
+        0,
+        0
+      ],
+      "alphaMode": "OPAQUE",
+      "doubleSided": false,
+      "textures": {
+        "baseColor": "tex_33",
+        "metallicRoughness": null,
+        "normal": null,
+        "occlusion": null,
+        "emissive": null
+      },
+      "extensions": {}
+    }
+  ]
+}
