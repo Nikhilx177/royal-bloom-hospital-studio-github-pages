@@ -273,6 +273,135 @@ function createOakGrainTexture(baseHex = '#be9b70', grainHex = '#8d6a42', vertic
   return tex;
 }
 
+// Procedural seamless natural coffee-brown walnut PBR texture set (albedo SRGB,
+// linear satin-matte roughness 0.50–0.70, linear fine grain bump) running horizontally along U.
+function createCoffeeWalnutTextures() {
+  const w = 1024;
+  const h = 512;
+
+  const colCanvas = document.createElement('canvas');
+  colCanvas.width = w;
+  colCanvas.height = h;
+  const cCtx = colCanvas.getContext('2d');
+
+  const rghCanvas = document.createElement('canvas');
+  rghCanvas.width = w;
+  rghCanvas.height = h;
+  const rCtx = rghCanvas.getContext('2d');
+
+  const bmpCanvas = document.createElement('canvas');
+  bmpCanvas.width = w;
+  bmpCanvas.height = h;
+  const bCtx = bmpCanvas.getContext('2d');
+
+  // Neutral coffee-brown walnut base (matches #76685a / #a18d78 furniture — no orange/red/yellow)
+  cCtx.fillStyle = '#664f3f';
+  cCtx.fillRect(0, 0, w, h);
+  rCtx.fillStyle = '#929292'; // ~0.57 satin-matte base
+  rCtx.fillRect(0, 0, w, h);
+  bCtx.fillStyle = '#888888';
+  bCtx.fillRect(0, 0, w, h);
+
+  let seed = 3191;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  // Broad soft walnut tone bands for authentic natural board character (tileable along X)
+  for (let i = 0; i < 48; i++) {
+    const y = rand() * h;
+    const bh = 8 + rand() * 34;
+    const dark = rand() > 0.42;
+    const a = (0.04 + rand() * 0.08).toFixed(3);
+    cCtx.fillStyle = dark ? `rgba(62, 46, 35, ${a})` : `rgba(122, 98, 80, ${a})`;
+    cCtx.fillRect(0, y, w, bh);
+    const rv = dark ? Math.round(150 + rand() * 18) : Math.round(134 + rand() * 14);
+    rCtx.fillStyle = `rgba(${rv}, ${rv}, ${rv}, 0.35)`;
+    rCtx.fillRect(0, y, w, bh);
+  }
+
+  // Long subtle periodic wavy grain lines running seamlessly left-to-right along slat length
+  for (let i = 0; i < 260; i++) {
+    const baseY = rand() * h;
+    const amp = 1.2 + rand() * 5.2;
+    const freq = Math.floor(1 + rand() * 2) * ((Math.PI * 2) / w);
+    const phase = rand() * Math.PI * 2;
+    const lw = 0.6 + rand() * 2.2;
+    const pick = rand();
+    const alpha = 0.08 + rand() * 0.18;
+
+    if (pick < 0.55) {
+      cCtx.strokeStyle = `rgba(58, 42, 32, ${alpha.toFixed(3)})`;
+      rCtx.strokeStyle = `rgba(170, 170, 170, ${(alpha * 0.85).toFixed(3)})`;
+      bCtx.strokeStyle = `rgba(98, 98, 98, ${(alpha * 0.9).toFixed(3)})`;
+    } else if (pick < 0.82) {
+      cCtx.strokeStyle = `rgba(82, 62, 48, ${alpha.toFixed(3)})`;
+      rCtx.strokeStyle = `rgba(148, 148, 148, ${(alpha * 0.65).toFixed(3)})`;
+      bCtx.strokeStyle = `rgba(126, 126, 126, ${(alpha * 0.6).toFixed(3)})`;
+    } else {
+      cCtx.strokeStyle = `rgba(124, 100, 82, ${(alpha * 0.65).toFixed(3)})`;
+      rCtx.strokeStyle = `rgba(128, 128, 128, ${(alpha * 0.55).toFixed(3)})`;
+      bCtx.strokeStyle = `rgba(156, 156, 156, ${(alpha * 0.55).toFixed(3)})`;
+    }
+
+    cCtx.lineWidth = lw;
+    rCtx.lineWidth = lw;
+    bCtx.lineWidth = lw;
+
+    const trace = (ctx) => {
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 16) {
+        const y = baseY + Math.sin(x * freq + phase) * amp;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    };
+    trace(cCtx);
+    trace(rCtx);
+    trace(bCtx);
+  }
+
+  // Whisper-fine longitudinal open walnut wood pores
+  for (let i = 0; i < 650; i++) {
+    const px = rand() * w;
+    const py = rand() * h;
+    const pl = 10 + rand() * 38;
+    const a = (0.12 + rand() * 0.22).toFixed(3);
+    cCtx.fillStyle = `rgba(42, 30, 22, ${a})`;
+    cCtx.fillRect(px, py, pl, 1.0);
+    rCtx.fillStyle = `rgba(182, 182, 182, ${a})`;
+    rCtx.fillRect(px, py, pl, 1.1);
+    bCtx.fillStyle = `rgba(74, 74, 74, ${a})`;
+    bCtx.fillRect(px, py, pl, 1.1);
+  }
+
+  const maxAniso = 8;
+  const albedoMap = new THREE.CanvasTexture(colCanvas);
+  albedoMap.wrapS = THREE.RepeatWrapping;
+  albedoMap.wrapT = THREE.RepeatWrapping;
+  albedoMap.colorSpace = THREE.SRGBColorSpace;
+  albedoMap.anisotropy = maxAniso;
+  albedoMap.needsUpdate = true;
+
+  const roughnessMap = new THREE.CanvasTexture(rghCanvas);
+  roughnessMap.wrapS = THREE.RepeatWrapping;
+  roughnessMap.wrapT = THREE.RepeatWrapping;
+  roughnessMap.colorSpace = THREE.NoColorSpace;
+  roughnessMap.anisotropy = maxAniso;
+  roughnessMap.needsUpdate = true;
+
+  const bumpMap = new THREE.CanvasTexture(bmpCanvas);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.colorSpace = THREE.NoColorSpace;
+  bumpMap.anisotropy = maxAniso;
+  bumpMap.needsUpdate = true;
+
+  return { albedoMap, roughnessMap, bumpMap };
+}
+
 // Smooth non-porous healthcare-grade natural oak finish (#C1A17D) for selected pillars
 function createSmoothHealthcareOakTexture() {
   const w = 512;
@@ -637,11 +766,14 @@ renderer.toneMapping =
     : THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = evToExposure(currentExposureEv);
 renderer.setPixelRatio(
-  isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2),
+  isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5),
 );
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = !isSoftwareGl;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// Static architectural scene: bake shadow maps on demand instead of every frame
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
 viewportEl.appendChild(renderer.domElement);
 
 // Neutral architectural PMREM environment matching existing 600×600 ceiling LED panels
@@ -753,8 +885,10 @@ const marbleRoughMap = createNoiseRoughnessMap(128, 0.07, 0.16, 3, 3);
 const plasterRoughMap = createNoiseRoughnessMap(128, 0.60, 0.82, 2, 2);
 const graniteRoughMap = createNoiseRoughnessMap(128, 0.30, 0.48, 1, 1);
 const woodRoughMap = createNoiseRoughnessMap(128, 0.34, 0.52, 1, 12);
+const leatherGrainRoughMap = createNoiseRoughnessMap(128, 0.58, 0.74, 14, 14);
 const oakVerticalTex = createOakGrainTexture('#be9662', '#825c34', true);
 const oakHorizontalTex = createOakGrainTexture('#d2b285', '#997445', false);
+const coffeeWalnutTex = createCoffeeWalnutTextures();
 const whiteTileTex = createWhiteTileTextures();
 const smoothOakPillarTex = createSmoothHealthcareOakTexture();
 const travertineWallTex = createTravertineTexture();
@@ -766,6 +900,15 @@ const cleanWhiteCeilingMat = new THREE.MeshStandardMaterial({
   envMapIntensity: 0.62,
 });
 cleanWhiteCeilingMat.name = 'Clean white acoustic ceiling';
+const cleanIvoryBulkheadMat = new THREE.MeshPhysicalMaterial({
+  color: 0xf4f1ea,
+  roughness: 0.93,
+  metalness: 0.0,
+  specularIntensity: 0.06,
+  clearcoat: 0.0,
+  envMapIntensity: 0.04,
+});
+cleanIvoryBulkheadMat.name = 'Matte warm-ivory transition bulkhead';
 const oakPillarMat = new THREE.MeshStandardMaterial({
   map: smoothOakPillarTex,
   roughness: 0.50,
@@ -859,23 +1002,13 @@ if (!isSoftwareGl) {
   RectAreaLightUniformsLib.init();
 
   const ceilingPanelSpecs = [
-    // Three existing double-height linear LED bays running along Z
-    { pos: [1.92, 5.84, -14.33], rot: [-Math.PI / 2, 0, 0], w: 0.30, h: 5.8, color: 0xf7f9fc, intensity: 1.55 },
-    { pos: [3.85, 5.84, -14.33], rot: [-Math.PI / 2, 0, 0], w: 0.36, h: 5.8, color: 0xf9fbfd, intensity: 1.85 },
-    { pos: [5.78, 5.84, -14.33], rot: [-Math.PI / 2, 0, 0], w: 0.30, h: 5.8, color: 0xf7f9fc, intensity: 1.55 },
-    // Lower reception & OPD corridor 2×4 existing 600×600 ceiling LED diffuser columns
-    { pos: [2.05, 3.12, -5.22], rot: [-Math.PI / 2, 0, 0], w: 0.65, h: 2.35, color: 0xf7f9fc, intensity: 1.30 },
-    { pos: [2.05, 3.12, -8.83], rot: [-Math.PI / 2, 0, 0], w: 0.65, h: 2.35, color: 0xf7f9fc, intensity: 1.30 },
-    { pos: [5.65, 3.12, -5.22], rot: [-Math.PI / 2, 0, 0], w: 0.65, h: 2.35, color: 0xf7f9fc, intensity: 1.30 },
-    { pos: [5.65, 3.12, -8.83], rot: [-Math.PI / 2, 0, 0], w: 0.65, h: 2.35, color: 0xf7f9fc, intensity: 1.30 },
-    // Existing consultation room 1 & 2 recessed 600×600 ceiling LED clusters
-    { pos: [1.93, 3.12, -1.81], rot: [-Math.PI / 2, 0, 0], w: 1.65, h: 1.15, color: 0xf8fafc, intensity: 1.15 },
-    { pos: [5.78, 3.12, -1.81], rot: [-Math.PI / 2, 0, 0], w: 1.65, h: 1.15, color: 0xf8fafc, intensity: 1.15 },
-    // Existing east & west corridor ceiling LED runs
-    { pos: [-2.70, 3.14, -9.75], rot: [-Math.PI / 2, 0, 0], w: 4.10, h: 1.25, color: 0xf7f9fc, intensity: 1.05 },
-    { pos: [9.80, 3.14, -9.75], rot: [-Math.PI / 2, 0, 0], w: 4.10, h: 1.25, color: 0xf7f9fc, intensity: 1.05 },
-    // Existing reception subtle perimeter cove ribbon
-    { pos: [1.84, 2.98, -5.36], rot: [Math.PI * 0.18, Math.PI, 0], w: 2.50, h: 0.14, color: 0xfff5e4, intensity: 0.72 },
+    // Consolidated double-height linear LED bay light (replaces 3 overlapping strips)
+    { pos: [3.85, 5.84, -14.33], rot: [-Math.PI / 2, 0, 0], w: 4.10, h: 5.8, color: 0xf9fbfd, intensity: 1.50 },
+    // Consolidated lower reception & OPD corridor 2×4 LED diffuser runs
+    { pos: [2.05, 3.12, -7.02], rot: [-Math.PI / 2, 0, 0], w: 0.90, h: 5.20, color: 0xf7f9fc, intensity: 1.45 },
+    { pos: [5.65, 3.12, -7.02], rot: [-Math.PI / 2, 0, 0], w: 0.90, h: 5.20, color: 0xf7f9fc, intensity: 1.45 },
+    // Consolidated consultation room 1 & 2 recessed LED clusters
+    { pos: [3.85, 3.12, -1.81], rot: [-Math.PI / 2, 0, 0], w: 5.40, h: 1.30, color: 0xf8fafc, intensity: 1.15 },
   ];
   for (const s of ceilingPanelSpecs) {
     const rl = new THREE.RectAreaLight(s.color, s.intensity, s.w, s.h);
@@ -898,8 +1031,8 @@ if (!isSoftwareGl) {
 // Gentle wide-penumbra downlights strictly beneath existing reception recessed ceiling pots
 // (no harsh invented side-wall spotlights!)
 const spotLights = [
-  { pos: [1.28, 3.14, -6.05], target: [1.28, 0.9, -5.45], intensity: 1.35, distance: 6.2, angle: 0.78, color: 0xfaf7f0 },
-  { pos: [2.22, 3.14, -6.05], target: [2.22, 0.9, -5.45], intensity: 1.35, distance: 6.2, angle: 0.78, color: 0xfaf7f0 },
+  { pos: [1.337, 3.115, -6.05], target: [1.337, 0.9, -5.35], intensity: 1.45, distance: 6.2, angle: 0.78, color: 0xfff0d6 },
+  { pos: [2.216, 3.115, -6.05], target: [2.216, 0.9, -5.35], intensity: 1.45, distance: 6.2, angle: 0.78, color: 0xfff0d6 },
 ].map((spec) => {
   const sl = new THREE.SpotLight(
     spec.color,
@@ -921,26 +1054,16 @@ const spotLights = [
 // Soft neutral-white indirect floor-bounce & existing ceiling-fixture pools
 // (keeps ceiling grids bright, neutral white, and clearly visible with smooth falloff)
 const practicalLights = [
-  // Indirect floor-to-ceiling bounce lifting white ceilings & corridor soffits cleanly
-  { pos: [3.85, 2.25, -14.33], baseIntensity: 1.05, distance: 13.5, decay: 1.0, color: 0xf5f5f3 },
-  { pos: [3.85, 1.55, -7.6], baseIntensity: 0.98, distance: 12.5, decay: 1.0, color: 0xf5f5f3 },
-  { pos: [-2.5, 1.65, -9.75], baseIntensity: 0.65, distance: 10.5, decay: 1.0, color: 0xf5f5f3 },
-  { pos: [9.8, 1.65, -9.75], baseIntensity: 0.65, distance: 10.5, decay: 1.0, color: 0xf5f5f3 },
-  // Soft pools beneath existing double-height linear LED bays
-  { pos: [1.92, 5.45, -14.33], baseIntensity: 0.85, distance: 10.0, decay: 1.5, color: 0xf7f9fc },
-  { pos: [3.85, 5.45, -14.33], baseIntensity: 1.05, distance: 11.0, decay: 1.5, color: 0xf9fbfd },
-  { pos: [5.78, 5.45, -14.33], baseIntensity: 0.85, distance: 10.0, decay: 1.5, color: 0xf7f9fc },
-  // Subtle neutral daylight kiss inside existing front glass entrance
-  { pos: [3.85, 2.1, -16.6], baseIntensity: 0.55, distance: 7.5, decay: 1.5, color: 0xf1f4f8 },
-  // Existing reception counter recessed plinth & pendant soft glow (very restrained)
-  { pos: [1.65, 2.85, -7.25], baseIntensity: 0.62, distance: 7.5, decay: 1.5, color: 0xf8f8f6 },
-  { pos: [1.95, 0.28, -8.12], baseIntensity: 0.55, distance: 3.6, decay: 1.6, color: 0xfff3df },
-  { pos: [0.56, 1.56, -7.54], baseIntensity: 0.62, distance: 4.0, decay: 1.6, color: 0xfff6e8 },
-  // Existing consultation room & corridor ceiling LED fixture fills
-  { pos: [5.8, 2.88, -1.9], baseIntensity: 0.88, distance: 8.2, decay: 1.5, color: 0xf7f9fc },
-  { pos: [1.9, 2.88, -1.9], baseIntensity: 0.88, distance: 8.2, decay: 1.5, color: 0xf7f9fc },
-  { pos: [-2.1, 2.88, -9.75], baseIntensity: 0.72, distance: 8.0, decay: 1.5, color: 0xf7f9fc },
-  { pos: [9.8, 2.88, -9.75], baseIntensity: 0.72, distance: 8.0, decay: 1.5, color: 0xf7f9fc },
+  // Consolidated indirect floor-to-ceiling bounce lifting white ceilings & corridor soffits cleanly
+  { pos: [3.85, 2.55, -14.33], baseIntensity: 1.35, distance: 15.0, decay: 1.0, color: 0xf7f9fc },
+  { pos: [3.85, 1.65, -7.6], baseIntensity: 1.15, distance: 13.5, decay: 1.0, color: 0xf6f6f4 },
+  { pos: [-2.4, 2.15, -9.75], baseIntensity: 1.05, distance: 12.0, decay: 1.0, color: 0xf7f9fc },
+  { pos: [9.8, 2.15, -9.75], baseIntensity: 1.05, distance: 12.0, decay: 1.0, color: 0xf7f9fc },
+  // Reception counter subtle warm fill
+  { pos: [1.35, 1.45, -7.65], baseIntensity: 0.78, distance: 6.5, decay: 1.4, color: 0xfff5e6 },
+  // Consultation room 1 & 2 ceiling fills
+  { pos: [5.8, 2.88, -1.9], baseIntensity: 0.95, distance: 8.8, decay: 1.4, color: 0xf7f9fc },
+  { pos: [1.9, 2.88, -1.9], baseIntensity: 0.95, distance: 8.8, decay: 1.4, color: 0xf7f9fc },
 ].map((spec) => {
   const pl = new THREE.PointLight(
     spec.color ?? LIGHTING_PRESETS.studio.practicalColor,
@@ -1002,7 +1125,27 @@ const transition = {
   targetLook: new THREE.Vector3(),
 };
 
-// Walk mode & D-pad navigation state
+// ---- FIXED 5-FOOT FIRST-PERSON WALK MODE CONSTANTS ----
+const WALK_EYE_HEIGHT = 1.524; // EXACT 5 feet (1524 mm) above finished floor — NEVER modified
+const WALK_FOV = 68; // Natural human vertical FOV (65°–75° range, upright horizon)
+const WALK_MAX_PITCH = THREE.MathUtils.degToRad(85); // -85° to +85° vertical look
+const WALK_SPEED = 1.55; // Realistic indoor human walking speed (~5.6 km/h)
+const WALK_RUN_SPEED = 2.65; // Optional Shift brisk walk
+const WALK_RADIUS = 0.28; // Natural human shoulder clearance (~56 cm width, clears open doorways cleanly)
+const WALK_BOB_AMP_Y = 0.014; // Subtle +/- 14 mm vertical walking rhythm (visual only)
+const WALK_SWAY_AMP_X = 0.006; // Subtle +/- 6 mm lateral walking sway (visual only)
+const WALK_START_DEFAULT = {
+  pos: [3.85, WALK_EYE_HEIGHT, -14.35],
+  target: [2.25, WALK_EYE_HEIGHT, -7.8],
+};
+
+function wrapAngleRad(a) {
+  let r = (a + Math.PI) % (Math.PI * 2);
+  if (r < 0) r += Math.PI * 2;
+  return r - Math.PI;
+}
+
+// Walk mode & D-pad navigation state (translation strictly independent of look rotation)
 const walkKeys = new Set();
 const dpadActive = {
   forward: false,
@@ -1013,16 +1156,70 @@ const dpadActive = {
 const dpadVelocity = new THREE.Vector3();
 const walkState = {
   dragging: false,
+  pointerLocked: false,
   lastX: 0,
   lastY: 0,
   pointerMoved: false,
+  pos: new THREE.Vector3(...WALK_START_DEFAULT.pos), // Ground-referenced eye anchor (y ALWAYS = 1.524)
   yaw: 0,
   pitch: 0,
-  velocity: new THREE.Vector3(),
+  velocity: new THREE.Vector3(), // Horizontal only (y ALWAYS = 0)
+  bobPhase: 0,
+  bobWeight: 0,
+  bobOffsetY: 0,
+  swayOffsetX: 0,
+  swayOffsetZ: 0,
+  startPos: new THREE.Vector3(...WALK_START_DEFAULT.pos),
+  startYaw: 0,
 };
 
+// Saved Preview/Orbit camera state restored verbatim when exiting Walk Mode
+const savedOrbitState = {
+  valid: false,
+  pos: new THREE.Vector3(),
+  target: new THREE.Vector3(),
+  fov: 50,
+  lensMm: 28,
+  ceilingHidden: false,
+};
+
+function computeYawFromLook(fromX, fromZ, toX, toZ) {
+  const dx = toX - fromX;
+  const dz = toZ - fromZ;
+  if (Math.hypot(dx, dz) < 1e-5) return 0;
+  return wrapAngleRad(Math.atan2(-dx, -dz));
+}
+
+function applyWalkCameraTransform() {
+  // Purely separates eye position (+ subtle temporary visual bob) from rotation around eye position.
+  // Look rotation NEVER mutates walkState.pos, roll is ALWAYS 0, and eye height stays locked at 1.524 m.
+  camera.position.set(
+    walkState.pos.x + walkState.swayOffsetX,
+    WALK_EYE_HEIGHT + walkState.bobOffsetY,
+    walkState.pos.z + walkState.swayOffsetZ,
+  );
+  _euler.set(walkState.pitch, walkState.yaw, 0, 'YXZ');
+  camera.quaternion.setFromEuler(_euler);
+}
+
+function resetWalkView() {
+  walkKeys.clear();
+  clearDpadState();
+  walkState.pos.set(walkState.startPos.x, WALK_EYE_HEIGHT, walkState.startPos.z);
+  walkState.yaw = wrapAngleRad(walkState.startYaw);
+  walkState.pitch = 0;
+  walkState.velocity.set(0, 0, 0);
+  walkState.bobPhase = 0;
+  walkState.bobWeight = 0;
+  walkState.bobOffsetY = 0;
+  walkState.swayOffsetX = 0;
+  walkState.swayOffsetZ = 0;
+  applyWalkCameraTransform();
+  requestRender();
+}
+
 const COLLISION_IGNORE_PATTERN =
-  /\b(floor|paving|apron|ground|road|curb|sidewalk|landscape|ceiling|soffit|bulkhead|roof|t-grid|acoustic tile|baffle|plenum|led|diffuser|smoke detector|canopy|sky|signage|text|logo|letter|pendant|bulb|rod|shade|cove|plinth light|kick)\b/i;
+  /\b(floor|paving|apron|ground|road|curb|sidewalk|landscape|ceiling|soffit|bulkhead|roof|t-grid|acoustic tile|baffle|plenum|led|diffuser|smoke detector|canopy|sky|signage|text|logo|letter|pendant|bulb|rod|shade|cove|plinth light|kick|paper roll|stitched piping|shadow reveals)\b/i;
 const _colOrigin = new THREE.Vector3();
 const _colDir = new THREE.Vector3();
 
@@ -1048,25 +1245,27 @@ function registerCollidableIfSolid(obj) {
   collidableMeshes.push(obj);
 }
 
-function isAxisBlocked(originX, originZ, camY, dirX, dirZ, travel, targets) {
-  const radius = 0.36;
+function isAxisBlocked(originX, originZ, camY, dirX, dirZ, travel, targets, radius = WALK_RADIUS) {
   const probeFar = travel + radius;
-  const sampleHeights = camY <= 2.35 ? [0.65, 1.45] : [camY];
-  const sideOffsets = [0, -0.2, 0.2];
+  const sampleHeights = camY <= 2.35 ? [0.55, 1.05, 1.48] : [camY];
+  const sideOffsets = [0, -0.17, 0.17];
   const prevNear = _raycaster.near;
   const prevFar = _raycaster.far;
   _raycaster.near = 0.01;
   _raycaster.far = probeFar;
-  _colDir.set(dirX, 0, dirZ);
+  const len = Math.hypot(dirX, dirZ) || 1;
+  const ndx = dirX / len;
+  const ndz = dirZ / len;
+  const perpX = -ndz;
+  const perpZ = ndx;
+  _colDir.set(ndx, 0, ndz);
 
   let blocked = false;
   for (let hi = 0; hi < sampleHeights.length && !blocked; hi++) {
     const sy = sampleHeights[hi];
     for (let oi = 0; oi < sideOffsets.length && !blocked; oi++) {
       const off = sideOffsets[oi];
-      const ox = originX + (dirZ !== 0 ? off : 0);
-      const oz = originZ + (dirX !== 0 ? off : 0);
-      _colOrigin.set(ox, sy, oz);
+      _colOrigin.set(originX + perpX * off, sy, originZ + perpZ * off);
       _raycaster.set(_colOrigin, _colDir);
       const hits = _raycaster.intersectObjects(targets, false);
       if (hits.length > 0 && hits[0].distance <= probeFar) {
@@ -1086,16 +1285,28 @@ function resolveWalkCollision(origin, delta) {
   const activeTargets = collidableMeshes.filter(isHierarchyVisible);
   if (activeTargets.length === 0) return;
 
+  const checkY = mode === 'walk' ? WALK_EYE_HEIGHT : origin.y;
+
+  // Slide smoothly along X axis
   if (Math.abs(delta.x) >= 1e-5) {
     const dirX = delta.x > 0 ? 1 : -1;
-    if (isAxisBlocked(origin.x, origin.z, origin.y, dirX, 0, Math.abs(delta.x), activeTargets)) {
+    if (isAxisBlocked(origin.x, origin.z, checkY, dirX, 0, Math.abs(delta.x), activeTargets)) {
       delta.x = 0;
     }
   }
+  // Slide smoothly along Z axis
   const nextX = origin.x + delta.x;
   if (Math.abs(delta.z) >= 1e-5) {
     const dirZ = delta.z > 0 ? 1 : -1;
-    if (isAxisBlocked(nextX, origin.z, origin.y, 0, dirZ, Math.abs(delta.z), activeTargets)) {
+    if (isAxisBlocked(nextX, origin.z, checkY, 0, dirZ, Math.abs(delta.z), activeTargets)) {
+      delta.z = 0;
+    }
+  }
+  // Final diagonal corner guard prevents penetrating sharp glass or column corners
+  if (Math.abs(delta.x) >= 1e-5 && Math.abs(delta.z) >= 1e-5) {
+    const dist = Math.hypot(delta.x, delta.z);
+    if (isAxisBlocked(origin.x, origin.z, checkY, delta.x, delta.z, dist, activeTargets)) {
+      delta.x = 0;
       delta.z = 0;
     }
   }
@@ -1239,7 +1450,7 @@ function stepFrame(now) {
       needsMore = true;
     }
   } else {
-    // Walk mode
+    // Fixed 5-foot (1524 mm) first-person human walking controller
     const moveForward = THREE.MathUtils.clamp(
       (walkKeys.has('KeyW') || walkKeys.has('ArrowUp') || dpadActive.forward ? 1 : 0) -
         (walkKeys.has('KeyS') || walkKeys.has('ArrowDown') || dpadActive.backward ? 1 : 0),
@@ -1252,9 +1463,8 @@ function stepFrame(now) {
       -1,
       1,
     );
-    const moveUp =
-      (walkKeys.has('KeyE') ? 1 : 0) - (walkKeys.has('KeyQ') ? 1 : 0);
-    const speed = walkKeys.has('ShiftLeft') || walkKeys.has('ShiftRight') ? 6.0 : 3.1;
+    const isBrisk = walkKeys.has('ShiftLeft') || walkKeys.has('ShiftRight');
+    const targetSpeed = isBrisk ? WALK_RUN_SPEED : WALK_SPEED;
 
     _vForward.set(-Math.sin(walkState.yaw), 0, -Math.cos(walkState.yaw));
     _vRight.set(Math.cos(walkState.yaw), 0, -Math.sin(walkState.yaw));
@@ -1262,46 +1472,59 @@ function stepFrame(now) {
     _vA.set(0, 0, 0);
     _vA.addScaledVector(_vForward, moveForward);
     _vA.addScaledVector(_vRight, moveRight);
-    if (_vA.lengthSq() > 0) _vA.normalize().multiplyScalar(speed);
-    _vA.y = moveUp * 2.2;
+    if (_vA.lengthSq() > 0) _vA.normalize().multiplyScalar(targetSpeed);
 
-    const damp = isSoftwareGl ? 18 : 10;
-    walkState.velocity.x = THREE.MathUtils.damp(
-      walkState.velocity.x,
-      _vA.x,
-      damp,
-      dt,
-    );
-    walkState.velocity.y = THREE.MathUtils.damp(
-      walkState.velocity.y,
-      _vA.y,
-      damp,
-      dt,
-    );
-    walkState.velocity.z = THREE.MathUtils.damp(
-      walkState.velocity.z,
-      _vA.z,
-      damp,
-      dt,
-    );
+    // Smooth human acceleration / deceleration (no teleporting or instant stops)
+    const accelDamp = isSoftwareGl ? 16 : 9.5;
+    walkState.velocity.x = THREE.MathUtils.damp(walkState.velocity.x, _vA.x, accelDamp, dt);
+    walkState.velocity.y = 0; // Eye height NEVER changes
+    walkState.velocity.z = THREE.MathUtils.damp(walkState.velocity.z, _vA.z, accelDamp, dt);
 
-    _vB.set(walkState.velocity.x * dt, walkState.velocity.y * dt, walkState.velocity.z * dt);
-    resolveWalkCollision(camera.position, _vB);
+    _vB.set(walkState.velocity.x * dt, 0, walkState.velocity.z * dt);
+    resolveWalkCollision(walkState.pos, _vB);
     if (_vB.x === 0) walkState.velocity.x = 0;
     if (_vB.z === 0) walkState.velocity.z = 0;
 
-    camera.position.add(_vB);
-    clampHorizontalBounds(camera.position);
-    camera.position.y = THREE.MathUtils.clamp(camera.position.y, 0.75, 12.0);
+    walkState.pos.x += _vB.x;
+    walkState.pos.z += _vB.z;
+    walkState.pos.y = WALK_EYE_HEIGHT; // Locked strictly at 1524 mm
+    clampHorizontalBounds(walkState.pos);
 
-    _euler.set(walkState.pitch, walkState.yaw, 0, 'YXZ');
-    camera.quaternion.setFromEuler(_euler);
+    // Subtle human head-bob & horizontal sway driven strictly by actual ground speed
+    const actualSpeed = Math.hypot(_vB.x, _vB.z) / dt;
+    const isMoving = actualSpeed > 0.08;
+    const targetBobW = isMoving ? Math.min(1, actualSpeed / WALK_SPEED) : 0;
+    walkState.bobWeight = THREE.MathUtils.damp(walkState.bobWeight, targetBobW, isSoftwareGl ? 14 : 8.5, dt);
+
+    if (walkState.bobWeight > 0.004) {
+      // Natural step cadence (~1.8 steps/s normal walk, faster on brisk walk)
+      const cadence = 6.2 + (actualSpeed / WALK_RUN_SPEED) * 3.8;
+      walkState.bobPhase = (walkState.bobPhase + dt * cadence) % (Math.PI * 2);
+      const bobY = Math.sin(walkState.bobPhase * 2) * WALK_BOB_AMP_Y * walkState.bobWeight;
+      const swayMag = Math.cos(walkState.bobPhase) * WALK_SWAY_AMP_X * walkState.bobWeight;
+      walkState.bobOffsetY = THREE.MathUtils.damp(walkState.bobOffsetY, bobY, 16, dt);
+      walkState.swayOffsetX = THREE.MathUtils.damp(walkState.swayOffsetX, _vRight.x * swayMag, 16, dt);
+      walkState.swayOffsetZ = THREE.MathUtils.damp(walkState.swayOffsetZ, _vRight.z * swayMag, 16, dt);
+    } else {
+      // Smoothly settle back to EXACTLY 1.524 m when standing still
+      walkState.bobOffsetY = THREE.MathUtils.damp(walkState.bobOffsetY, 0, 12, dt);
+      walkState.swayOffsetX = THREE.MathUtils.damp(walkState.swayOffsetX, 0, 12, dt);
+      walkState.swayOffsetZ = THREE.MathUtils.damp(walkState.swayOffsetZ, 0, 12, dt);
+      if (Math.abs(walkState.bobOffsetY) < 0.0002) walkState.bobOffsetY = 0;
+      if (Math.abs(walkState.swayOffsetX) < 0.0002) walkState.swayOffsetX = 0;
+      if (Math.abs(walkState.swayOffsetZ) < 0.0002) walkState.swayOffsetZ = 0;
+    }
+
+    applyWalkCameraTransform();
 
     if (
       moveForward !== 0 ||
       moveRight !== 0 ||
-      moveUp !== 0 ||
-      walkState.velocity.lengthSq() > 0.0004
+      walkState.velocity.lengthSq() > 0.0004 ||
+      walkState.bobWeight > 0.004 ||
+      Math.abs(walkState.bobOffsetY) > 0 ||
+      Math.abs(walkState.swayOffsetX) > 0 ||
+      Math.abs(walkState.swayOffsetZ) > 0
     ) {
       needsMore = true;
     }
@@ -1350,11 +1573,13 @@ function setCeilingHidden(hidden) {
   ceilingToggleBtn.classList.toggle('is-active', hidden);
   ceilingToggleBtn.setAttribute('aria-pressed', String(hidden));
   ceilingToggleBtn.textContent = hidden ? 'Show Ceiling' : 'Hide Ceiling';
+  renderer.shadowMap.needsUpdate = true;
   requestRender();
 }
 
-function setMode(nextMode) {
+function setMode(nextMode, restoreOrbit = true) {
   if (mode === nextMode) return;
+  const prevMode = mode;
   mode = nextMode;
   modeOrbitBtn.classList.toggle('is-active', mode === 'orbit');
   modeWalkBtn.classList.toggle('is-active', mode === 'walk');
@@ -1363,29 +1588,92 @@ function setMode(nextMode) {
   transition.active = false;
   walkKeys.clear();
   walkState.velocity.set(0, 0, 0);
+  walkState.dragging = false;
+  walkState.bobWeight = 0;
+  walkState.bobOffsetY = 0;
+  walkState.swayOffsetX = 0;
+  walkState.swayOffsetZ = 0;
   clearDpadState();
 
   if (mode === 'walk') {
-    _euler.setFromQuaternion(camera.quaternion, 'YXZ');
-    walkState.yaw = _euler.y;
-    walkState.pitch = THREE.MathUtils.clamp(_euler.x, -1.15, 1.15);
-    if (camera.position.y > 4.2) {
-      camera.position.y = 1.65;
-    }
+    // Save exact Preview/Orbit camera state so exiting Walk Mode restores it verbatim
+    savedOrbitState.valid = true;
+    savedOrbitState.pos.copy(camera.position);
+    savedOrbitState.target.copy(controls.target);
+    savedOrbitState.fov = camera.fov;
+    savedOrbitState.lensMm = activeLensMm;
+    savedOrbitState.ceilingHidden = ceilingHidden;
+
     if (ceilingHidden) {
       setCeilingHidden(false);
     }
-  } else {
-    _vB.set(0, 0, -4).applyQuaternion(camera.quaternion).add(camera.position);
-    controls.target.copy(_vB);
-    controls.update();
+
+    // Determine reliable grounded starting pose at EXACTLY 1524 mm (5 ft) eye height
+    const isElevatedOrOutside =
+      camera.position.y > 3.5 ||
+      activePreset === 'floorplan' ||
+      camera.position.z < -26 ||
+      camera.position.z > 2 ||
+      camera.position.x < -7 ||
+      camera.position.x > 14;
+
+    if (isElevatedOrOutside) {
+      walkState.startPos.set(...WALK_START_DEFAULT.pos);
+      walkState.startYaw = computeYawFromLook(
+        WALK_START_DEFAULT.pos[0],
+        WALK_START_DEFAULT.pos[2],
+        WALK_START_DEFAULT.target[0],
+        WALK_START_DEFAULT.target[2],
+      );
+    } else {
+      walkState.startPos.set(camera.position.x, WALK_EYE_HEIGHT, camera.position.z);
+      camera.getWorldDirection(_vForward);
+      walkState.startYaw = wrapAngleRad(Math.atan2(-_vForward.x, -_vForward.z));
+    }
+
+    walkState.pos.copy(walkState.startPos);
+    walkState.yaw = walkState.startYaw;
+    walkState.pitch = 0; // Perfectly upright level horizon on entry
+    walkState.bobPhase = 0;
+
+    camera.fov = WALK_FOV;
+    camera.updateProjectionMatrix();
+    applyWalkCameraTransform();
+  } else if (prevMode === 'walk') {
+    // Release Pointer Lock cleanly if active
+    if (document.pointerLockElement === renderer.domElement && document.exitPointerLock) {
+      try {
+        document.exitPointerLock();
+      } catch {
+        // Ignore sandboxed iframe exit errors
+      }
+    }
+    walkState.pointerLocked = false;
+
+    if (restoreOrbit && savedOrbitState.valid) {
+      if (savedOrbitState.ceilingHidden !== ceilingHidden) {
+        setCeilingHidden(savedOrbitState.ceilingHidden);
+      }
+      camera.fov = savedOrbitState.fov;
+      activeLensMm = savedOrbitState.lensMm;
+      camera.updateProjectionMatrix();
+      camera.position.copy(savedOrbitState.pos);
+      controls.target.copy(savedOrbitState.target);
+      controls.update();
+    } else {
+      camera.fov = lensToVerticalFov(activeLensMm, camera.aspect);
+      camera.updateProjectionMatrix();
+      _vB.set(0, 0, -4).applyQuaternion(camera.quaternion).add(camera.position);
+      controls.target.copy(_vB);
+      controls.update();
+    }
   }
   requestRender();
 }
 
 function setLensFocalLength(lensMm) {
   activeLensMm = THREE.MathUtils.clamp(Number(lensMm) || 28, 24, 35);
-  camera.fov = lensToVerticalFov(activeLensMm, camera.aspect);
+  camera.fov = mode === 'walk' ? WALK_FOV : lensToVerticalFov(activeLensMm, camera.aspect);
   camera.updateProjectionMatrix();
   if (lensSelect && Number(lensSelect.value) !== activeLensMm) {
     lensSelect.value = String(activeLensMm);
@@ -1421,7 +1709,7 @@ function applyPreset(key, immediate = false) {
   }
 
   if (mode !== 'orbit') {
-    setMode('orbit');
+    setMode('orbit', false);
   }
 
   if (immediate || isSoftwareGl) {
@@ -1481,6 +1769,7 @@ function applyLighting(presetKey) {
   }
 
   groundMat.color.setHex(p.bg).offsetHSL(0, 0, -0.05);
+  renderer.shadowMap.needsUpdate = true;
   requestRender();
 }
 
@@ -1613,7 +1902,8 @@ function buildDoubleHeightBaffleCeiling() {
   carrierMesh.computeBoundingSphere();
   group.add(carrierMesh);
 
-  // 3. Parallel linear aluminium baffles in crisp architectural warm-white
+  // 3. Parallel linear ceiling slats in realistic satin-matte coffee-brown walnut wood
+  //    (exact original count, positions, width, height, length, and spacing preserved!)
   const bafflePositions = [];
   for (let x = minX + 0.085; x <= maxX - 0.085; x += bafflePitch) {
     // Clear the bay center cleanly wherever a linear LED housing sits
@@ -1621,22 +1911,52 @@ function buildDoubleHeightBaffleCeiling() {
     if (!collidesLed) bafflePositions.push(x);
   }
 
-  const baffleGeo = new THREE.BoxGeometry(baffleWidth, baffleHeight, spanZ - 0.04);
+  const baffleLen = spanZ - 0.04;
+  const baffleGeo = new THREE.BoxGeometry(baffleWidth, baffleHeight, baffleLen);
+  // Remap UVs so U always runs along each slat's Z length (both sides and bottom face!)
+  // at natural physical board scale (1 repeat / 2.2 m along length, 0.28 m across width/height).
+  {
+    const posAttr = baffleGeo.attributes.position;
+    const normAttr = baffleGeo.attributes.normal;
+    const uvAttr = baffleGeo.attributes.uv;
+    for (let vi = 0; vi < posAttr.count; vi++) {
+      const px = posAttr.getX(vi);
+      const py = posAttr.getY(vi);
+      const pz = posAttr.getZ(vi);
+      const nx = Math.abs(normAttr.getX(vi));
+      const ny = Math.abs(normAttr.getY(vi));
+      if (nx > 0.5) {
+        // Side faces (+X / -X): grain follows Z length
+        uvAttr.setXY(vi, (pz + baffleLen * 0.5) / 2.2, (py + baffleHeight * 0.5) / 0.28);
+      } else if (ny > 0.5) {
+        // Underside & top faces (-Y / +Y): grain follows Z length (never sideways!)
+        uvAttr.setXY(vi, (pz + baffleLen * 0.5) / 2.2, (px + baffleWidth * 0.5) / 0.28);
+      } else {
+        // End caps (+Z / -Z)
+        uvAttr.setXY(vi, (px + baffleWidth * 0.5) / 0.28, (py + baffleHeight * 0.5) / 0.28);
+      }
+    }
+    uvAttr.needsUpdate = true;
+  }
+
   const baffleMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    metalness: 0.22,
+    map: coffeeWalnutTex.albedoMap,
+    roughnessMap: coffeeWalnutTex.roughnessMap,
+    bumpMap: coffeeWalnutTex.bumpMap,
+    bumpScale: 0.0022,
+    metalness: 0.0,
     roughness: 1.0,
-    roughnessMap: brushedSteelRoughMap,
-    envMapIntensity: 0.52,
+    envMapIntensity: 0.28,
   });
-  baffleMat.name = 'Architectural off-white linear ceiling baffle';
+  baffleMat.name = 'Coffee-brown natural walnut ceiling slat';
   const baffleInst = new THREE.InstancedMesh(
     baffleGeo,
     baffleMat,
     bafflePositions.length,
   );
-  baffleInst.name = 'Linear Metal Ceiling Baffle';
-  // Keep overhead baffles shadow-free so interior daylight reaches the floor evenly
+  baffleInst.name = 'Coffee-Brown Walnut Ceiling Slat';
+  // Keep overhead slats shadow-free so interior daylight reaches the floor evenly
   baffleInst.castShadow = false;
   baffleInst.receiveShadow = !isSoftwareGl;
 
@@ -1644,14 +1964,10 @@ function buildDoubleHeightBaffleCeiling() {
   for (let i = 0; i < bafflePositions.length; i++) {
     _m.makeTranslation(bafflePositions[i], baffleCenterY, centerZ);
     baffleInst.setMatrixAt(i, _m);
-    // Crisp neutral-white variation so linear baffles remain clearly readable
-    const shift = ((i * 37) % 9) * 0.005;
-    _tint.setRGB(
-      0.86 + shift,
-      0.86 + shift,
-      0.855 + shift,
-      THREE.SRGBColorSpace,
-    );
+    // Subtle natural walnut board-to-board tonal variation (neutral coffee-brown)
+    const h = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+    const tone = 0.90 + (h - Math.floor(h)) * 0.16;
+    _tint.setRGB(tone, tone * 0.99, tone * 0.97, THREE.SRGBColorSpace);
     baffleInst.setColorAt(i, _tint);
   }
   baffleInst.instanceMatrix.needsUpdate = true;
@@ -1755,9 +2071,11 @@ function buildDoubleHeightBaffleCeiling() {
   });
 }
 
-// Old GLB reception desk, branding elements & duplicate floating monitor replaced by the curved design
+// Old GLB reception desk, branding elements & duplicate right-side monitor replaced by the mirrored curved design
 const OLD_RECEPTION_PATTERN =
-  /^(Reception curved Corian fascia|Reception continuous Corian worktop|Reception recessed timber toe kick|Reception timber fluting base|Accessible desk rear panel|Accessible reception solid surface|Accessible side panel|RECEPTION|Reception succulent|Branding curved timber panel|Branding sealed fluted timber|Reception peach stone backdrop|Computer monitor\.001|Keyboard\.001|Monitor base\.001|Monitor support\.001|Mouse\.001)(\.\d+)?$/i;
+  /^(Reception curved Corian fascia|Reception continuous Corian worktop|Reception recessed timber toe kick|Reception timber fluting base|Accessible desk rear panel|Accessible reception solid surface|Accessible side panel|RECEPTION|Reception succulent|Branding curved timber panel|Branding sealed fluted timber|Reception peach stone backdrop|Staff lower worktop|Computer monitor|Keyboard|Monitor base|Monitor support|Mouse)$/i;
+const RECEPTION_WORKSTATION_SHIFT_PATTERN =
+  /^(Computer monitor|Keyboard|Monitor base|Monitor support|Mouse)\.001$/i;
 
 // Remove decorative wall panels, cladding, artwork, planters, and lounge seating/table outside
 // reception and functional service counters so walls stay simple painted plaster.
@@ -1806,16 +2124,74 @@ const ROOM_DOOR_RULES = {
   'Expanded door hinge Store': makeDoorRule([-4.19, 0, -8.213], [0, 0, 1]),
 };
 
-// Build sculptural curved warm-ivory & natural oak reception desk matching the user's reference photo
-// while preserving Royal Bloom Hospital signage (ROYAL BLOOM / APPOINTMENTS • BILLING) & monitors.
+// Procedural soft 3000K LED cove gradient glow texture (zero dots, smooth architectural wash)
+function createLedGlowGradientTexture(direction = 'vertical') {
+  const canvas = document.createElement('canvas');
+  canvas.width = direction === 'vertical' ? 64 : 256;
+  canvas.height = direction === 'vertical' ? 256 : 64;
+  const ctx = canvas.getContext('2d');
+  const grad =
+    direction === 'vertical'
+      ? ctx.createLinearGradient(0, 0, 0, canvas.height)
+      : ctx.createLinearGradient(canvas.width, 0, 0, 0);
+  grad.addColorStop(0.0, 'rgba(255, 232, 184, 0.85)');
+  grad.addColorStop(0.28, 'rgba(255, 214, 148, 0.48)');
+  grad.addColorStop(0.62, 'rgba(255, 200, 128, 0.16)');
+  grad.addColorStop(1.0, 'rgba(255, 195, 120, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// Re-project wood UVs cleanly so grain follows real board direction across curved corners
+function applyWoodUvs(geo, mode = 'vertical') {
+  const pos = geo.attributes.position;
+  const norm = geo.attributes.normal;
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i);
+    const py = pos.getY(i);
+    const pz = pos.getZ(i);
+    const ny = Math.abs(norm.getY(i));
+    if (mode === 'vertical') {
+      if (ny < 0.6) {
+        uv[i * 2] = (px + pz) / 0.85;
+        uv[i * 2 + 1] = py / 0.90;
+      } else {
+        uv[i * 2] = px / 0.85;
+        uv[i * 2 + 1] = pz / 0.90;
+      }
+    } else {
+      // Horizontal wood grain running strictly along desk width (X)
+      if (ny > 0.6) {
+        uv[i * 2] = px / 1.35;
+        uv[i * 2 + 1] = pz / 0.62;
+      } else {
+        uv[i * 2] = (px + pz * 0.35) / 1.35;
+        uv[i * 2 + 1] = py / 0.42;
+      }
+    }
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+}
+
+// Build mirrored curved warm-ivory & natural oak reception desk matching the user's attached
+// reference image (wood wing on viewer LEFT / +X, floating curved cream fascia center-to-RIGHT / -X)
+// while preserving Royal Bloom Hospital signage, walls, backdrop, and ergonomic staff workstation.
 function buildSignatureReception() {
   if (receptionGroup) {
     scene.remove(receptionGroup);
     receptionGroup.traverse((child) => {
       if (child.isMesh) {
         child.geometry?.dispose();
-        if (Array.isArray(child.material)) child.material.forEach((m) => m?.dispose());
-        else child.material?.dispose();
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        for (const m of mats) {
+          if (m?.userData?.localMap) m.map?.dispose?.();
+          m?.dispose?.();
+        }
       }
     });
     receptionGroup = null;
@@ -1824,35 +2200,48 @@ function buildSignatureReception() {
   const group = new THREE.Group();
   group.name = 'Signature Curved Reception';
 
-  // Materials calibrated for AgX -0.55 EV (rich warm tones, never chalky white)
+  // --- Materials tuned for AgX -0.30 EV (warm creamy ivory + natural warm oak) ---
   const ivoryMat = new THREE.MeshPhysicalMaterial({
-    color: 0xbcb09e,
-    roughness: 1.0,
-    roughnessMap: plasterRoughMap,
+    color: 0xd9cbb6, // Warm creamy ivory / soft linen beige (never grey or cold white)
+    roughness: 0.64,
     metalness: 0.0,
-    clearcoat: 0.16,
-    clearcoatRoughness: 0.26,
-    envMapIntensity: 0.24,
+    specularIntensity: 0.14,
+    clearcoat: 0.06,
+    clearcoatRoughness: 0.42,
+    envMapIntensity: 0.14,
   });
-  ivoryMat.name = 'Sculpted warm-ivory solid surface';
+  ivoryMat.name = 'Warm ivory satin-matte solid surface';
+
+  const plinthIvoryMat = new THREE.MeshPhysicalMaterial({
+    color: 0xd1c2ac,
+    roughness: 0.68,
+    metalness: 0.0,
+    specularIntensity: 0.12,
+    clearcoat: 0.04,
+    clearcoatRoughness: 0.48,
+    envMapIntensity: 0.12,
+  });
+  plinthIvoryMat.name = 'Warm ivory integrated reception base';
 
   const oakVertMat = new THREE.MeshStandardMaterial({
     map: oakVerticalTex,
-    roughness: 1.0,
+    color: 0xf4eadb,
+    roughness: 0.56,
     roughnessMap: woodRoughMap,
     metalness: 0.0,
-    envMapIntensity: 0.42,
+    envMapIntensity: 0.30,
   });
-  oakVertMat.name = 'Natural vertical oak veneer';
+  oakVertMat.name = 'Natural warm oak vertical veneer';
 
   const oakHorizMat = new THREE.MeshStandardMaterial({
     map: oakHorizontalTex,
-    roughness: 1.0,
+    color: 0xf4eadb,
+    roughness: 0.52,
     roughnessMap: woodRoughMap,
     metalness: 0.0,
-    envMapIntensity: 0.42,
+    envMapIntensity: 0.32,
   });
-  oakHorizMat.name = 'Natural oak slab countertop';
+  oakHorizMat.name = 'Natural warm oak horizontal slab';
 
   const backdropMat = new THREE.MeshStandardMaterial({
     map: travertineWallTex,
@@ -1864,14 +2253,45 @@ function buildSignatureReception() {
   });
   backdropMat.name = 'Matte beige travertine reception feature wall';
 
+  // Soft 3000K warm-white LED diffuser (zero exposed dots, gentle architectural luminance)
   const coveLedMat = new THREE.MeshStandardMaterial({
+    color: 0xfff3dc,
+    emissive: 0xffd592,
+    emissiveIntensity: 1.35,
+    roughness: 0.35,
+    metalness: 0.0,
+  });
+  coveLedMat.name = 'Warm 3000K indirect LED cove diffuser';
+
+  const backdropLedMat = new THREE.MeshStandardMaterial({
     color: 0xfff8ec,
     emissive: 0xfff2dc,
-    emissiveIntensity: 1.15,
+    emissiveIntensity: 1.05,
     roughness: 0.25,
     metalness: 0.0,
   });
-  coveLedMat.name = 'Subtle 4000K recessed cove LED';
+  backdropLedMat.name = 'Subtle recessed backdrop cove LED';
+
+  const glowVertTex = createLedGlowGradientTexture('vertical');
+  const glowHorizTex = createLedGlowGradientTexture('horizontal');
+  const glowWashVertMat = new THREE.MeshBasicMaterial({
+    map: glowVertTex,
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  glowWashVertMat.name = 'Warm 3000K indirect LED wall wash';
+  glowWashVertMat.userData.localMap = true;
+  const glowWashHorizMat = new THREE.MeshBasicMaterial({
+    map: glowHorizTex,
+    transparent: true,
+    opacity: 0.88,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  glowWashHorizMat.name = 'Warm 3000K indirect LED riser wash';
+  glowWashHorizMat.userData.localMap = true;
 
   const brassMat = new THREE.MeshStandardMaterial({
     color: 0x8a7558,
@@ -1887,8 +2307,7 @@ function buildSignatureReception() {
   });
   darkRodMat.name = 'Matte black pendant rod';
 
-  // ---- 1. Warm beige feature backdrop wall with rounded top cove edge ----
-  // Sits at Z = -5.12 (cleanly behind existing ROYAL BLOOM signage at Z = -5.285!)
+  // ---- 1. Existing warm beige feature backdrop wall (strictly preserved behind ROYAL BLOOM signage) ----
   const wallShape = new THREE.Shape();
   wallShape.moveTo(0.42, 0.0);
   wallShape.lineTo(3.26, 0.0);
@@ -1912,14 +2331,13 @@ function buildSignatureReception() {
   backdropMesh.name = 'Reception Warm Beige Cove Wall';
   group.add(backdropMesh);
 
-  // Continuous recessed warm LED cove strips along top and right edge (visitor right = X=0.42)
-  const coveTop = new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.032, 0.028), coveLedMat);
+  const coveTop = new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.032, 0.028), backdropLedMat);
   coveTop.position.set(1.71, 3.095, -5.115);
   coveTop.name = 'Reception Cove LED Top';
-  const coveRight = new THREE.Mesh(new THREE.BoxGeometry(0.032, 3.06, 0.028), coveLedMat);
+  const coveRight = new THREE.Mesh(new THREE.BoxGeometry(0.032, 3.06, 0.028), backdropLedMat);
   coveRight.position.set(0.405, 1.54, -5.115);
   coveRight.name = 'Reception Cove LED Side';
-  const coveLeft = new THREE.Mesh(new THREE.BoxGeometry(0.032, 2.74, 0.028), coveLedMat);
+  const coveLeft = new THREE.Mesh(new THREE.BoxGeometry(0.032, 2.74, 0.028), backdropLedMat);
   coveLeft.position.set(3.27, 1.37, -5.115);
   coveLeft.name = 'Reception Cove LED Left';
   group.add(coveTop, coveRight, coveLeft);
@@ -1944,183 +2362,345 @@ function buildSignatureReception() {
     group.add(pot);
   }
 
-  // ---- 3. Monolithic curved ivory reception counter (visitor's LEFT: X = 1.12..3.30) ----
-  // Built in plan-view (X, depth) extruded upward, PLUS smooth rounded lower-right front panel
-  const mainLeftX = 3.30;
-  const mainRightX = 1.12;
+  // ---- 2. MIRRORED RECEPTION COUNTER DIMENSIONS (viewer stands at -Z looking +Z) ----
+  // Viewer LEFT = +X (wood wing), Viewer RIGHT = -X (curved cream fascia & L-return)
   const frontZ = -7.94;
-  const backZ = -7.24;
-  const mainH = 1.10;
-  const plinthH = 0.115;
+  const plinthBackZ = -7.24;
+  const mainH = 1.07; // Tall floating cream counter height
+  const plinthH = 0.145; // Illuminated shadow-gap reveal height
+  const woodPedH = 0.78; // Left wood pedestal height
+  const slabThick = 0.072; // Overhanging oak countertop thickness
+  const slabTopY = woodPedH + slabThick; // 0.852 m
+  const fasciaLeftX = 2.28; // Left edge of floating cream fascia
+  const curveCenterX = 0.44; // Outer-right curve center X
+  const curveCenterZ = -7.58; // Outer-right curve center Z
+  const outerR = 0.36; // Outer fascia radius (tangent X=0.08, Z=-7.94)
+  const innerR = 0.20; // Inner fascia wall radius (16 cm solid wall thickness)
+  const plinthR = 0.28; // Recessed base radius (8 cm shadow recess)
+  const leftFilletR = 0.24; // Signature sweeping bottom-left rounded corner radius
 
-  // Recessed glowing toe-kick plinth under the main ivory counter
-  const plinthShape = new THREE.Shape();
-  plinthShape.moveTo(mainRightX - 0.12, 0);
-  plinthShape.lineTo(mainLeftX - 0.09, 0);
-  plinthShape.quadraticCurveTo(mainLeftX - 0.06, 0, mainLeftX - 0.06, 0.14);
-  plinthShape.lineTo(mainLeftX - 0.06, 0.56);
-  plinthShape.lineTo(mainRightX - 0.12, 0.56);
-  plinthShape.closePath();
+  // ---- 3. Integrated continuous warm-ivory lower base / plinth (flush on floor y=0) ----
+  // Recessed 8 cm behind the floating front fascia to house the indirect 3000K LED cove
+  const plinthFlat = new THREE.Mesh(
+    new THREE.BoxGeometry(2.42 - curveCenterX, plinthH, plinthBackZ - (frontZ + 0.08)),
+    plinthIvoryMat,
+  );
+  plinthFlat.position.set(
+    (2.42 + curveCenterX) * 0.5,
+    plinthH * 0.5,
+    (plinthBackZ + (frontZ + 0.08)) * 0.5,
+  );
+  plinthFlat.receiveShadow = !isSoftwareGl;
+  plinthFlat.name = 'Reception Integrated Lower Base';
+  group.add(plinthFlat);
 
-  const plinthGeo = new THREE.ExtrudeGeometry(plinthShape, {
+  // Curved outer-right recessed base quarter-cylinder (matches fascia curve concentrically)
+  const plinthCurveShape = new THREE.Shape();
+  plinthCurveShape.moveTo(0, 0);
+  plinthCurveShape.lineTo(0, -plinthR);
+  plinthCurveShape.absarc(0, 0, plinthR, -Math.PI / 2, -Math.PI, true);
+  plinthCurveShape.lineTo(0, 0);
+  plinthCurveShape.closePath();
+  const plinthCurveGeo = new THREE.ExtrudeGeometry(plinthCurveShape, {
     depth: plinthH,
     bevelEnabled: false,
-    curveSegments: 18,
+    curveSegments: 28,
   });
-  plinthGeo.rotateX(Math.PI / 2);
-  const plinthMesh = new THREE.Mesh(plinthGeo, ivoryMat);
-  plinthMesh.position.set(0, plinthH, frontZ + 0.08);
-  plinthMesh.receiveShadow = !isSoftwareGl;
-  plinthMesh.name = 'Reception Recessed Plinth';
-  group.add(plinthMesh);
+  plinthCurveGeo.rotateX(Math.PI / 2);
+  const plinthCurveMesh = new THREE.Mesh(plinthCurveGeo, plinthIvoryMat);
+  plinthCurveMesh.position.set(curveCenterX, plinthH, curveCenterZ);
+  plinthCurveMesh.receiveShadow = !isSoftwareGl;
+  plinthCurveMesh.name = 'Reception Curved Lower Base';
+  group.add(plinthCurveMesh);
 
-  // Inner warm LED cove band wrapping beneath the lifted ivory shell & right return
-  const baseGlow = new THREE.Mesh(
-    new THREE.BoxGeometry(2.12, 0.036, 0.04),
-    coveLedMat,
+  // Right-return recessed base block connecting smoothly behind the L-return wing
+  const plinthReturn = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, plinthH, 0.52),
+    plinthIvoryMat,
   );
-  baseGlow.position.set(2.16, plinthH - 0.005, frontZ + 0.065);
-  baseGlow.name = 'Reception Base LED Cove';
-  const sideGlow = new THREE.Mesh(
-    new THREE.BoxGeometry(0.036, 0.72, 0.04),
-    coveLedMat,
-  );
-  sideGlow.position.set(mainRightX - 0.025, plinthH + 0.36, frontZ + 0.085);
-  sideGlow.name = 'Reception Edge LED Cove';
-  group.add(baseGlow, sideGlow);
+  plinthReturn.position.set(0.25, plinthH * 0.5, curveCenterZ + 0.26);
+  plinthReturn.receiveShadow = !isSoftwareGl;
+  plinthReturn.name = 'Reception Lower Base Return';
+  group.add(plinthReturn);
 
-  // Sculpted front monolithic ivory facade with signature rounded bottom-right cutaway corner
+  // Vertical recessed cream riser wall between the left wood pedestal (x=2.42) and floating fascia (x=2.28)
+  const leftRiser = new THREE.Mesh(
+    new THREE.BoxGeometry(0.30, woodPedH + 0.08, 0.62),
+    plinthIvoryMat,
+  );
+  leftRiser.position.set(2.27, (woodPedH + 0.08) * 0.5, (frontZ + 0.08 + plinthBackZ) * 0.5);
+  leftRiser.receiveShadow = !isSoftwareGl;
+  leftRiser.name = 'Reception Recessed Left Riser';
+  group.add(leftRiser);
+
+  // ---- 4. Floating warm-ivory curved front fascia + seamless outer-right L-return ----
+  // Flat front facade with signature sweeping rounded bottom-left corner (radius 0.24 m)
   const facadeShape = new THREE.Shape();
-  facadeShape.moveTo(mainRightX + 0.24, plinthH);
-  facadeShape.lineTo(mainLeftX - 0.22, plinthH);
-  facadeShape.lineTo(mainLeftX - 0.22, mainH);
-  facadeShape.lineTo(mainRightX, mainH);
-  facadeShape.lineTo(mainRightX, plinthH + 0.24);
-  facadeShape.quadraticCurveTo(mainRightX, plinthH, mainRightX + 0.24, plinthH);
+  facadeShape.moveTo(curveCenterX, plinthH);
+  facadeShape.lineTo(fasciaLeftX - leftFilletR, plinthH);
+  facadeShape.absarc(
+    fasciaLeftX - leftFilletR,
+    plinthH + leftFilletR,
+    leftFilletR,
+    -Math.PI / 2,
+    0,
+    false,
+  );
+  facadeShape.lineTo(fasciaLeftX, mainH - 0.012);
+  facadeShape.lineTo(curveCenterX, mainH - 0.012);
   facadeShape.closePath();
 
   const facadeGeo = new THREE.ExtrudeGeometry(facadeShape, {
-    depth: 0.14,
-    bevelEnabled: true,
-    bevelThickness: 0.015,
-    bevelSize: 0.012,
-    bevelSegments: 3,
-    curveSegments: 24,
-  });
-  const facadeMesh = new THREE.Mesh(facadeGeo, ivoryMat);
-  facadeMesh.position.set(0, 0, frontZ);
-  facadeMesh.castShadow = !isSoftwareGl;
-  facadeMesh.receiveShadow = !isSoftwareGl;
-  facadeMesh.name = 'Reception Curved Ivory Facade';
-  group.add(facadeMesh);
-
-  // Curved vertical wrap-around left end of the ivory counter (radiused drum)
-  const leftDrumGeo = new THREE.CylinderGeometry(
-    0.34,
-    0.34,
-    mainH - plinthH,
-    32,
-    1,
-    false,
-    0,
-    Math.PI,
-  );
-  const leftDrum = new THREE.Mesh(leftDrumGeo, ivoryMat);
-  leftDrum.rotation.y = Math.PI * 0.5;
-  leftDrum.position.set(mainLeftX - 0.22, plinthH + (mainH - plinthH) * 0.5, (frontZ + backZ) * 0.5 + 0.02);
-  leftDrum.castShadow = !isSoftwareGl;
-  leftDrum.receiveShadow = !isSoftwareGl;
-  leftDrum.name = 'Reception Curved Left Return';
-  group.add(leftDrum);
-
-  // Recessed cream backer panel behind the rounded lower-right cutout (catches warm LED glow)
-  const recessBacker = new THREE.Mesh(
-    new THREE.BoxGeometry(0.46, 0.78, 0.52),
-    ivoryMat,
-  );
-  recessBacker.position.set(mainRightX + 0.08, 0.39, frontZ + 0.34);
-  recessBacker.receiveShadow = !isSoftwareGl;
-  recessBacker.name = 'Reception Recessed Riser';
-  group.add(recessBacker);
-
-  // Top capping rim & deep rear staff worktop slab (supports existing GLB monitors!)
-  const topCap = new THREE.Mesh(
-    new THREE.BoxGeometry(2.02, 0.045, 0.30),
-    ivoryMat,
-  );
-  topCap.position.set(2.12, mainH - 0.015, frontZ + 0.14);
-  topCap.castShadow = !isSoftwareGl;
-  topCap.receiveShadow = !isSoftwareGl;
-  topCap.name = 'Reception Top Cap';
-  const rearWorktop = new THREE.Mesh(
-    new THREE.BoxGeometry(2.08, 0.042, 0.88),
-    ivoryMat,
-  );
-  rearWorktop.position.set(2.04, 0.75, -7.24);
-  rearWorktop.receiveShadow = !isSoftwareGl;
-  rearWorktop.name = 'Reception Staff Worktop';
-  group.add(topCap, rearWorktop);
-
-  // ---- 4. Interlocking horizontal natural oak slab ledge + curved lower oak cabinet ----
-  // Visitor's RIGHT side (X = 0.08..2.06), protruding slightly in front of ivory counter!
-  const ledgeShape = new THREE.Shape();
-  ledgeShape.moveTo(0.38, 0);
-  ledgeShape.lineTo(2.06, 0);
-  ledgeShape.lineTo(2.06, 0.68);
-  ledgeShape.lineTo(0.38, 0.68);
-  ledgeShape.quadraticCurveTo(0.08, 0.68, 0.08, 0.34);
-  ledgeShape.quadraticCurveTo(0.08, 0, 0.38, 0);
-  ledgeShape.closePath();
-
-  const ledgeGeo = new THREE.ExtrudeGeometry(ledgeShape, {
-    depth: 0.062,
+    depth: 0.144,
     bevelEnabled: true,
     bevelThickness: 0.008,
-    bevelSize: 0.006,
-    bevelSegments: 2,
-    curveSegments: 24,
+    bevelSize: 0.008,
+    bevelSegments: 4,
+    curveSegments: 32,
   });
-  ledgeGeo.rotateX(Math.PI / 2);
-  const ledgeMesh = new THREE.Mesh(ledgeGeo, oakHorizMat);
-  ledgeMesh.position.set(0, 0.81, -8.02);
-  ledgeMesh.castShadow = !isSoftwareGl;
-  ledgeMesh.receiveShadow = !isSoftwareGl;
-  ledgeMesh.name = 'Reception Interlocking Oak Slab';
-  group.add(ledgeMesh);
+  const facadeMesh = new THREE.Mesh(facadeGeo, ivoryMat);
+  facadeMesh.position.set(0, 0, frontZ + 0.008); // Front face sits cleanly at frontZ = -7.94
+  facadeMesh.castShadow = !isSoftwareGl;
+  facadeMesh.receiveShadow = !isSoftwareGl;
+  facadeMesh.name = 'Reception Floating Curved Ivory Fascia';
+  group.add(facadeMesh);
 
-  // Curved natural oak vertical cabinet supporting the lower right wing
-  const cabShape = new THREE.Shape();
-  cabShape.moveTo(0.36, 0);
-  cabShape.lineTo(1.03, 0);
-  cabShape.lineTo(1.03, 0.56);
-  cabShape.lineTo(0.36, 0.56);
-  cabShape.quadraticCurveTo(0.11, 0.56, 0.11, 0.28);
-  cabShape.quadraticCurveTo(0.11, 0, 0.36, 0);
-  cabShape.closePath();
+  // Seamless 90° curved outer-right vertical corner shell (tangent to front fascia & right return)
+  const cornerArcShape = new THREE.Shape();
+  cornerArcShape.absarc(0, 0, outerR, -Math.PI / 2, -Math.PI, true);
+  cornerArcShape.lineTo(-innerR, 0);
+  cornerArcShape.absarc(0, 0, innerR, -Math.PI, -Math.PI / 2, false);
+  cornerArcShape.closePath();
+  const cornerArcGeo = new THREE.ExtrudeGeometry(cornerArcShape, {
+    depth: mainH - plinthH,
+    bevelEnabled: true,
+    bevelThickness: 0.006,
+    bevelSize: 0.004,
+    bevelSegments: 3,
+    curveSegments: 32,
+  });
+  cornerArcGeo.rotateX(Math.PI / 2);
+  const cornerArcMesh = new THREE.Mesh(cornerArcGeo, ivoryMat);
+  cornerArcMesh.position.set(curveCenterX, mainH - 0.004, curveCenterZ);
+  cornerArcMesh.castShadow = !isSoftwareGl;
+  cornerArcMesh.receiveShadow = !isSoftwareGl;
+  cornerArcMesh.name = 'Reception Curved Right Corner';
+  group.add(cornerArcMesh);
 
-  const cabGeo = new THREE.ExtrudeGeometry(cabShape, {
-    depth: 0.75,
+  // Smooth straight outer-right return wing continuing backward along X = 0.08
+  const returnWing = new THREE.Mesh(
+    new THREE.BoxGeometry(outerR - innerR, mainH - plinthH, 0.52),
+    ivoryMat,
+  );
+  returnWing.position.set(
+    curveCenterX - (outerR + innerR) * 0.5,
+    (mainH + plinthH) * 0.5,
+    curveCenterZ + 0.26,
+  );
+  returnWing.castShadow = !isSoftwareGl;
+  returnWing.receiveShadow = !isSoftwareGl;
+  returnWing.name = 'Reception Curved Right Return Wing';
+  group.add(returnWing);
+
+  // Smooth top coping rim capping the flat fascia section cleanly (zero step!)
+  const topCoping = new THREE.Mesh(
+    new THREE.BoxGeometry(fasciaLeftX - curveCenterX + 0.008, 0.022, 0.16),
+    ivoryMat,
+  );
+  topCoping.position.set(
+    (fasciaLeftX + curveCenterX) * 0.5,
+    mainH - 0.009,
+    frontZ + 0.08,
+  );
+  topCoping.receiveShadow = !isSoftwareGl;
+  topCoping.name = 'Reception Top Coping Cap';
+  group.add(topCoping);
+
+  // ---- 5. Warm continuous 3000K indirect LED cove lighting (zero exposed dots!) ----
+  const ledY = plinthH + 0.006;
+  const ledZ = frontZ + 0.084;
+  // Build continuous 3D path following horizontal bottom -> left fillet arc -> vertical riser
+  const covePoints = [];
+  // Right straight section back to curve
+  covePoints.push(new THREE.Vector3(curveCenterX - plinthR, ledY, curveCenterZ + 0.42));
+  covePoints.push(new THREE.Vector3(curveCenterX - plinthR, ledY, curveCenterZ));
+  for (let s = 1; s <= 12; s++) {
+    const a = -Math.PI + (s / 12) * (Math.PI / 2);
+    covePoints.push(
+      new THREE.Vector3(
+        curveCenterX + Math.cos(a) * plinthR,
+        ledY,
+        curveCenterZ + Math.sin(a) * plinthR,
+      ),
+    );
+  }
+  covePoints.push(new THREE.Vector3(fasciaLeftX - leftFilletR, ledY, ledZ));
+  for (let s = 1; s <= 12; s++) {
+    const a = -Math.PI / 2 + (s / 12) * (Math.PI / 2);
+    covePoints.push(
+      new THREE.Vector3(
+        fasciaLeftX - leftFilletR + Math.cos(a) * (leftFilletR + 0.004),
+        plinthH + leftFilletR + Math.sin(a) * (leftFilletR + 0.004),
+        ledZ,
+      ),
+    );
+  }
+  covePoints.push(new THREE.Vector3(fasciaLeftX + 0.004, woodPedH, ledZ));
+
+  const coveCurve = new THREE.CatmullRomCurve3(covePoints, false, 'centripetal', 0.25);
+  const coveTube = new THREE.Mesh(
+    new THREE.TubeGeometry(coveCurve, 96, 0.015, 8, false),
+    coveLedMat,
+  );
+  coveTube.name = 'Reception Warm 3000K LED Cove';
+  group.add(coveTube);
+
+  // Soft diffused gradient wash strips across the recessed cream base & left riser
+  const washBottom = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.42 - curveCenterX, plinthH),
+    glowWashVertMat,
+  );
+  washBottom.position.set((2.42 + curveCenterX) * 0.5, plinthH * 0.5, frontZ + 0.077);
+  washBottom.rotation.y = Math.PI;
+  washBottom.name = 'Reception Base LED Glow Wash';
+  group.add(washBottom);
+
+  const washCurveGeo = new THREE.CylinderGeometry(
+    plinthR + 0.003,
+    plinthR + 0.003,
+    plinthH,
+    24,
+    1,
+    true,
+    Math.PI,
+    Math.PI * 0.5,
+  );
+  const washCurve = new THREE.Mesh(washCurveGeo, glowWashVertMat);
+  washCurve.position.set(curveCenterX, plinthH * 0.5, curveCenterZ);
+  washCurve.name = 'Reception Curved Base LED Wash';
+  group.add(washCurve);
+
+  const washRiser = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.16, woodPedH - plinthH),
+    glowWashHorizMat,
+  );
+  washRiser.position.set(2.35, (woodPedH + plinthH) * 0.5, frontZ + 0.077);
+  washRiser.rotation.y = Math.PI;
+  washRiser.name = 'Reception Left Riser LED Glow Wash';
+  group.add(washRiser);
+
+  // ---- 6. LEFT solid natural warm oak curved support pedestal (+X = viewer LEFT) ----
+  const pedLeftX = 3.22;
+  const pedRightX = 2.42;
+  const pedFrontZ = frontZ;
+  const pedBackZ = -7.24;
+  const pedDepth = pedBackZ - pedFrontZ; // 0.70 m
+  const pedR = 0.28;
+
+  const pedShape = new THREE.Shape();
+  pedShape.moveTo(pedRightX, 0);
+  pedShape.lineTo(pedLeftX - pedR, 0);
+  pedShape.quadraticCurveTo(pedLeftX, 0, pedLeftX, pedR);
+  pedShape.lineTo(pedLeftX, pedDepth - pedR);
+  pedShape.quadraticCurveTo(pedLeftX, pedDepth, pedLeftX - pedR, pedDepth);
+  pedShape.lineTo(pedRightX, pedDepth);
+  pedShape.closePath();
+
+  const pedGeo = new THREE.ExtrudeGeometry(pedShape, {
+    depth: woodPedH,
+    bevelEnabled: true,
+    bevelThickness: 0.004,
+    bevelSize: 0.004,
+    bevelSegments: 2,
+    curveSegments: 28,
+  });
+  pedGeo.rotateX(Math.PI / 2);
+  applyWoodUvs(pedGeo, 'vertical');
+  const pedMesh = new THREE.Mesh(pedGeo, oakVertMat);
+  pedMesh.position.set(0, woodPedH, pedFrontZ);
+  pedMesh.castShadow = !isSoftwareGl;
+  pedMesh.receiveShadow = !isSoftwareGl;
+  pedMesh.name = 'Reception Left Oak Support Pedestal';
+  group.add(pedMesh);
+
+  // ---- 7. Interlocking overhanging horizontal natural oak countertop + floating fascia bar ----
+  const slabLeftX = 3.28; // Overhangs pedestal cleanly by 6 cm on outer-left
+  const slabBarRightX = 1.24; // Cantilevers ~50% across the tall cream fascia (matches reference!)
+  const slabFrontZ = -8.00;
+  const slabBackZ = -7.20;
+  const slabDepth = slabBackZ - slabFrontZ; // 0.80 m
+  const slabR = 0.30;
+
+  // Main rounded-corner left oak desk slab (x: 2.38 .. 3.28)
+  const deskSlabShape = new THREE.Shape();
+  deskSlabShape.moveTo(2.38, 0);
+  deskSlabShape.lineTo(slabLeftX - slabR, 0);
+  deskSlabShape.quadraticCurveTo(slabLeftX, 0, slabLeftX, slabR);
+  deskSlabShape.lineTo(slabLeftX, slabDepth - slabR);
+  deskSlabShape.quadraticCurveTo(slabLeftX, slabDepth, slabLeftX - slabR, slabDepth);
+  deskSlabShape.lineTo(2.38, slabDepth);
+  deskSlabShape.closePath();
+
+  const deskSlabGeo = new THREE.ExtrudeGeometry(deskSlabShape, {
+    depth: slabThick - 0.012,
     bevelEnabled: true,
     bevelThickness: 0.006,
     bevelSize: 0.005,
-    bevelSegments: 2,
-    curveSegments: 24,
+    bevelSegments: 3,
+    curveSegments: 28,
   });
-  cabGeo.rotateX(Math.PI / 2);
-  const cabMesh = new THREE.Mesh(cabGeo, oakVertMat);
-  cabMesh.position.set(0, 0.75, -7.94);
-  cabMesh.castShadow = !isSoftwareGl;
-  cabMesh.receiveShadow = !isSoftwareGl;
-  cabMesh.name = 'Reception Curved Oak Cabinet';
-  group.add(cabMesh);
+  deskSlabGeo.rotateX(Math.PI / 2);
+  applyWoodUvs(deskSlabGeo, 'horizontal');
+  const deskSlabMesh = new THREE.Mesh(deskSlabGeo, oakHorizMat);
+  deskSlabMesh.position.set(0, slabTopY - 0.006, slabFrontZ);
+  deskSlabMesh.castShadow = !isSoftwareGl;
+  deskSlabMesh.receiveShadow = !isSoftwareGl;
+  deskSlabMesh.name = 'Reception Left Oak Countertop';
+  group.add(deskSlabMesh);
 
-  // ---- 5. Minimalist saucer pendant lamp over the oak counter ----
-  const pX = 0.56;
+  // Seamless proud cantilevered oak fascia rail extending rightward across the cream front panel
+  const railGeo = new THREE.BoxGeometry(2.40 - slabBarRightX, slabThick, 0.115);
+  applyWoodUvs(railGeo, 'horizontal');
+  const railMesh = new THREE.Mesh(railGeo, oakHorizMat);
+  railMesh.position.set(
+    (2.40 + slabBarRightX) * 0.5,
+    woodPedH + slabThick * 0.5,
+    frontZ - 0.012,
+  );
+  railMesh.castShadow = !isSoftwareGl;
+  railMesh.receiveShadow = !isSoftwareGl;
+  railMesh.name = 'Reception Cantilevered Oak Fascia Bar';
+  group.add(railMesh);
+
+  // ---- 8. Functional internal staff workstation behind the tall cream counter ----
+  // Practical 0.74 m desk height with deep unobstructed knee clearance / legroom underneath
+  const worktopMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(2.14, 0.044, 0.86),
+    ivoryMat,
+  );
+  worktopMesh.position.set(1.31, 0.75, -7.32);
+  worktopMesh.castShadow = !isSoftwareGl;
+  worktopMesh.receiveShadow = !isSoftwareGl;
+  worktopMesh.name = 'Reception Staff Worktop';
+  group.add(worktopMesh);
+
+  // Modesty panel & concealed cable management apron on the inner side of the left wing
+  const modestyPanel = new THREE.Mesh(
+    new THREE.BoxGeometry(0.04, 0.71, 0.62),
+    plinthIvoryMat,
+  );
+  modestyPanel.position.set(2.40, 0.355, -7.25);
+  modestyPanel.receiveShadow = !isSoftwareGl;
+  modestyPanel.name = 'Reception Internal Support Panel';
+  group.add(modestyPanel);
+
+  // ---- 9. Minimalist saucer pendant lamp centered cleanly inside the dark gap between walnut ceiling slats ----
+  const pX = 2.8016;
   const pZ = -7.62;
-  const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 20), darkRodMat);
-  canopy.position.set(pX, 3.21, pZ);
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 1.54, 10), darkRodMat);
-  rod.position.set(pX, 2.44, pZ);
+  const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.018, 20), darkRodMat);
+  canopy.position.set(pX, 3.168, pZ);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 1.50, 10), darkRodMat);
+  rod.position.set(pX, 2.42, pZ);
   const shadePts = [
     new THREE.Vector2(0.015, 0.055),
     new THREE.Vector2(0.06, 0.032),
@@ -2256,11 +2836,48 @@ function classifyModel(root) {
         if (
           mname.includes('clear glazing') ||
           mname.includes('cool gray architectural glass') ||
-          mname.includes('frosted vision glazing')
+          mname.includes('frosted vision glazing') ||
+          mname.includes('silicone glazing')
         ) {
-          if (typeof mat.ior === 'number') mat.ior = 1.52;
-          mat.roughness = mname.includes('frosted') ? 0.26 : 0.05;
-          mat.envMapIntensity = 1.35;
+          const isFrosted = mname.includes('frosted');
+          const isSilicone = mname.includes('silicone');
+          const isTinted = mname.includes('cool gray');
+          const isEdge = mname.includes('edge');
+          // Use single-pass physically reflective transparent glass instead of
+          // full-scene multi-pass transmission (eliminates 2x scene render every frame!)
+          if ('transmission' in mat) mat.transmission = 0;
+          if ('thickness' in mat) mat.thickness = 0;
+          mat.transparent = true;
+          mat.depthWrite = false;
+          mat.side = THREE.DoubleSide;
+          if (isSilicone) {
+            mat.opacity = 0.22;
+            mat.roughness = 0.14;
+            mat.envMapIntensity = 0.85;
+          } else if (isEdge) {
+            mat.opacity = 0.42;
+            mat.roughness = 0.08;
+            mat.envMapIntensity = 1.25;
+          } else if (isFrosted) {
+            mat.opacity = 0.46;
+            mat.roughness = 0.28;
+            mat.envMapIntensity = 1.0;
+          } else if (isTinted) {
+            mat.opacity = 0.28;
+            mat.roughness = 0.05;
+            mat.envMapIntensity = 1.35;
+          } else {
+            mat.opacity = 0.16;
+            mat.roughness = 0.04;
+            mat.metalness = 0.04;
+            if (typeof mat.ior === 'number') mat.ior = 1.52;
+            if (typeof mat.reflectivity === 'number') mat.reflectivity = 0.9;
+            if (typeof mat.clearcoat === 'number') {
+              mat.clearcoat = 1.0;
+              mat.clearcoatRoughness = 0.04;
+            }
+            mat.envMapIntensity = 1.45;
+          }
         } else if (mname.includes('stainless steel') || mname.includes('brushed steel')) {
           mat.metalness = 0.94;
           if (!mat.roughnessMap) {
@@ -2306,6 +2923,103 @@ function classifyModel(root) {
             mat.roughness = 0.42;
           }
           mat.envMapIntensity = 0.46;
+        } else if (mname.includes('washbasin glazed ceramic')) {
+          // Smooth vitreous china glazed white porcelain with subtle clearcoat sheen
+          mat.color.setHex(0xfaf9f6);
+          mat.roughnessMap = null;
+          mat.roughness = 0.08;
+          mat.metalness = 0.0;
+          if (typeof mat.clearcoat === 'number') {
+            mat.clearcoat = 1.0;
+            mat.clearcoatRoughness = 0.05;
+          }
+          mat.envMapIntensity = 0.72;
+        } else if (mname.includes('washbasin polished chrome')) {
+          // Realistic sanitary chrome without harsh blown-out glare
+          mat.color.setHex(0xe4e6e9);
+          mat.roughnessMap = null;
+          mat.metalness = 1.0;
+          mat.roughness = 0.14;
+          mat.envMapIntensity = 0.95;
+        } else if (mname.includes('washbasin dark drain interior')) {
+          mat.color.setHex(0x161719);
+          mat.roughnessMap = null;
+          mat.metalness = 0.15;
+          mat.roughness = 0.88;
+          mat.envMapIntensity = 0.04;
+        } else if (mname.includes('washbasin vanity warm ivory')) {
+          // Satin-matte moisture-resistant warm ivory cabinet finish matching reference photo
+          mat.color.setHex(0xe0d6c6);
+          mat.roughnessMap = null;
+          mat.metalness = 0.0;
+          mat.roughness = 0.48;
+          if (typeof mat.clearcoat === 'number') mat.clearcoat = 0.0;
+          mat.envMapIntensity = 0.18;
+        } else if (mname.includes('washbasin vanity countertop')) {
+          mat.color.setHex(0xede6da);
+          mat.roughnessMap = null;
+          mat.metalness = 0.0;
+          mat.roughness = 0.28;
+          if (typeof mat.clearcoat === 'number') {
+            mat.clearcoat = 0.22;
+            mat.clearcoatRoughness = 0.18;
+          }
+          mat.envMapIntensity = 0.28;
+        } else if (mname.includes('washbasin vanity taupe plinth')) {
+          mat.color.setHex(0x6b5d51);
+          mat.roughnessMap = null;
+          mat.metalness = 0.0;
+          mat.roughness = 0.68;
+          mat.envMapIntensity = 0.12;
+        } else if (mname.includes('washbasin plumbing pvc')) {
+          mat.color.setHex(0xbcc0c4);
+          mat.roughnessMap = null;
+          mat.metalness = 0.35;
+          mat.roughness = 0.38;
+          mat.envMapIntensity = 0.35;
+        } else if (mname.includes('exam couch beige pu leather')) {
+          // Warm beige/taupe medical-grade matte PU leather with subtle micro-grain (zero plastic gloss)
+          mat.color.setHex(0xb8a590);
+          mat.roughnessMap = leatherGrainRoughMap;
+          mat.bumpMap = leatherGrainRoughMap;
+          mat.bumpScale = 0.0014;
+          mat.roughness = 1.0;
+          mat.metalness = 0.0;
+          if (typeof mat.clearcoat === 'number') {
+            mat.clearcoat = 0.08;
+            mat.clearcoatRoughness = 0.55;
+          }
+          mat.envMapIntensity = 0.14;
+        } else if (mname.includes('exam couch stitching piping')) {
+          mat.color.setHex(0x8c7a66);
+          mat.roughnessMap = null;
+          mat.roughness = 0.76;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.08;
+        } else if (mname.includes('exam couch brushed stainless')) {
+          mat.color.setHex(0xcfd3d7);
+          mat.metalness = 0.92;
+          mat.roughnessMap = brushedSteelRoughMap;
+          mat.roughness = 1.0;
+          mat.envMapIntensity = 0.95;
+        } else if (mname.includes('exam couch matte black hardware')) {
+          mat.color.setHex(0x1e2022);
+          mat.roughnessMap = null;
+          mat.metalness = 0.18;
+          mat.roughness = 0.78;
+          mat.envMapIntensity = 0.12;
+        } else if (mname.includes('exam couch disposable paper')) {
+          mat.color.setHex(0xf2f0eb);
+          mat.roughnessMap = plasterRoughMap;
+          mat.roughness = 1.0;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.06;
+        } else if (mname.includes('exam step anti-slip tread')) {
+          mat.color.setHex(0x2f3337);
+          mat.roughnessMap = graniteRoughMap;
+          mat.roughness = 1.0;
+          mat.metalness = 0.05;
+          mat.envMapIntensity = 0.08;
         } else if (
           mname.includes('solid surface') ||
           mname.includes('ivory acrylic') ||
@@ -2317,6 +3031,34 @@ function classifyModel(root) {
             mat.clearcoatRoughness = 0.14;
           }
           mat.envMapIntensity = 0.30;
+        } else if (mname.includes('reception walnut ceiling slat')) {
+          // Rich coffee-brown natural walnut grain running along each 3D slat's length
+          mat.color.setHex(0xffffff);
+          mat.map = coffeeWalnutTex.albedoMap;
+          mat.roughnessMap = coffeeWalnutTex.roughnessMap;
+          mat.bumpMap = coffeeWalnutTex.bumpMap;
+          mat.bumpScale = 0.0022;
+          mat.roughness = 1.0;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.28;
+        } else if (mname.includes('reception dark acoustic backing')) {
+          // Deep matte charcoal acoustic felt backing for crisp slat depth
+          mat.color.setHex(0x1b1a19);
+          mat.roughnessMap = null;
+          mat.roughness = 0.94;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.03;
+        } else if (mname.includes('reception spotlight black bezel')) {
+          mat.color.setHex(0x1c1d20);
+          mat.roughness = 0.34;
+          mat.metalness = 0.72;
+          mat.envMapIntensity = 0.65;
+        } else if (mname.includes('reception spotlight warm lens')) {
+          mat.color.setHex(0xfff5e4);
+          mat.emissive.setHex(0xffe4b8);
+          mat.emissiveIntensity = 2.6;
+          mat.roughness = 0.18;
+          mat.metalness = 0.0;
         } else if (
           mname.includes('ceiling') ||
           mname.includes('acoustic') ||
@@ -2364,23 +3106,24 @@ function classifyModel(root) {
           mat.envMapIntensity = 0.95;
         }
 
-        // Avoid expensive multi-pass transmission on software WebGL
-        if (isSoftwareGl && mat.transmission && mat.transmission > 0.05) {
+        // Fallback guard: disable any remaining GLB transmission pass so every frame stays fast
+        if (mat.transmission && mat.transmission > 0.05) {
           mat.transmission = 0;
+          if ('thickness' in mat) mat.thickness = 0;
           mat.transparent = true;
-          mat.opacity = 0.32;
+          mat.opacity = Math.min(mat.opacity || 0.22, 0.28);
           mat.depthWrite = false;
         }
-      }
 
-      if (mat.map) {
-        mat.map.anisotropy = maxAniso;
-        mat.map.colorSpace = THREE.SRGBColorSpace;
+        if (mat.map) {
+          mat.map.anisotropy = maxAniso;
+          mat.map.colorSpace = THREE.SRGBColorSpace;
+        }
+        if (mat.normalMap) mat.normalMap.anisotropy = maxAniso;
+        if (mat.roughnessMap) mat.roughnessMap.anisotropy = maxAniso;
+        if (mat.bumpMap) mat.bumpMap.anisotropy = maxAniso;
+        mat.needsUpdate = true;
       }
-      if (mat.normalMap) mat.normalMap.anisotropy = maxAniso;
-      if (mat.roughnessMap) mat.roughnessMap.anisotropy = maxAniso;
-      if (mat.bumpMap) mat.bumpMap.anisotropy = maxAniso;
-      mat.needsUpdate = true;
     }
 
     // Re-project horizontal interior floor mesh UVs to true world-space 800x800 mm tiles
@@ -2420,10 +3163,18 @@ function classifyModel(root) {
       }
     }
 
-    // Hide old boxy reception desk & branding panel replaced by the curved oak/ivory reception
+    // Hide old boxy reception desk & branding panel replaced by the mirrored curved oak/ivory reception
     if (OLD_RECEPTION_PATTERN.test(label) || DECORATIVE_REMOVAL_PATTERN.test(label)) {
       obj.visible = false;
       return;
+    }
+
+    // Center the preserved silver receptionist monitor/keyboard/mouse behind the tall cream counter
+    if (RECEPTION_WORKSTATION_SHIFT_PATTERN.test(obj.name) && !obj.userData.rbhShifted) {
+      obj.userData.rbhShifted = true;
+      obj.position.x += 0.24;
+      obj.position.z -= 0.16;
+      obj.updateMatrixWorld(true);
     }
 
     // Premium Indian healthcare finish system (strictly preserves all geometry/positions!):
@@ -2433,6 +3184,9 @@ function classifyModel(root) {
     } else if (/^CAD structural column(\.\d+)?$/i.test(obj.name)) {
       // Remaining interior columns blend seamlessly with warm ivory + 3 ft greige cladding
       obj.material = healthcareWallMat;
+    } else if (/^Double-height transition bulkhead$/i.test(obj.name)) {
+      // Seamless matte warm-ivory plaster matching the surrounding upper double-height walls
+      obj.material = cleanIvoryBulkheadMat;
     } else if (
       /ceiling slab/i.test(obj.name) &&
       materials.some((m) => (m?.name || '').toLowerCase().includes('warm ivory washable plaster'))
@@ -2490,22 +3244,41 @@ renderer.domElement.addEventListener('pointerdown', (e) => {
 });
 
 renderer.domElement.addEventListener('pointermove', (e) => {
-  if (mode !== 'walk' || !walkState.dragging) return;
-  const dx = e.clientX - walkState.lastX;
-  const dy = e.clientY - walkState.lastY;
-  walkState.lastX = e.clientX;
-  walkState.lastY = e.clientY;
+  if (mode !== 'walk') return;
+  let dx = 0;
+  let dy = 0;
+  if (walkState.pointerLocked) {
+    dx = e.movementX || 0;
+    dy = e.movementY || 0;
+  } else if (walkState.dragging) {
+    dx = e.clientX - walkState.lastX;
+    dy = e.clientY - walkState.lastY;
+    walkState.lastX = e.clientX;
+    walkState.lastY = e.clientY;
+  } else {
+    return;
+  }
   if (Math.abs(dx) + Math.abs(dy) > 2) {
     walkState.pointerMoved = true;
   }
-  const sens = 0.0042;
-  walkState.yaw -= dx * sens;
+  const sens = walkState.pointerLocked ? 0.0022 : 0.0038;
+  // Pure rotation around eye position: NEVER alters walkState.pos or eye height!
+  walkState.yaw = wrapAngleRad(walkState.yaw - dx * sens);
   walkState.pitch = THREE.MathUtils.clamp(
     walkState.pitch - dy * sens,
-    -1.2,
-    1.2,
+    -WALK_MAX_PITCH,
+    WALK_MAX_PITCH,
   );
+  applyWalkCameraTransform();
   requestRender();
+});
+
+document.addEventListener('pointerlockchange', () => {
+  const locked = document.pointerLockElement === renderer.domElement;
+  walkState.pointerLocked = locked;
+  if (!locked) {
+    walkState.dragging = false;
+  }
 });
 
 renderer.domElement.addEventListener('pointerup', (e) => {
@@ -2520,6 +3293,16 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     e.clientY - pointerDownPos.y,
   );
   if (dist > 6 || !modelRoot) return;
+
+  // In Walk Mode, a clean click optionally engages smooth FPS pointer lock (with drag fallback)
+  if (mode === 'walk' && !walkState.pointerLocked && renderer.domElement.requestPointerLock) {
+    try {
+      const p = renderer.domElement.requestPointerLock();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {
+      // Sandboxed iframe may disallow pointer lock; drag-to-look stays active seamlessly
+    }
+  }
 
   const rect = renderer.domElement.getBoundingClientRect();
   _pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -2554,10 +3337,23 @@ window.addEventListener('keydown', (e) => {
     return;
   }
   if (e.code === 'KeyR') {
-    applyPreset(activePreset);
+    if (mode === 'walk') resetWalkView();
+    else applyPreset(activePreset);
     return;
   }
   if (mode === 'walk') {
+    if (e.code === 'Escape') {
+      walkKeys.clear();
+      walkState.dragging = false;
+      if (document.pointerLockElement === renderer.domElement && document.exitPointerLock) {
+        try {
+          document.exitPointerLock();
+        } catch {
+          // Ignore
+        }
+      }
+      return;
+    }
     if (
       [
         'KeyW',
@@ -2568,8 +3364,6 @@ window.addEventListener('keydown', (e) => {
         'ArrowDown',
         'ArrowLeft',
         'ArrowRight',
-        'KeyQ',
-        'KeyE',
         'ShiftLeft',
         'ShiftRight',
       ].includes(e.code)
@@ -2617,9 +3411,14 @@ for (const btn of dpadButtons) {
   });
 }
 
-window.addEventListener('blur', clearDpadState);
+function clearWalkInputs() {
+  clearDpadState();
+  walkKeys.clear();
+  walkState.dragging = false;
+}
+window.addEventListener('blur', clearWalkInputs);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) clearDpadState();
+  if (document.hidden) clearWalkInputs();
 });
 
 // Dock collapse / expand
@@ -2644,7 +3443,10 @@ savePngBtn.addEventListener('click', () => {
   link.href = renderer.domElement.toDataURL('image/png');
   link.click();
 });
-resetViewBtn.addEventListener('click', () => applyPreset(activePreset));
+resetViewBtn.addEventListener('click', () => {
+  if (mode === 'walk') resetWalkView();
+  else applyPreset(activePreset);
+});
 inspectorClose.addEventListener('click', () => {
   inspectorPill.hidden = true;
 });
@@ -2654,12 +3456,12 @@ for (const btn of presetButtons) {
   btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
 }
 
-// Responsive resize (keep full-frame lens angle accurate)
+// Responsive resize (keep full-frame lens angle accurate in Orbit, fixed human FOV in Walk)
 window.addEventListener('resize', () => {
   const w = Math.max(window.innerWidth, 1);
   const h = Math.max(window.innerHeight, 1);
   camera.aspect = w / h;
-  camera.fov = lensToVerticalFov(activeLensMm, camera.aspect);
+  camera.fov = mode === 'walk' ? WALK_FOV : lensToVerticalFov(activeLensMm, camera.aspect);
   camera.updateProjectionMatrix();
   renderer.setSize(w, h);
   requestRender();
@@ -2871,6 +3673,7 @@ async function loadHospitalModel() {
       renderer.compile(scene, camera);
     }
 
+    renderer.shadowMap.needsUpdate = true;
     applyPreset('lobby', true);
     loadingOverlay.classList.add('is-hidden');
   } catch (err) {
@@ -2911,6 +3714,7 @@ async function refreshModularAsset(objectId) {
   modelRoot.add(wrapper);
   classifyModel(modelRoot);
   applyMaterialOverridesToNode(wrapper, entry);
+  renderer.shadowMap.needsUpdate = true;
   requestRender();
   return true;
 }
@@ -2927,8 +3731,12 @@ window.addEventListener('beforeunload', () => {
   plasterRoughMap.dispose();
   graniteRoughMap.dispose();
   woodRoughMap.dispose();
+  leatherGrainRoughMap.dispose();
   oakVerticalTex.dispose();
   oakHorizontalTex.dispose();
+  coffeeWalnutTex.albedoMap.dispose();
+  coffeeWalnutTex.roughnessMap.dispose();
+  coffeeWalnutTex.bumpMap.dispose();
   whiteTileTex.albedoMap.dispose();
   whiteTileTex.roughnessMap.dispose();
   whiteTileTex.bumpMap.dispose();
