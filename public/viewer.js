@@ -347,14 +347,16 @@ function createTravertineTexture() {
 // World-space interior wall shader: warm ivory matte paint (#F4F1EA) above exactly 3 ft (0.9144 m)
 // and large-format matte greige vitrified tile cladding (#D2C7B7) from floor to 3 ft with minimal grout.
 function createHealthcareWallMaterial() {
-  const mat = new THREE.MeshStandardMaterial({
+  const mat = new THREE.MeshPhysicalMaterial({
     color: 0xffffff,
-    roughness: 0.80,
+    roughness: 0.93,
     metalness: 0.0,
-    envMapIntensity: 0.14,
+    specularIntensity: 0.06,
+    clearcoat: 0.0,
+    envMapIntensity: 0.04,
   });
   mat.name = 'Healthcare ivory paint & 3ft greige vitrified cladding';
-  mat.customProgramCacheKey = () => 'rbh-healthcare-wall-v1';
+  mat.customProgramCacheKey = () => 'rbh-healthcare-wall-v2';
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uIvoryColor = { value: new THREE.Color('#F4F1EA') };
     shader.uniforms.uGreigeA = { value: new THREE.Color('#D2C7B7') };
@@ -416,8 +418,8 @@ function createHealthcareWallMaterial() {
         `#include <roughnessmap_fragment>
         float rbhIsUpperR = smoothstep(uDadoHeight - 0.002, uDadoHeight + 0.002, vRbhWPos.y);
         float rbhGR = rbhWallGrout(vRbhWPos);
-        float rbhTileR = mix(0.62, 0.88, rbhGR);
-        roughnessFactor = mix(rbhTileR, 0.82, rbhIsUpperR);`,
+        float rbhTileR = mix(0.90, 0.95, rbhGR);
+        roughnessFactor = mix(rbhTileR, 0.93, rbhIsUpperR);`,
       );
   };
   return mat;
@@ -2331,16 +2333,31 @@ function classifyModel(root) {
         } else if (
           mname.includes('plaster') ||
           mname.includes('wall panel') ||
+          mname.includes('wall protection') ||
+          mname.includes('wall cladding') ||
+          mname.includes('mineral wall') ||
+          mname.includes('limestone') ||
+          mname.includes('travertine') ||
+          mname.includes('cocoa wall') ||
           mname.includes('white enamel')
         ) {
-          if (!mat.roughnessMap) {
-            mat.roughnessMap = plasterRoughMap;
-            mat.roughness = 1.0;
+          if (mname.includes('enamel')) {
+            if (!mat.roughnessMap) {
+              mat.roughnessMap = plasterRoughMap;
+              mat.roughness = 1.0;
+            } else {
+              mat.roughness = 0.40;
+            }
+            mat.envMapIntensity = 0.16;
           } else {
-            mat.roughness = mname.includes('enamel') ? 0.40 : 0.76;
+            // Premium non-reflective matte walls: eliminate glossy hotspots and white light streaks
+            mat.roughnessMap = null;
+            mat.roughness = 0.92;
+            mat.metalness = 0.0;
+            if (typeof mat.specularIntensity === 'number') mat.specularIntensity = 0.06;
+            if (typeof mat.clearcoat === 'number') mat.clearcoat = 0.0;
+            mat.envMapIntensity = 0.04;
           }
-          // Matte painted walls stay crisp with controlled highlights and no white haze
-          mat.envMapIntensity = 0.16;
         } else if (mname.includes('aluminium') || mname.includes('graphite trim')) {
           mat.metalness = Math.max(mat.metalness || 0, 0.65);
           mat.roughness = 0.34;
