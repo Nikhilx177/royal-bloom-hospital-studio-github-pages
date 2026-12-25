@@ -886,6 +886,232 @@ const plasterRoughMap = createNoiseRoughnessMap(128, 0.60, 0.82, 2, 2);
 const graniteRoughMap = createNoiseRoughnessMap(128, 0.30, 0.48, 1, 1);
 const woodRoughMap = createNoiseRoughnessMap(128, 0.34, 0.52, 1, 12);
 const leatherGrainRoughMap = createNoiseRoughnessMap(128, 0.58, 0.74, 14, 14);
+function createReceptionScreenTexture() {
+  const w = 1024;
+  const h = 576;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return new THREE.CanvasTexture(canvas);
+
+  const rr = (x, y, rw, rh, r) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + rw - r, y);
+    ctx.quadraticCurveTo(x + rw, y, x + rw, y + r);
+    ctx.lineTo(x + rw, y + rh - r);
+    ctx.quadraticCurveTo(x + rw, y + rh, x + rw - r, y + rh);
+    ctx.lineTo(x + r, y + rh);
+    ctx.quadraticCurveTo(x, y + rh, x, y + rh - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  };
+
+  // Calm warm-neutral light-mode workspace background
+  ctx.fillStyle = '#f3f4f2';
+  ctx.fillRect(0, 0, w, h);
+
+  // Left navigation rail
+  ctx.fillStyle = '#1f2a2d';
+  ctx.fillRect(0, 0, 178, h - 34);
+  ctx.fillStyle = '#c5a57a';
+  rr(18, 22, 26, 26, 6);
+  ctx.fill();
+  ctx.fillStyle = '#1f2a2d';
+  ctx.fillRect(29, 28, 4, 14);
+  ctx.fillRect(24, 33, 14, 4);
+  ctx.fillStyle = '#f4f1ea';
+  ctx.font = '600 13px sans-serif';
+  ctx.fillText('ROYAL BLOOM', 54, 34);
+  ctx.fillStyle = '#9aa8aa';
+  ctx.font = '400 10px sans-serif';
+  ctx.fillText('HOSPITAL OPD', 54, 47);
+
+  const navItems = ['Reception Desk', 'Appointments', 'Token Queue', 'Doctor Rooms', 'Patient Check-In', 'Reports'];
+  navItems.forEach((label, idx) => {
+    const ny = 88 + idx * 42;
+    if (idx === 0) {
+      ctx.fillStyle = 'rgba(197, 165, 122, 0.22)';
+      rr(12, ny - 18, 154, 32, 7);
+      ctx.fill();
+      ctx.fillStyle = '#e7cfa9';
+    } else {
+      ctx.fillStyle = '#b4c0c2';
+    }
+    ctx.font = idx === 0 ? '600 12px sans-serif' : '400 12px sans-serif';
+    ctx.fillText(label, 28, ny + 2);
+  });
+
+  // Top header bar
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(178, 0, w - 178, 60);
+  ctx.fillStyle = '#e4e5e1';
+  ctx.fillRect(178, 60, w - 178, 1);
+
+  ctx.fillStyle = '#22282a';
+  ctx.font = '600 18px sans-serif';
+  ctx.fillText('OPD Reception Overview', 208, 36);
+
+  ctx.fillStyle = '#f3f4f2';
+  rr(660, 16, 210, 28, 14);
+  ctx.fill();
+  ctx.fillStyle = '#6c7375';
+  ctx.font = '400 11px sans-serif';
+  ctx.fillText('Search token or room...', 678, 34);
+
+  ctx.fillStyle = '#2d4b4a';
+  rr(886, 16, 110, 28, 6);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '600 11px sans-serif';
+  ctx.fillText('+ New Check-In', 902, 34);
+
+  // 4 compact summary cards
+  const cards = [
+    { label: 'Active Consultations', value: '06', sub: 'Rooms 01 – 06 occupied', accent: '#2d4b4a' },
+    { label: 'Waiting Lobby', value: '14', sub: 'Avg wait 11 min', accent: '#b08b57' },
+    { label: 'Scheduled Today', value: '48', sub: '31 completed', accent: '#4f6d7a' },
+    { label: 'Next Available', value: 'R-07', sub: 'Ready for check-in', accent: '#4a7c59' },
+  ];
+  cards.forEach((c, idx) => {
+    const cx = 204 + idx * 202;
+    const cy = 84;
+    ctx.fillStyle = '#ffffff';
+    rr(cx, cy, 188, 92, 10);
+    ctx.fill();
+    ctx.strokeStyle = '#e5e6e2';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = c.accent;
+    rr(cx + 16, cy + 16, 28, 4, 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#697173';
+    ctx.font = '500 11px sans-serif';
+    ctx.fillText(c.label, cx + 16, cy + 38);
+    ctx.fillStyle = '#1f2628';
+    ctx.font = '600 28px sans-serif';
+    ctx.fillText(c.value, cx + 16, cy + 68);
+    ctx.fillStyle = '#858d8f';
+    ctx.font = '400 10px sans-serif';
+    ctx.fillText(c.sub, cx + 16, cy + 83);
+  });
+
+  // Main queue table panel
+  const tx = 204;
+  const ty = 198;
+  const tw = 792;
+  const th = 318;
+  ctx.fillStyle = '#ffffff';
+  rr(tx, ty, tw, th, 10);
+  ctx.fill();
+  ctx.strokeStyle = '#e5e6e2';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  ctx.fillStyle = '#22282a';
+  ctx.font = '600 14px sans-serif';
+  ctx.fillText('Live Appointment Queue', tx + 20, ty + 30);
+  ctx.fillStyle = '#828a8c';
+  ctx.font = '400 11px sans-serif';
+  ctx.fillText('Main Ground Floor · Updated 1 min ago', tx + 195, ty + 29);
+
+  // Table header
+  ctx.fillStyle = '#f6f7f5';
+  ctx.fillRect(tx + 1, ty + 46, tw - 2, 32);
+  ctx.fillStyle = '#626a6c';
+  ctx.font = '600 11px sans-serif';
+  ctx.fillText('TOKEN', tx + 22, ty + 66);
+  ctx.fillText('SLOT', tx + 120, ty + 66);
+  ctx.fillText('DEPARTMENT', tx + 230, ty + 66);
+  ctx.fillText('ROOM', tx + 430, ty + 66);
+  ctx.fillText('STATUS', tx + 575, ty + 66);
+  ctx.fillText('TIME', tx + 710, ty + 66);
+
+  const rows = [
+    ['OPD-101', 'Morning A', 'Internal Medicine', 'Doctor Room 01', 'In Room', '#e3efe9', '#2b6148', '09:30'],
+    ['OPD-102', 'Morning A', 'Family Care', 'Doctor Room 02', 'In Room', '#e3efe9', '#2b6148', '09:40'],
+    ['OPD-103', 'Morning A', 'Pediatrics', 'Doctor Room 03', 'Checked In', '#f5eee2', '#8f6a33', '09:50'],
+    ['OPD-104', 'Morning B', 'Dermatology', 'Doctor Room 04', 'Waiting', '#edf1f3', '#46616e', '10:00'],
+    ['OPD-105', 'Morning B', 'Orthopedics', 'Doctor Room 05', 'Checked In', '#f5eee2', '#8f6a33', '10:15'],
+    ['OPD-106', 'Morning B', 'ENT Consultation', 'Doctor Room 06', 'Scheduled', '#f0f1ef', '#5f6668', '10:30'],
+  ];
+  rows.forEach((row, idx) => {
+    const ry = ty + 78 + idx * 38;
+    ctx.fillStyle = '#eceee9';
+    ctx.fillRect(tx + 18, ry, tw - 36, 1);
+
+    ctx.fillStyle = '#22282a';
+    ctx.font = '600 12px sans-serif';
+    ctx.fillText(row[0], tx + 22, ry + 24);
+    ctx.fillStyle = '#4c5456';
+    ctx.font = '400 12px sans-serif';
+    ctx.fillText(row[1], tx + 120, ry + 24);
+    ctx.fillText(row[2], tx + 230, ry + 24);
+    ctx.fillText(row[3], tx + 430, ry + 24);
+
+    ctx.fillStyle = row[5];
+    rr(tx + 572, ry + 9, 92, 20, 10);
+    ctx.fill();
+    ctx.fillStyle = row[6];
+    ctx.font = '600 10px sans-serif';
+    ctx.fillText(row[4], tx + 586, ry + 23);
+
+    ctx.fillStyle = '#5c6466';
+    ctx.font = '400 12px sans-serif';
+    ctx.fillText(row[7], tx + 710, ry + 24);
+  });
+
+  // Subtle bottom OS taskbar
+  ctx.fillStyle = '#182022';
+  ctx.fillRect(0, h - 34, w, 34);
+  ctx.fillStyle = '#334044';
+  rr(w * 0.5 - 66, h - 25, 132, 16, 4);
+  ctx.fill();
+  ctx.fillStyle = '#b9c4c6';
+  ctx.font = '400 10px sans-serif';
+  ctx.fillText('09:42 AM', w - 68, h - 13);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 4);
+  tex.needsUpdate = true;
+  return tex;
+}
+const receptionScreenTex = createReceptionScreenTexture();
+function createDoctorCeilingTileTexture() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = '#f3f3f0';
+    ctx.fillRect(0, 0, size, size);
+    // Subtle micro-perforated acoustic pinholes matching the reference square tile finish
+    const step = 16;
+    ctx.fillStyle = 'rgba(130, 134, 138, 0.24)';
+    for (let y = 8; y < size; y += step) {
+      for (let x = 8; x < size; x += step) {
+        ctx.beginPath();
+        ctx.arc(x, y, 1.35, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 3);
+  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 4);
+  tex.needsUpdate = true;
+  return tex;
+}
+const doctorCeilingTileTex = createDoctorCeilingTileTexture();
 const oakVerticalTex = createOakGrainTexture('#be9662', '#825c34', true);
 const oakHorizontalTex = createOakGrainTexture('#d2b285', '#997445', false);
 const coffeeWalnutTex = createCoffeeWalnutTextures();
@@ -2074,8 +2300,6 @@ function buildDoubleHeightBaffleCeiling() {
 // Old GLB reception desk, branding elements & duplicate right-side monitor replaced by the mirrored curved design
 const OLD_RECEPTION_PATTERN =
   /^(Reception curved Corian fascia|Reception continuous Corian worktop|Reception recessed timber toe kick|Reception timber fluting base|Accessible desk rear panel|Accessible reception solid surface|Accessible side panel|RECEPTION|Reception succulent|Branding curved timber panel|Branding sealed fluted timber|Reception peach stone backdrop|Staff lower worktop|Computer monitor|Keyboard|Monitor base|Monitor support|Mouse)$/i;
-const RECEPTION_WORKSTATION_SHIFT_PATTERN =
-  /^(Computer monitor|Keyboard|Monitor base|Monitor support|Mouse)\.001$/i;
 
 // Remove decorative wall panels, cladding, artwork, planters, and lounge seating/table outside
 // reception and functional service counters so walls stay simple painted plaster.
@@ -2760,7 +2984,7 @@ function classifyModel(root) {
     // cast crisp grounded contact shadows!
     obj.castShadow =
       !isSoftwareGl &&
-      !/floor|slab|roof|ceiling|soffit|bulkhead|t-grid|acoustic tile|baffle|plenum|glass|glazing|lens|led|diffuser|canopy|panel|sky/i.test(
+      !/floor|slab|roof|ceiling|soffit|bulkhead|t-grid|acoustic tile|baffle|plenum|glass|glazing|lens|led|diffuser|canopy|panel|sky|waiting wall shadow/i.test(
         label,
       );
 
@@ -2833,7 +3057,110 @@ function classifyModel(root) {
         }
 
         // 3. Physically calibrated PBR properties + crisp matte-wall vs glossy-floor contrast
-        if (
+        // Reception workstation handlers MUST run before generic glass/steel checks.
+        if (mname.includes('reception monitor display glass')) {
+          mat.color.setHex(0xffffff);
+          mat.map = receptionScreenTex;
+          mat.emissive.setHex(0xffffff);
+          mat.emissiveMap = receptionScreenTex;
+          mat.emissiveIntensity = 0.42;
+          mat.roughnessMap = null;
+          mat.roughness = 0.10;
+          mat.metalness = 0.04;
+          if (typeof mat.clearcoat === 'number') {
+            mat.clearcoat = 1.0;
+            mat.clearcoatRoughness = 0.05;
+          }
+          mat.transparent = false;
+          mat.envMapIntensity = 0.65;
+        } else if (mname.includes('reception monitor charcoal housing')) {
+          mat.color.setHex(0x26282c);
+          mat.roughnessMap = null;
+          mat.roughness = 0.54;
+          mat.metalness = 0.12;
+          mat.envMapIntensity = 0.18;
+        } else if (mname.includes('reception monitor stand metal')) {
+          mat.color.setHex(0x3b3e44);
+          mat.roughnessMap = null;
+          mat.roughness = 0.30;
+          mat.metalness = 0.88;
+          mat.envMapIntensity = 0.72;
+        } else if (mname.includes('reception keyboard matte black')) {
+          mat.color.setHex(0x202226);
+          mat.roughnessMap = null;
+          mat.roughness = 0.62;
+          mat.metalness = 0.10;
+          mat.envMapIntensity = 0.14;
+        } else if (mname.includes('reception mouse matte black')) {
+          mat.color.setHex(0x24262a);
+          mat.roughnessMap = null;
+          mat.roughness = 0.44;
+          mat.metalness = 0.08;
+          mat.envMapIntensity = 0.18;
+        } else if (mname.includes('waiting wall frame matte black')) {
+          mat.color.setHex(0x18191b);
+          mat.roughnessMap = null;
+          mat.roughness = 0.58;
+          mat.metalness = 0.16;
+          mat.envMapIntensity = 0.18;
+        } else if (mname.includes('waiting wall backing board')) {
+          mat.color.setHex(0x1b1c1f);
+          mat.roughnessMap = null;
+          mat.roughness = 0.90;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.05;
+        } else if (mname.includes('waiting wall art print')) {
+          // Crisp low-glare archival museum poster preserving embedded PNG typography
+          mat.color.setHex(0xffffff);
+          mat.roughnessMap = null;
+          mat.roughness = 0.86;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.12;
+          if (mat.map) {
+            mat.map.colorSpace = THREE.SRGBColorSpace;
+            mat.map.anisotropy = maxAniso;
+          }
+          mat.transparent = false;
+        } else if (mname.includes('waiting wall protective glass')) {
+          // Ultra-subtle museum anti-glare protective glass (zero haze over text)
+          mat.color.setHex(0xffffff);
+          if ('transmission' in mat) mat.transmission = 0;
+          if ('thickness' in mat) mat.thickness = 0;
+          mat.transparent = true;
+          mat.opacity = 0.07;
+          mat.depthWrite = false;
+          mat.roughness = 0.06;
+          mat.metalness = 0.05;
+          if (typeof mat.clearcoat === 'number') {
+            mat.clearcoat = 1.0;
+            mat.clearcoatRoughness = 0.04;
+          }
+          mat.envMapIntensity = 0.85;
+        } else if (mname.includes('waiting wall contact shadow')) {
+          mat.transparent = true;
+          mat.opacity = 0.52;
+          mat.depthWrite = false;
+          mat.roughness = 1.0;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.0;
+        } else if (mname.includes('satin frosted glass 3ft')) {
+          // Physically split bottom 3 ft (914.4 mm) translucent satin-frosted privacy glass
+          if ('transmission' in mat) mat.transmission = 0;
+          if ('thickness' in mat) mat.thickness = 0;
+          mat.color.setHex(0xf1f4f6);
+          mat.roughnessMap = null;
+          mat.transparent = true;
+          mat.opacity = 0.56;
+          mat.depthWrite = false;
+          mat.side = THREE.DoubleSide;
+          mat.roughness = 0.44;
+          mat.metalness = 0.0;
+          if (typeof mat.clearcoat === 'number') {
+            mat.clearcoat = 0.16;
+            mat.clearcoatRoughness = 0.42;
+          }
+          mat.envMapIntensity = 0.65;
+        } else if (
           mname.includes('clear glazing') ||
           mname.includes('cool gray architectural glass') ||
           mname.includes('frosted vision glazing') ||
@@ -2877,6 +3204,48 @@ function classifyModel(root) {
               mat.clearcoatRoughness = 0.04;
             }
             mat.envMapIntensity = 1.45;
+          }
+          // Enforce the global 3 ft (914.4 mm) satin-frosted bottom band on any remaining
+          // Draco-compressed architectural glass (main entrance doors, curtain wall, facade windows)
+          // so every glass panel across the entire hospital shares one razor-sharp horizontal line.
+          if (!isSilicone && !mat.userData.rbhFrost3ftApplied) {
+            mat.userData.rbhFrost3ftApplied = true;
+            mat.customProgramCacheKey = () => 'rbh-frosted-3ft-v1';
+            mat.onBeforeCompile = (shader) => {
+              shader.vertexShader = shader.vertexShader
+                .replace(
+                  '#include <common>',
+                  '#include <common>\nvarying float vRbhWorldY;',
+                )
+                .replace(
+                  '#include <project_vertex>',
+                  `#include <project_vertex>
+                  #ifdef USE_INSTANCING
+                    vec4 rbhWp = modelMatrix * instanceMatrix * vec4(transformed, 1.0);
+                  #else
+                    vec4 rbhWp = modelMatrix * vec4(transformed, 1.0);
+                  #endif
+                  vRbhWorldY = rbhWp.y;`,
+                );
+              shader.fragmentShader = shader.fragmentShader
+                .replace(
+                  '#include <common>',
+                  '#include <common>\nvarying float vRbhWorldY;',
+                )
+                .replace(
+                  '#include <color_fragment>',
+                  `#include <color_fragment>
+                  float rbhFrost3ft = 1.0 - smoothstep(0.9134, 0.9154, vRbhWorldY);
+                  vec3 rbhFrostLinear = vec3(0.86, 0.89, 0.91);
+                  diffuseColor.rgb = mix(diffuseColor.rgb, rbhFrostLinear, rbhFrost3ft * 0.90);
+                  diffuseColor.a = mix(diffuseColor.a, 0.56, rbhFrost3ft);`,
+                )
+                .replace(
+                  '#include <roughnessmap_fragment>',
+                  `#include <roughnessmap_fragment>
+                  roughnessFactor = mix(roughnessFactor, 0.44, rbhFrost3ft);`,
+                );
+            };
           }
         } else if (mname.includes('stainless steel') || mname.includes('brushed steel')) {
           mat.metalness = 0.94;
@@ -3031,6 +3400,43 @@ function classifyModel(root) {
             mat.clearcoatRoughness = 0.14;
           }
           mat.envMapIntensity = 0.30;
+        } else if (mname.includes('doctor ceiling white square tile')) {
+          mat.color.setHex(0xffffff);
+          mat.map = doctorCeilingTileTex;
+          mat.roughnessMap = null;
+          mat.roughness = 0.86;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.56;
+        } else if (mname.includes('doctor ceiling dark grey grid')) {
+          mat.color.setHex(0x3b3e42);
+          mat.roughnessMap = null;
+          mat.roughness = 0.58;
+          mat.metalness = 0.18;
+          mat.envMapIntensity = 0.18;
+        } else if (mname.includes('doctor ceiling white border')) {
+          mat.color.setHex(0xf4f4f1);
+          mat.roughnessMap = null;
+          mat.roughness = 0.82;
+          mat.metalness = 0.0;
+          mat.envMapIntensity = 0.58;
+        } else if (mname.includes('doctor ceiling fan white')) {
+          mat.color.setHex(0xf6f6f3);
+          mat.roughnessMap = null;
+          mat.roughness = 0.34;
+          mat.metalness = 0.06;
+          mat.envMapIntensity = 0.42;
+        } else if (mname.includes('doctor ceiling led bezel')) {
+          mat.color.setHex(0xf0f0ed);
+          mat.roughnessMap = null;
+          mat.roughness = 0.38;
+          mat.metalness = 0.12;
+          mat.envMapIntensity = 0.45;
+        } else if (mname.includes('doctor ceiling led lens')) {
+          mat.color.setHex(0xfdfdfb);
+          mat.emissive.setHex(0xfbf8f1);
+          mat.emissiveIntensity = 1.55;
+          mat.roughness = 0.18;
+          mat.metalness = 0.0;
         } else if (mname.includes('reception walnut ceiling slat')) {
           // Rich coffee-brown natural walnut grain running along each 3D slat's length
           mat.color.setHex(0xffffff);
@@ -3167,14 +3573,6 @@ function classifyModel(root) {
     if (OLD_RECEPTION_PATTERN.test(label) || DECORATIVE_REMOVAL_PATTERN.test(label)) {
       obj.visible = false;
       return;
-    }
-
-    // Center the preserved silver receptionist monitor/keyboard/mouse behind the tall cream counter
-    if (RECEPTION_WORKSTATION_SHIFT_PATTERN.test(obj.name) && !obj.userData.rbhShifted) {
-      obj.userData.rbhShifted = true;
-      obj.position.x += 0.24;
-      obj.position.z -= 0.16;
-      obj.updateMatrixWorld(true);
     }
 
     // Premium Indian healthcare finish system (strictly preserves all geometry/positions!):
@@ -3732,6 +4130,8 @@ window.addEventListener('beforeunload', () => {
   graniteRoughMap.dispose();
   woodRoughMap.dispose();
   leatherGrainRoughMap.dispose();
+  receptionScreenTex.dispose();
+  doctorCeilingTileTex.dispose();
   oakVerticalTex.dispose();
   oakHorizontalTex.dispose();
   coffeeWalnutTex.albedoMap.dispose();
