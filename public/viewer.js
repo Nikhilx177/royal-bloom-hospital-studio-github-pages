@@ -2304,7 +2304,7 @@ const OLD_RECEPTION_PATTERN =
 // Remove decorative wall panels, cladding, artwork, planters, and lounge seating/table outside
 // reception and functional service counters so walls stay simple painted plaster.
 const DECORATIVE_REMOVAL_PATTERN =
-  /^(Waiting vertical timber feature|Waiting textured mineral wall field|Sage cleanable wall cladding|Expanded washable wall protection|Consultation wood laminate upper wall|Consultation inset accent panel|Consultation ceiling timber profile|Stone panel fine joint|Framed acoustic art|Matte art backing|Natural floor planter|potted_plant_02_(dirt|leaves|pot)|potted_plant_04_(dirt|ground|plant|pot)|Doctor lounge sofa stage|Doctor lounge coffee table|Doctor lounge table base|Doctor lounge shared storage)(\.\d+)?$/i;
+  /^(Waiting vertical timber feature|Waiting textured mineral wall field|Sage cleanable wall cladding|Expanded washable wall protection|Consultation wood laminate upper wall|Consultation inset accent panel|Consultation ceiling timber profile|Stone panel fine joint|Framed acoustic art|Matte art backing|Natural floor planter|potted_plant_02_(dirt|leaves|pot)|potted_plant_04_(dirt|ground|plant|pot)|Doctor lounge coffee table|Doctor lounge table base|Doctor lounge shared storage)(\.\d+)?$/i;
 
 // Permanent Door Opening Rule (applies to current and all future 3D models):
 // Every room entrance door hinges on the RIGHT jamb when viewed from outside looking in,
